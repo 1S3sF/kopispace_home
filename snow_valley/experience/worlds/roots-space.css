@@ -1,0 +1,99 @@
+*{box-sizing:border-box}:root{color-scheme:dark;--accent:#8fcfd3}body{margin:0;background:#060c10;color:#e2e8e4;font:14px/1.9 "Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}button{color:inherit;font:inherit;cursor:pointer;min-height:44px;background:none;border:0;padding:10px 14px}button:disabled{opacity:.25;cursor:default}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip{position:fixed;top:-100px;z-index:30}.skip:focus{top:12px;background:#162425;padding:12px}.scene-shell{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 52% 45%,#17303955,transparent 70%)}.root-canvas{width:100%;height:100%;display:block;cursor:pointer}.root-canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-8px}.scene-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#060c1099,transparent 20%,transparent 75%,#060c10c9),radial-gradient(ellipse,transparent 35%,#02070a77)}.project-panels{position:absolute;inset:100px 8% 150px;overflow:auto;display:grid;gap:16px;align-content:start}.project-panel{width:100%;min-height:100px;padding:20px;border:1px solid var(--panel-accent);background:#122129;text-align:left;display:flex;flex-direction:column;align-items:start}.panel-number{font:10px/1.8 Consolas,monospace;letter-spacing:.2em;color:var(--panel-accent);margin-bottom:18px}.panel-title{font-size:clamp(28px,3vw,54px);font-weight:400;letter-spacing:.05em;line-height:1.45;max-width:80%;z-index:1}.panel-status{font-size:10px;opacity:.65;margin-top:18px}.project-panel[data-placeholder=true]{border-color:color-mix(in srgb,var(--panel-accent) 40%,transparent)}.project-panel[data-placeholder=true] .panel-title{color:#ccd9d5}.space-header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:26px;padding:22px 5%;font-size:12px;pointer-events:none}.space-header>*{pointer-events:auto}.open-index{margin-left:auto;font-size:12px;padding-right:0}.space-controls{position:fixed;bottom:5%;left:50%;translate:-50% 0;display:grid;grid-template-columns:1fr 180px 1fr;align-items:center;gap:30px;z-index:5;width:min(620px,90%);font-size:11px}.space-controls button{font-size:12px;white-space:nowrap}.space-controls>div{text-align:center}.group-label{color:var(--accent);font-size:12px}.position-label{font:10px/1.8 Consolas,monospace;letter-spacing:.15em;margin:8px 0 0;opacity:.6}.explore-hint{position:fixed;left:5%;bottom:5%;font-size:10px;color:#9eafae;pointer-events:none;transition:opacity .4s}.open-full{display:none;position:fixed;right:5%;bottom:3%;font-size:11px;z-index:6}body.embedded .open-full{display:block}body.embedded .return-link{display:none}body.embedded .explore-hint{display:none}.scene-status{position:fixed;left:5%;bottom:15%;font-size:12px;max-width:300px}.scene-status a{text-decoration:underline}.project-index,.project-reader{color:#dde7df;background:#101c20;border:1px solid #9cb5ac44;box-shadow:0 20px 100px #0009;width:min(1000px,90vw);max-height:88svh;padding:30px}.project-index::backdrop,.project-reader::backdrop{background:#02070ab8;backdrop-filter:blur(10px)}.dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}.dialog-heading h2{font-size:25px;font-weight:400;margin:0}.dialog-heading button{font-size:12px}.index-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:30px 0}.index-groups h3{font-size:15px;font-weight:400;color:var(--accent)}.index-groups button{width:100%;padding:14px 0;border-bottom:1px solid #92a6a622;text-align:left;font-size:13px}.index-groups small{display:block;color:#9aadaa;font-size:10px}.ordinary-projects{font-size:12px;text-decoration:underline}.project-reader{padding:0;overflow:hidden;width:min(850px,92vw)}.project-reader .dialog-heading{padding:14px 28px;border-bottom:1px solid #abc5b322}.project-status{font-size:11px;color:#adbdaf}.project-scroll{padding:36px 48px;overflow:auto;max-height:calc(88svh - 78px);overscroll-behavior:contain}.project-kicker{font-size:11px;color:var(--accent)}.project-scroll h2{font-size:30px;line-height:1.5;font-weight:400;margin:14px 0 24px}.project-summary,.project-sections p{color:#b6c4bd;font-size:14px}.project-sections section{margin-top:32px}.project-sections h3{font-size:19px;font-weight:400}.project-links{margin-top:40px;display:flex;gap:24px;flex-wrap:wrap;font-size:12px;text-decoration:underline}.scene-fallback .scene-shell{background:radial-gradient(ellipse at center,#284b4855,#070d12)}@media(max-width:900px){.explore-hint{bottom:16%;left:0;width:100%;text-align:center}.space-controls{bottom:4%;gap:10px;grid-template-columns:1fr 120px 1fr}.space-controls button{font-size:11px;padding:8px 0}.space-header{padding:18px 24px;gap:14px}.desk-return{font-size:10px}.project-panel{width:100%;min-height:100px;padding:20px;border:1px solid var(--panel-accent);background:#122129;text-align:left;display:flex;flex-direction:column;align-items:start}.panel-title{font-size:20px}.project-scroll{padding:24px}.index-groups{grid-template-columns:1fr;gap:20px}.project-index{padding:22px}.project-reader .dialog-heading{padding:12px 18px}.project-scroll h2{font-size:25px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+body[data-root-group=timber] .scene-shell{background:radial-gradient(ellipse at 50% 45%,#61291933,transparent 70%)}body[data-root-group=stellar] .scene-shell{background:radial-gradient(ellipse at 50% 45%,#1c2d6438,transparent 70%)}
+
+.scene-fallback .project-panel .panel-title{font-size:20px;max-width:100%}.scene-fallback .panel-number,.scene-fallback .panel-status{margin:4px 0}.scene-fallback .project-panels{z-index:2}
+
+.intro-mask{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.intro-entry{display:none;position:fixed;right:5%;bottom:5%;font-size:12px;letter-spacing:.12em;border-bottom:1px solid #a6c6bd55;z-index:5}.back-intro{font-size:11px;color:#aec3bd}body[data-phase=intro] .intro-entry{display:block}body[data-phase=intro] .space-controls,body[data-phase=intro] .explore-hint,body[data-phase=intro] .back-intro{display:none}body.scene-fallback[data-phase=intro] .project-panels{display:grid}body.scene-fallback[data-phase=intro] .intro-entry{bottom:6%}
+
+body.embedded .intro-entry{right:26%;bottom:23%}
+
+/* The portal already provides its own navigation into the full project space. */
+body.embedded .open-index,body.embedded .open-full{display:none}
+
+/* Native scrolling and keyboard navigation retain their existing behavior. */
+html,body{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}
+.project-reader,.project-index{background:linear-gradient(140deg,#14212aeb,#090f19f5);border-color:#b8d2e342;box-shadow:0 18px 100px #000b,inset 0 1px 0 #d4e4fa12;backdrop-filter:blur(14px)}
+.project-summary,.project-sections p{color:#c4cfd4}
+
+.space-controls>div{
+ padding:8px 17px;border:1px solid #b5cfe71c;border-radius:30px;
+ background:linear-gradient(140deg,#07101bd9,#0d1723b3);
+ backdrop-filter:blur(8px);box-shadow:0 5px 24px #0004;
+ text-shadow:0 1px 6px #000c;
+}
+.space-controls .group-label{color:var(--accent)}
+.space-controls .position-label{color:#d6e4ed;opacity:.85}
+
+/* Roots uses its own compact editorial controls, leaving the sculpture stage clear. */
+.space-header{font-family:Consolas,"Microsoft YaHei",monospace;letter-spacing:.1em}
+.hud-pill{
+ position:relative;margin-left:auto;display:flex;align-items:center;gap:16px;padding:2px 24px;
+ border:1px solid #8fcbd466;border-radius:28px;background:#040b11cc;
+ font:11px/1.5 Consolas,"Microsoft YaHei",monospace;letter-spacing:.12em;
+ box-shadow:0 0 22px #58bbc414;
+}
+.hud-pill .open-index,.hud-pill .return-link{margin:0;padding:10px 0;min-height:40px;display:flex;align-items:center;font:inherit;white-space:nowrap}
+.hud-wave{width:56px;height:14px;overflow:visible}
+.hud-wave path{fill:none;stroke:#cfe9ec;stroke-width:1.1;stroke-linecap:round;filter:drop-shadow(0 0 3px #8fe3e599)}
+body.embedded .hud-pill{display:none}
+.hud-pill::before,.hud-pill::after{
+ content:"";position:absolute;left:16%;width:68%;height:45px;pointer-events:none;
+ background:repeating-linear-gradient(90deg,transparent 0 8px,#91ced624 9px,transparent 10px),
+ radial-gradient(ellipse,#93d5df24,transparent 70%);
+ mask-image:linear-gradient(#000,transparent);top:100%;
+}
+.hud-pill::before{top:auto;bottom:100%;rotate:180deg;height:22px;opacity:.5}
+.space-controls{
+ left:5%;bottom:8%;translate:none;width:200px;
+ display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+ font:11px/1.6 Consolas,"Microsoft YaHei",monospace;
+}
+.space-controls>div{order:-1;padding:0 0 10px;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;text-align:left}
+.space-controls button{padding:4px 0;min-height:30px;font:11px/1.6 Consolas,"Microsoft YaHei",monospace}
+.space-controls .group-label{font-size:11px}
+.space-controls .position-label{margin:4px 0;color:#a6b5c3}
+.explore-hint{bottom:3%;font:10px/1.6 Consolas,"Microsoft YaHei",monospace;max-width:260px}
+/* 开场大字幕：左下超大等宽字标语 + 右下小字说明，徽标圆环在其后方。 */
+.intro-headline{
+ position:fixed;left:5%;right:5%;bottom:15%;z-index:4;pointer-events:none;visibility:hidden;
+ display:flex;justify-content:space-between;align-items:flex-end;gap:40px;
+ opacity:var(--headline,0);transform:translateY(var(--headline-shift,0px));
+}
+body[data-headline=on] .intro-headline{visibility:visible}
+.headline-title{margin:0;font:200 clamp(44px,7.6vw,124px)/1.04 Consolas,"Microsoft YaHei",monospace;letter-spacing:.06em;color:#eef6f6;text-shadow:0 0 34px #7fe3e026}
+.headline-copy{margin:0 0 .8em;max-width:330px;font:12px/2.1 Consolas,"Microsoft YaHei",monospace;letter-spacing:.14em;color:#b9cdd6}
+.headline-title span,.headline-copy span{display:block;white-space:pre}
+.headline-copy span:first-child{color:var(--accent);margin-bottom:.6em}
+body.embedded .intro-headline{display:none}
+@media(max-width:900px){
+ .intro-headline{flex-direction:column;align-items:flex-start;gap:16px;bottom:20%}
+ .headline-title{font-size:clamp(36px,11vw,64px)}
+}
+
+/* 项目滚动条：右上胶囊下方，左右翻项目，中间项目名循环滚动。 */
+.project-ticker{
+ position:fixed;top:86px;right:5%;z-index:5;display:flex;align-items:center;gap:4px;
+ width:176px;padding:3px;border:1px solid #8fcbd426;border-radius:6px;background:#040b11b3;
+ backdrop-filter:blur(6px);font:10px/1.4 Consolas,"Microsoft YaHei",monospace;letter-spacing:.1em;color:#b9cdd6;
+}
+.project-ticker button{min-height:26px;width:28px;padding:0;border:1px solid #8fcbd41f;border-radius:4px;font:10px Consolas,monospace;color:#9fc3cb}
+.project-ticker button:hover:not(:disabled){border-color:var(--accent);color:#fff}
+.ticker-window{flex:1;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.ticker-track{display:inline-block;white-space:pre;animation:ticker-roll 10s linear infinite}
+@keyframes ticker-roll{to{transform:translateX(-50%)}}
+body[data-phase=intro] .project-ticker{display:none}
+body.embedded .project-ticker{display:none}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+@media(max-width:900px){
+ .project-ticker{top:74px;right:24px;width:150px}
+ .space-controls{left:5%;bottom:4%;width:90%;display:grid;grid-template-columns:1fr 120px 1fr;gap:10px}
+ .space-controls>div{order:0;text-align:center;padding:0}
+ .space-controls button:last-child{text-align:right}
+ .explore-hint{bottom:14%;max-width:none}
+ .hud-pill{gap:10px;padding:2px 14px}
+ .hud-wave{width:30px}
+}

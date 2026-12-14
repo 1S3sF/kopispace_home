@@ -1,0 +1,158 @@
+/* 终章入口按钮（配合 finale-gate.js；中枢和星空树页面共用） */
+@property --len { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+.finale-gate {
+  --gold: #ffd9a0;
+  --cream: #f6e6cf;
+  position: fixed; right: 32px; bottom: 28px; z-index: 30;
+  display: inline-flex; align-items: center; gap: 12px;
+  height: 46px; padding: 0 18px 0 9px;
+  border: 1px solid #f3dcb438; border-radius: 999px;
+  background: linear-gradient(120deg, #0c1730d9, #1a2947b3);
+  box-shadow: 0 10px 34px #040a1655, inset 0 1px 0 #fff3dc14;
+  backdrop-filter: blur(10px);
+  color: var(--cream); text-decoration: none;
+  overflow: hidden; isolation: isolate;
+  transition: border-color .45s ease, box-shadow .45s ease, transform .35s cubic-bezier(.22,1,.36,1), padding .45s cubic-bezier(.22,1,.36,1), opacity .5s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 悬停时一道光从左到右扫过 */
+.finale-gate::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 32%, #ffe6bb2e 50%, transparent 68%);
+  transform: translateX(-120%);
+}
+.finale-gate:is(:hover, :focus-visible)::before { transform: translateX(120%); transition: transform .95s cubic-bezier(.4,0,.2,1); }
+.finale-gate:is(:hover, :focus-visible) {
+  border-color: #ffdca878; transform: translateY(-2px); padding-right: 16px;
+  box-shadow: 0 14px 40px #040a1666, 0 0 26px #ffcf8a1f, inset 0 1px 0 #fff3dc24;
+}
+.finale-gate:active { transform: translateY(0) scale(.97); transition-duration: .12s; }
+.finale-gate:focus-visible { outline: 2px solid #ffe1ad; outline-offset: 4px; }
+
+/* 星：轨道环 + 沿环转动的小光点 + 星核 + 彗尾 */
+.fg-orb { position: relative; width: 28px; height: 28px; flex: none; }
+.fg-ring {
+  position: absolute; inset: 2px; border-radius: 50%;
+  border: 1px solid #f3dcb455;
+  transition: transform .55s cubic-bezier(.22,1,.36,1), border-color .45s;
+}
+.fg-comet { position: absolute; inset: 2px; border-radius: 50%; animation: fg-orbit 7s linear infinite; }
+.fg-comet::before {
+  content: ""; position: absolute; left: 50%; top: -2px; width: 3px; height: 3px; margin-left: -1.5px;
+  border-radius: 50%; background: var(--gold); box-shadow: 0 0 6px var(--gold);
+}
+.fg-core {
+  position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%; background: #fff6e4;
+  box-shadow: 0 0 8px 2px #ffd08aa6, 0 0 18px 4px #ffbf6a33;
+  animation: fg-twinkle 3.6s ease-in-out infinite;
+  transition: transform .4s cubic-bezier(.22,1,.36,1), opacity .2s;
+}
+.fg-tail {
+  position: absolute; left: 50%; top: 50%; height: 2px; width: 0; margin-top: -1px;
+  transform-origin: 0 50%; transform: rotate(152deg);
+  border-radius: 2px; background: linear-gradient(90deg, #ffe3b4cc, transparent);
+  transition: width .5s cubic-bezier(.22,1,.36,1), opacity .2s;
+}
+.finale-gate:is(:hover, :focus-visible) .fg-ring { transform: scale(1.22); border-color: #ffdca8a0; }
+.finale-gate:is(:hover, :focus-visible) .fg-core { transform: scale(1.3); }
+.finale-gate:is(:hover, :focus-visible) .fg-tail { width: 22px; }
+.finale-gate:is(:hover, :focus-visible) .fg-comet { animation-duration: 2.4s; }
+.finale-gate:active .fg-core { transform: scale(.75); }
+.finale-gate:active .fg-ring { transform: scale(.9); }
+
+/* 文案：上面一行等宽小字，下面宋体地名 */
+.fg-text { display: grid; gap: 3px; line-height: 1; white-space: nowrap; }
+.fg-text small { font: 9px/1 Consolas, "SFMono-Regular", monospace; letter-spacing: .3em; color: #e6cfa9b8; }
+.fg-text strong {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; font-weight: 400;
+  font-size: 15px; letter-spacing: .3em; color: var(--cream);
+  transition: letter-spacing .5s cubic-bezier(.22,1,.36,1);
+}
+.finale-gate:is(:hover, :focus-visible) .fg-text strong { letter-spacing: .38em; }
+.fg-arrow {
+  display: inline-flex; width: 0; opacity: 0; margin-left: -6px; color: var(--gold);
+  transform: translateX(-6px);
+  transition: width .45s cubic-bezier(.22,1,.36,1), opacity .35s, transform .45s cubic-bezier(.22,1,.36,1), margin .45s;
+}
+.finale-gate:is(:hover, :focus-visible) .fg-arrow { width: 14px; opacity: 1; transform: none; margin-left: 0; }
+
+/* 已出发：星核离开按钮 */
+.finale-gate.is-launched .fg-core, .finale-gate.is-launched .fg-tail { opacity: 0; }
+
+@keyframes fg-orbit { to { transform: rotate(360deg); } }
+@keyframes fg-twinkle { 0%, 100% { opacity: .85; } 50% { opacity: 1; filter: brightness(1.25); } }
+
+/* ---- 出发：流星 + 暗场铺开 ---- */
+.fg-launch { position: fixed; inset: 0; z-index: 2147483001; pointer-events: auto; cursor: progress; }
+.fg-meteor { position: absolute; width: 0; height: 0; transform-origin: 0 0; }
+.fg-meteor::before {           /* 星核 */
+  content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%;
+  background: #fff8ea; box-shadow: 0 0 12px 4px #ffd08acc, 0 0 30px 8px #ffbf6a55;
+}
+.fg-meteor::after {            /* 拖在身后的尾巴，长度随速度变化 */
+  content: ""; position: absolute; right: 0; top: -1.5px; height: 3px; width: var(--len);
+  border-radius: 3px; background: linear-gradient(90deg, transparent, #ffe2b0aa 60%, #fff6e4);
+}
+.fg-meteor { --len: 0px; }
+.fg-flash {
+  position: absolute; width: 220px; height: 220px; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, #fff3dc 0, #ffd28f88 18%, #ffc57a22 45%, transparent 70%);
+}
+
+.fg-veil {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 105%, #ffcf8a26, transparent 70%),
+    linear-gradient(180deg, #070d1a 0%, #0f1c34 62%, #1a2c4b 100%);
+  clip-path: circle(0 at var(--ox, 50%) var(--oy, 36%));
+}
+.fg-launch .fg-veil { z-index: 0; }
+.fg-veil.is-opening { animation: fg-veil-open 1.05s var(--delay, 500ms) cubic-bezier(.6,0,.25,1) forwards; }
+@keyframes fg-veil-open { to { clip-path: circle(150% at var(--ox, 50%) var(--oy, 36%)); } }
+.fg-veil-stars { position: absolute; left: 0; top: 0; width: 1px; height: 1px; border-radius: 50%; }
+.fg-veil-title {
+  position: absolute; left: 0; right: 0; top: 36%; transform: translateY(-50%);
+  display: grid; justify-items: center; gap: 14px; text-align: center; opacity: 0;
+}
+.fg-veil.is-opening .fg-veil-title { animation: fg-title-in 1.1s calc(var(--delay, 500ms) + 350ms) cubic-bezier(.22,1,.36,1) forwards; }
+.fg-veil-english { font: 11px/1 Consolas, monospace; letter-spacing: .42em; color: #e6cfa9; }
+.fg-veil-name {
+  margin: 0; font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; font-weight: 400;
+  font-size: clamp(32px, 4vw, 54px); letter-spacing: .5em; text-indent: .5em; color: #fbefdc;
+  transition: letter-spacing 1.4s cubic-bezier(.22,1,.36,1), opacity .8s;
+}
+@keyframes fg-title-in { from { opacity: 0; letter-spacing: .2em; } to { opacity: 1; } }
+.fg-veil.is-opening .fg-veil-name { animation: fg-name-in 1.3s calc(var(--delay, 500ms) + 350ms) cubic-bezier(.22,1,.36,1) both; }
+@keyframes fg-name-in { from { letter-spacing: .8em; } to { letter-spacing: .5em; } }
+
+/* ---- 终章页到达：同样的暗场，标题散开、整体淡出 ---- */
+/* 页面第一帧就先盖上同色底（由 finale.html 头部的小脚本标记），等模块接手后撤掉，避免闪一下原页面 */
+html[data-fg-arrival]::before {
+  content: ""; position: fixed; inset: 0; z-index: 2147483000;
+  background: linear-gradient(180deg, #070d1a 0%, #0f1c34 62%, #1a2c4b 100%);
+}
+.fg-veil.is-arrival { position: fixed; z-index: 2147483000; clip-path: none; transition: opacity 1.4s cubic-bezier(.4,0,.2,1); }
+.fg-veil.is-arrival .fg-veil-title { opacity: 1; transition: opacity .8s; }
+.fg-veil.is-leaving { opacity: 0; }
+.fg-veil.is-leaving .fg-veil-title { opacity: 0; }
+.fg-veil.is-leaving .fg-veil-name { letter-spacing: .72em; }
+/* 到达后需要等加载时：标题下一条细线，随加载进度从中间向两边展开 */
+.fg-veil-progress {
+  width: 120px; height: 1px; margin-top: 6px; background: linear-gradient(90deg, transparent, #f6e6cfcc, transparent);
+  transform: scaleX(var(--p, 0)); transition: transform .6s cubic-bezier(.22,1,.36,1), opacity .4s;
+}
+.fg-veil.is-leaving .fg-veil-progress { opacity: 0; }
+
+@media (max-width: 640px) {
+  .finale-gate { right: 16px; bottom: 20px; height: 40px; gap: 9px; padding: 0 14px 0 7px; }
+  .fg-text small { display: none; }
+  .fg-text strong { font-size: 13px; letter-spacing: .2em; }
+}
+@media (hover: none) {
+  .finale-gate .fg-tail { width: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finale-gate, .finale-gate *, .finale-gate::before { transition: none !important; animation: none !important; }
+}

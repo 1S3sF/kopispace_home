@@ -1,0 +1,252 @@
+<!doctype html><html lang="zh-CN" data-music="aurora"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>梦幻探索 · 星空树</title>
+<meta name="description" content="沿星空树的分枝，探索学习计划、阅读清单与工作思考。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="knowledge-base.css">
+<link rel="stylesheet" href="knowledge-stage.css">
+<link rel="stylesheet" href="finale-gate.css">
+<script type="module">import {createFinaleGate} from './finale-gate.js';document.body.append(createFinaleGate({href:'finale.html',className:'stars-finale'}));</script>
+<script type="module" src="knowledge-tree.js"></script>
+<script src="world-page.js" defer></script>
+<script type="module" src="../site-music.js"></script></head><body data-mode="overview" data-boot="loading">
+<script>
+  // Deep links, embedded previews, and reduced-motion visits skip the Frame-0 loader before first paint.
+  if (location.hash || location.search.includes('embedded=1') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.body.dataset.boot = 'ready';
+  }
+</script>
+
+<a class="skip" href="#main">跳到学习与思考</a>
+
+<!-- Unified Space Filmstrip Card (WebGL 3D Canvas + Grain + Hero + Orbit Intro) -->
+<div class="cyera-space-card">
+  <canvas class="cyera-webgl-canvas" aria-hidden="true"></canvas>
+  <div class="cyera-grain-overlay" aria-hidden="true"></div>
+</div>
+
+<!-- Frame-0 Stylized Loader: visible during parallel Three.js + content.json boot -->
+<div class="cyera-loader" aria-hidden="true">
+  <div class="loader-beam"></div>
+  <div class="loader-crystals"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="loader-brand">
+    <span class="loader-logo">✦ 星空树 · 梦幻探索</span>
+    <span class="loader-sub">Loading</span>
+  </div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<!-- Persistent Minimal Header -->
+<header class="knowledge-header"><a class="return-link" href="../index.html#world=stars" target="_top">← 回到红树</a><button type="button" class="back-mission" hidden>← 返回梦幻探索</button><button type="button" class="back-tree" hidden>← 返回分区</button><button class="open-directory" type="button" disabled><span class="directory-tree" aria-hidden="true"><img src="knowledge-tree.svg" alt=""></span>目录</button></header>
+
+<main id="main">
+  <!-- Stage 1: 3D Space Hero Overlay -->
+  <section class="mission-hero" aria-labelledby="mission-title">
+    <div class="mission-hero-copy">
+      <h1 id="mission-title">梦幻探索</h1>
+      <p>沿星空树的分枝，探索学习笔记、阅读清单与问题思考。</p>
+      <button class="mission-start cyera-cta" type="button"><span class="cta-bg" aria-hidden="true"></span><span class="cta-label">开始探索</span><span class="cta-icon" aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <!-- Stage 2: 3-Ring Guardian Pod Orbit Intro -->
+  <div class="cyera-intro-story" hidden>
+    <svg class="intro-rings" viewBox="0 0 600 600" fill="none">
+      <circle class="ring-outer" cx="300" cy="300" r="280" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <circle class="ring-mid" cx="300" cy="300" r="210" stroke="rgba(255,255,255,0.42)" stroke-width="1.3" stroke-dasharray="3 9"/>
+      <circle class="ring-inner" cx="300" cy="300" r="144" stroke="#7BF583" stroke-width="2.6"/>
+    </svg>
+    <p class="intro-caption intro-caption-left"></p>
+    <p class="intro-caption intro-caption-right"></p>
+    <div class="intro-controls">
+      <button type="button" class="intro-skip">跳过</button>
+    </div>
+    <div class="intro-progress" role="tablist" aria-label="开场引导进度">
+      <button type="button" class="intro-seg" data-beat-index="0" aria-label="第 1 段"><i></i></button>
+      <button type="button" class="intro-seg" data-beat-index="1" aria-label="第 2 段"><i></i></button>
+      <button type="button" class="intro-seg" data-beat-index="2" aria-label="第 3 段"><i></i></button>
+    </div>
+  </div>
+
+  <!-- Stage 3 & 5: Knowledge Universe Stage (Cockpit + 3D Worlds + Embedded Fallback) -->
+  <section class="knowledge-stage" id="mission-map" aria-label="星空树知识宇宙">
+    <div class="star-dust" aria-hidden="true"></div>
+    <div class="tree-image" aria-hidden="true"></div>
+    <div class="foreground-twigs" aria-hidden="true"></div>
+
+    <!-- Cockpit 3-Window Panoramic Selector (Cyera 1:1 Curved Bridge & Minimal Radar Console) -->
+    <section class="mission-cockpit" aria-label="学习分区舷窗" hidden>
+      <div class="cockpit-bulkhead" aria-hidden="true"></div>
+      <div class="mission-windows"></div>
+      <button type="button" class="cockpit-pane cockpit-pane-left" data-pane-dir="-1" aria-label="切换至上一星域"></button>
+      <button type="button" class="cockpit-pane cockpit-pane-right" data-pane-dir="1" aria-label="切换至下一星域"></button>
+      <div class="mission-console">
+        <div class="console-wing console-wing-left" aria-hidden="true"></div>
+        <div class="console-center">
+          <svg class="console-radar-svg" viewBox="0 0 420 150" fill="none" aria-hidden="true">
+            <line x1="36" y1="16" x2="36" y2="148" stroke="rgba(224,186,255,0.22)" stroke-width="1"/>
+            <line x1="384" y1="16" x2="384" y2="148" stroke="rgba(224,186,255,0.22)" stroke-width="1"/>
+            <path d="M88 68 V24 H124 M332 68 V24 H296" stroke="rgba(224,186,255,0.34)" stroke-width="1.2"/>
+            <line x1="210" y1="74" x2="210" y2="148" stroke="rgba(224,186,255,0.22)" stroke-width="1"/>
+            <circle cx="210" cy="178" r="84" stroke="rgba(224,186,255,0.26)" stroke-width="1.2"/>
+            <circle cx="210" cy="178" r="122" stroke="rgba(224,186,255,0.12)" stroke-width="1" stroke-dasharray="4 8"/>
+            <g class="console-radar-blip">
+              <circle cx="0" cy="0" r="12" fill="rgba(123,245,131,0.24)"/>
+              <circle cx="0" cy="0" r="5.5" fill="#7BF583"/>
+            </g>
+          </svg>
+          <div class="mission-indicator">
+            <span class="console-hint">滑动或点击切换星域</span>
+            <div class="mission-dots" aria-label="选择分区"></div>
+          </div>
+        </div>
+        <div class="console-wing console-wing-right" aria-hidden="true">
+          <svg viewBox="0 0 360 150" fill="none">
+            <circle cx="210" cy="152" r="76" stroke="rgba(218,176,255,0.24)" stroke-width="1.2"/>
+            <circle cx="210" cy="152" r="118" stroke="rgba(218,176,255,0.16)" stroke-width="1"/>
+            <circle cx="210" cy="152" r="160" stroke="rgba(218,176,255,0.1)" stroke-width="1" stroke-dasharray="3 7"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="branch-entrances" aria-label="树上的分区入口"></div>
+
+    <!-- Explorable 3D World Terrain View -->
+    <section class="branch-view" hidden aria-labelledby="branch-title">
+      <img class="branch-world-art" alt="" decoding="async">
+      <h2 id="branch-title" class="visually-hidden"></h2>
+      <div class="world-pan-hint" aria-hidden="true">左右拖动或按方向键巡航星域 · 点击水晶阅读</div>
+      <div class="branch-landscape">
+        <div class="branch-map">
+          <img class="branch-detail" src="knowledge-branch-notes.svg" alt="">
+          <svg class="landmark-scene" aria-hidden="true"><image /></svg>
+          <div class="topic-nodes" aria-label="主题节点"></div>
+          <div class="challenge-layer" aria-label="星域互动节点"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stage-bottom">
+      <div class="cyera-world-stepper" aria-hidden="true" hidden>
+        <span class="step-dot" data-step="notes"></span>
+        <span class="step-dash"></span>
+        <span class="step-dot" data-step="reading"></span>
+        <span class="step-dash"></span>
+        <span class="step-dot" data-step="thinking"></span>
+      </div>
+      <nav class="branch-pagination" aria-label="切换学习分枝" hidden>
+        <button type="button" class="previous-branch" disabled>← 上一分类</button>
+        <span class="branch-position" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" class="next-branch" disabled>下一分类 →</button>
+      </nav>
+      <a class="open-full" href="stars.html">进入完整页面 ↗</a>
+    </div>
+    <p class="load-status" role="status">正在展开学习目录…</p>
+  </section>
+
+  <!-- Directory Dialog -->
+  <dialog class="knowledge-index" aria-labelledby="directory-title">
+    <div class="directory-top">
+      <h2 id="directory-title">全部主题</h2>
+      <button type="button" class="close-directory">关闭 ×</button>
+    </div>
+    <nav class="section-navigation" aria-label="学习分区"></nav>
+    <div class="topic-directory"></div>
+    <a class="ordinary-directory" href="../../writing.html" target="_top">普通方式阅读手记 ↗</a>
+  </dialog>
+</main>
+
+<!-- World Welcome Card (Cyera scaleY white superellipse modal) -->
+<div class="cyera-welcome-layer" role="dialog" aria-modal="true" aria-labelledby="welcome-heading" hidden>
+  <div class="cyera-welcome-card">
+    <div class="welcome-art" aria-hidden="true">
+      <svg class="welcome-crystal-svg" viewBox="0 0 120 120" fill="none">
+        <polygon points="60,12 86,36 88,108 32,108 34,36" fill="#F9B8FC" stroke="#160923" stroke-width="2.5"/>
+        <polygon points="60,12 86,36 88,108 62,108 64,36" fill="#E17EF5" stroke="#160923" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <div class="welcome-body">
+      <h3 id="welcome-heading" class="welcome-title"></h3>
+      <p class="welcome-desc"></p>
+      <button type="button" class="cyera-btn-dark welcome-enter">进入星域</button>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Cyera Mini-Game & 3-Card Recap Overlay -->
+<div class="cyera-game-overlay" hidden>
+  <div class="cyera-game-intro" hidden>
+    <div class="cyera-modal-card">
+      <div class="game-intro-art">
+        <svg viewBox="0 0 140 120" fill="none" class="game-intro-svg">
+          <circle cx="70" cy="60" r="44" stroke="rgba(255,255,255,0.5)" stroke-width="1.4" stroke-dasharray="4 6"/>
+          <path d="M 70 16 A 44 44 0 0 1 112 48" stroke="#7BF583" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="70,28 84,44 86,98 54,98 56,44" fill="#F9B8FC" stroke="#160923" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="game-intro-body">
+        <h3 class="game-intro-title"></h3>
+        <p class="game-intro-desc"></p>
+        <button type="button" class="cyera-btn-dark game-begin-btn">开始互动</button>
+      </div>
+    </div>
+    <div class="game-intro-actions">
+      <button type="button" class="cyera-btn-white game-skip-intro">跳过互动</button>
+      <button type="button" class="cyera-btn-ghost game-close-btn">返回星域</button>
+    </div>
+  </div>
+
+  <div class="cyera-game-stage" hidden>
+    <canvas class="cyera-game-canvas"></canvas>
+    <div class="cyera-game-hud">
+      <p class="cyera-game-prompt"></p>
+      <div class="cyera-game-dots"></div>
+    </div>
+    <button type="button" class="cyera-btn-dark game-skip-btn">跳过</button>
+  </div>
+
+  <div class="cyera-recap" hidden>
+    <div class="recap-grid"></div>
+    <button type="button" class="cyera-cta recap-explore-other"><span class="cta-bg" aria-hidden="true"></span><span class="cta-label">探索其他星域</span><span class="cta-icon" aria-hidden="true">→</span></button>
+  </div>
+</div>
+
+<!-- 3-Layer Independently Spring-Damped Cyera Cockpit Cursor -->
+<div class="cyera-cursor" aria-hidden="true">
+  <div class="cursor-layer cursor-ring-wrap">
+    <svg class="cursor-ring" viewBox="0 0 114 114" fill="none">
+      <circle cx="57" cy="57" r="54" stroke="rgba(255,255,255,0.88)" stroke-width="1.35" stroke-dasharray="3 7"/>
+    </svg>
+  </div>
+  <div class="cursor-layer cursor-core-wrap">
+    <span class="cursor-core"></span>
+  </div>
+  <div class="cursor-layer cursor-arrow-wrap">
+    <svg viewBox="0 0 18 18" fill="none"><path d="M3 9h12m-4.5-4.5L15 9l-4.5 4.5" stroke="#160923" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</div>
+
+<footer class="mission-footer" hidden>
+  <span>© 星空树</span>
+  <a class="mission-contact" href="../../contact.html" target="_top">联系 ↗</a>
+</footer>
+
+<button class="reader-backdrop" type="button" aria-label="关闭主题阅读" tabindex="-1" hidden></button>
+<section class="knowledge-reader" role="dialog" aria-modal="true" aria-labelledby="entry-title" hidden>
+  <div class="reader-toolbar"><button class="close-reader" type="button">返回分枝 ×</button></div>
+  <div class="reading-surface" tabindex="0">
+    <figure class="reader-landmark"><svg class="landmark-portrait" aria-hidden="true"><image /></svg><figcaption class="landmark-caption"></figcaption></figure>
+    <article>
+      <h2 id="entry-title"></h2>
+      <p class="entry-status"></p>
+      <p class="entry-summary"></p>
+      <div class="entry-sections"></div>
+      <section class="source-section"><h3>资料与出处</h3><div class="entry-sources"></div></section>
+      <div class="reader-links"><a class="ordinary-entry" href="../../writing.html" target="_top">普通页面阅读 ↗</a></div>
+    </article>
+  </div>
+</section>
+<noscript><p>探索需要 JavaScript，可<a href="../../writing.html">直接阅读学习目录</a>。</p></noscript>
+</body></html>

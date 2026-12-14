@@ -1,0 +1,334 @@
+/* 红杉根系 · 项目页样式。版式参考 lusion.co：浅色纸面、超大标题、圆角媒体块、胶囊按钮、深色收尾。 */
+:root{
+ --paper:#efebe4;--paper-2:#e6dfd4;--ink:#17130f;--muted:#6f675d;--line:#d6cdbf;
+ --redwood:#a5402a;--redwood-2:#c9644a;--moss:#41593b;--night:#14110e;--night-ink:#efe7dc;
+ --radius:22px;--gutter:clamp(16px,3.2vw,48px);
+ --font:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+ --mono:Consolas,"Cascadia Mono","Microsoft YaHei",monospace;
+ color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--redwood);outline-offset:4px;border-radius:6px}
+[hidden]{display:none!important}
+.skip{position:fixed;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:10px}
+.skip:focus{top:12px}
+
+/* ---------- 顶栏 ---------- */
+.site-header{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:18px var(--gutter);pointer-events:none}
+.site-header>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em;font-size:15px;transition:color .4s}
+.header-on-dark .brand{color:var(--night-ink)}
+.header-on-dark .menu-toggle{background:#ffffff1f}.header-on-dark .menu-toggle span{background:var(--night-ink)}
+.brand-mark{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--paper) 0 18%,var(--redwood) 19% 32%,var(--paper) 33% 42%,var(--redwood) 43% 58%,var(--paper) 59% 66%,var(--redwood) 67%)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;background:var(--paper-2);font-size:13px;font-weight:600;letter-spacing:.04em;transition:background .3s,color .3s,transform .3s}
+.pill:hover{background:var(--ink);color:var(--paper)}
+.pill-accent{background:var(--redwood);color:#fff}
+.pill-accent:hover{background:var(--ink)}
+.pill-dark{background:var(--ink);color:var(--paper)}
+.pill-dark:hover{background:var(--redwood)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.menu-toggle{width:44px;height:44px;border-radius:50%;background:var(--paper-2);display:grid;place-content:center;gap:5px;grid-auto-flow:column;transition:background .3s}
+.menu-toggle span{width:5px;height:5px;border-radius:50%;background:var(--ink);transition:transform .35s}
+.menu-toggle:hover{background:var(--ink)}.menu-toggle:hover span{background:var(--paper)}
+.menu-open .menu-toggle span:first-child{transform:translateX(5px)}.menu-open .menu-toggle span:last-child{transform:translateX(-5px)}
+
+/* ---------- 菜单浮层 ---------- */
+.site-menu{position:fixed;top:74px;right:var(--gutter);z-index:29;width:min(380px,calc(100vw - 2*var(--gutter)));background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:24px 28px;box-shadow:0 30px 80px #0004;transform-origin:top right;animation:menu-in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes menu-in{from{opacity:0;transform:scale(.92) translateY(-8px)}}
+.site-menu nav{display:flex;flex-direction:column}
+.site-menu nav a{font-size:30px;font-weight:600;line-height:1.5;border-bottom:1px solid #ffffff1a;padding:6px 0}
+.menu-foot{margin-top:18px;display:flex;flex-direction:column;gap:12px;font-size:13px;color:#cfc6b8}
+.menu-foot .pill{align-self:flex-start;background:#ffffff14;color:var(--paper)}
+
+/* ---------- 逐字滚动（悬停时每个字向上翻出、新字补入） ---------- */
+[data-roll] .roll{display:inline-flex;overflow:hidden;vertical-align:top}
+[data-roll] .roll-char{display:inline-block;position:relative;transition:transform .5s cubic-bezier(.65,0,.25,1);transition-delay:calc(var(--i)*18ms);white-space:pre}
+[data-roll] .roll-char::after{content:attr(data-c);position:absolute;left:0;top:100%}
+a:hover [data-roll] .roll-char,a[data-roll]:hover .roll-char,[data-roll]:hover .roll-char{transform:translateY(-100%)}
+
+/* ---------- 进场 ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- ① 首屏 ---------- */
+.hero{padding:110px var(--gutter) 28px;min-height:100svh;display:flex;flex-direction:column;gap:28px}
+.hero-title{margin:0;max-width:18em;font-size:clamp(30px,4.4vw,64px);line-height:1.18;font-weight:600;letter-spacing:-.01em}
+.hero-stage{position:relative;flex:1;min-height:52vh;border-radius:var(--radius);overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#f6f2ec,#ddd3c6 70%,#cfc3b3)}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.hero-canvas:active{cursor:grabbing}
+.hero-fallback{position:absolute;left:24px;bottom:20px;margin:0;font-size:13px;color:var(--muted)}
+.hero-badge{position:absolute;right:20px;bottom:18px;padding:8px 14px;border-radius:999px;background:#efebe4cc;backdrop-filter:blur(8px);font:12px var(--mono);letter-spacing:.08em}
+.hero-foot{display:flex;justify-content:space-between;align-items:center;font:13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- 占位媒体块 ---------- */
+.media{position:relative;overflow:hidden;border-radius:var(--radius);aspect-ratio:var(--ratio,4/3);background:
+ radial-gradient(circle at var(--cx,62%) var(--cy,58%),transparent 0 9%,#a5402a22 9.4% 10%,transparent 10.4% 17%,#a5402a1c 17.4% 18%,transparent 18.4% 26%,#a5402a16 26.4% 27%,transparent 27.4% 36%,#a5402a12 36.4% 37%,transparent 37.4% 47%,#a5402a0e 47.4% 48%,transparent 48.4%),
+ linear-gradient(135deg,var(--m1,#d9cbbb),var(--m2,#b98a73))}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media-label{position:absolute;left:16px;top:14px;padding:6px 10px;border-radius:999px;background:#efebe4d9;font:11px var(--mono);letter-spacing:.1em;color:var(--ink)}
+.media:has(img,video) .media-label{display:none}
+
+/* ---------- ② 介绍 + 影像 ---------- */
+.about{padding:clamp(80px,12vw,170px) var(--gutter) 40px}
+.about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,5vw,80px);align-items:end}
+.section-title{margin:0;font-size:clamp(34px,5.4vw,84px);line-height:1.08;font-weight:600;letter-spacing:-.02em}
+.about-copy p{margin:0 0 24px;font-size:clamp(16px,1.35vw,19px);color:#3a332b;max-width:30em}
+/* 影像：钉住一屏，进度由 JS 写入 --rx/--ry/--rs/--rr（卡片位移缩放）、--copy（右侧文案）、--split（PLAY/REEL 分开） */
+.reel-pin{position:relative;height:260vh}
+.reel-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.reel-frame{--ratio:16/9;position:relative;z-index:1;width:min(calc(100vw - 2*var(--gutter)),calc(80svh*16/9));--m1:#2a211b;--m2:#7b3220;
+ transform:translate(var(--rx,-23vw),var(--ry,-2vh)) scale(var(--rs,.48)) rotate(var(--rr,-2deg));border-radius:calc(var(--radius) / var(--rs,.48));will-change:transform}
+.reel-copy{position:absolute;z-index:1;right:var(--gutter);top:17vh;width:min(460px,38vw);opacity:var(--copy,1);transform:translateY(calc((1 - var(--copy,1)) * -40px))}
+.reel-copy p{margin:0 0 24px;font-size:clamp(18px,1.6vw,26px);line-height:1.5;font-weight:500}
+.reel-words{position:absolute;z-index:2;left:0;right:0;bottom:-3vh;margin:0;display:flex;justify-content:center;pointer-events:none;
+ gap:calc(2vw + (1 - var(--join,0)) * 9vw);transform:translateY(var(--wy,0px)) scale(calc(1 - var(--join,0) * .22));
+ font:300 clamp(80px,15vw,250px)/1 var(--font);letter-spacing:-.03em;color:#fffdf9;
+ text-shadow:0 2px 30px rgba(60,20,10,calc(.08 + var(--join,0) * .35))}
+/* 影像卡被 WebGL 卷曲绘制：平面的标签和按钮隐藏，整张卡可点击（光标显示“播放”） */
+.gl-media .reel-frame .media-label{opacity:0}
+.gl-media .reel-play{opacity:0}
+.gl-media .reel-play:focus-visible{opacity:1}
+.reel-frame{cursor:pointer}
+.reel-frame .media-label{background:#14110ecc;color:var(--night-ink)}
+.reel-play{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:16px 28px;border-radius:999px;background:var(--paper);font-weight:600;letter-spacing:.06em;transition:transform .4s}
+.reel-play:hover{transform:scale(1.06)}
+
+/* ---------- ③ 精选项目 ---------- */
+.work{padding:clamp(70px,10vw,150px) var(--gutter)}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,70px)}
+.eyebrow{margin:0;font:13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);max-width:28em}
+.eyebrow.light{color:#bdb3a5}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);row-gap:clamp(44px,6vw,90px)}
+.work-card:nth-child(even){margin-top:clamp(60px,10vw,160px)}
+.work-card .media{transition:border-radius .5s}
+.work-card .media::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:0;transition:opacity .5s}
+.work-card a:hover .media{border-radius:calc(var(--radius)*2)}
+.work-card a:hover .media::after{opacity:.08}
+.work-card:nth-child(6n+1) .media{--m1:#d8c6b2;--m2:#a5402a;--cx:30%;--cy:70%}
+.work-card:nth-child(6n+2) .media{--m1:#cdd3c4;--m2:#41593b;--cx:70%;--cy:30%}
+.work-card:nth-child(6n+3) .media{--m1:#e1d6c7;--m2:#6e4a33;--cx:50%;--cy:50%}
+.work-card:nth-child(6n+4) .media{--m1:#2c2620;--m2:#a5402a;--cx:20%;--cy:30%}
+.work-card:nth-child(6n+5) .media{--m1:#e8ddcf;--m2:#c9644a;--cx:80%;--cy:80%}
+.work-card:nth-child(6n+6) .media{--m1:#cfc6b6;--m2:#2c3a29;--cx:40%;--cy:20%}
+.tags{margin:18px 0 6px;font:12px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.work-card h3{margin:0;font-size:clamp(22px,2.4vw,36px);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.work-more{display:flex;justify-content:center;margin-top:clamp(50px,7vw,100px)}
+
+/* ---------- ④ 深色年轮 ---------- */
+.rings{position:relative;min-height:100svh;background:var(--night);color:var(--night-ink);display:grid;place-items:center;overflow:hidden;border-radius:var(--radius) var(--radius) 0 0}
+.rings-canvas{position:absolute;inset:0;width:100%;height:100%}
+.rings-copy{position:relative;text-align:center;padding:120px var(--gutter);display:flex;flex-direction:column;align-items:center;gap:22px;max-width:980px}
+.rings-title{margin:0;font-size:clamp(32px,5vw,76px);line-height:1.12;font-weight:600;letter-spacing:-.02em}
+.rings-body{margin:0;max-width:34em;color:#cbbfae}
+
+/* ---------- 页脚 ---------- */
+.site-footer{background:var(--night);color:var(--night-ink);padding:20px var(--gutter) 28px;overflow:hidden}
+.footer-word{margin:0 0 30px;font-size:clamp(70px,17vw,280px);line-height:.9;font-weight:800;letter-spacing:-.04em;color:#2a231d}
+.footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-bottom:40px;border-bottom:1px solid #ffffff1a}
+.footer-cols h3{margin:0 0 12px;font:12px var(--mono);letter-spacing:.14em;color:#9d9384}
+.footer-cols a,.footer-cols p{display:block;margin:0 0 6px;font-size:15px}
+.footer-cols a:hover{color:var(--redwood-2)}
+.footer-base{display:flex;justify-content:space-between;gap:16px;margin:20px 0 0;font:12px var(--mono);letter-spacing:.08em;color:#9d9384}
+
+/* ================= 动效（roots-redwood-motion.js 驱动） ================= */
+
+/* 加载幕 */
+.preloader{position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--paper);display:grid;place-items:center;
+ clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.77,0,.18,1)}
+.preloader-bar{width:min(220px,40vw);height:3px;background:#ffffff26;overflow:hidden}
+.preloader-bar span{display:block;height:100%;width:100%;background:var(--redwood-2);transform-origin:left;transform:scaleX(var(--load,0));transition:transform .2s linear}
+.preloader-count{position:absolute;left:var(--gutter);bottom:10px;margin:0;font:300 clamp(64px,11vw,170px)/1 var(--font);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.preloader-word{position:absolute;right:var(--gutter);bottom:24px;margin:0;font:12px var(--mono);letter-spacing:.3em;color:#bdb3a5}
+.loaded .preloader{clip-path:inset(0 0 100% 0)}
+.preloader-done .preloader{display:none}
+body:not(.loaded){overflow:hidden}
+
+/* 标题逐行遮罩上升 */
+[data-lines] .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+[data-lines] .line-inner{display:block;transform:translateY(110%);transition:transform 1.15s cubic-bezier(.19,1,.22,1);transition-delay:calc(var(--l)*90ms + var(--delay,0ms))}
+[data-lines].in .line-inner{transform:none}
+.hero-title{--delay:250ms}
+
+/* 页脚大字逐字母升起 */
+[data-letters] .letter{display:inline-block;transform:translateY(60%);opacity:0;transition:transform 1.2s cubic-bezier(.19,1,.22,1),opacity 1.2s;transition-delay:calc(var(--i)*60ms)}
+[data-letters].in .letter{transform:none;opacity:1}
+
+/* 首屏 3D 窗口：滚动离开时缩小、圆角变大；首次出现时从下方展开 */
+.hero-stage{transform:scale(var(--stage-scale,1));transform-origin:center top;will-change:transform;
+ clip-path:inset(var(--stage-clip,100%) 0 0 0 round var(--radius));transition:clip-path 1.4s cubic-bezier(.77,0,.18,1)}
+.loaded .hero-stage{--stage-clip:0%}
+
+/* 图片视差：占位渐变与真实图片都放在可平移的内层 */
+.media{background:none;isolation:isolate}
+.media::before{content:"";position:absolute;inset:-9% 0;z-index:-1;transform:translateY(var(--py,0px)) scale(var(--ms,1));transition:transform .9s cubic-bezier(.2,.8,.2,1);background:
+ radial-gradient(circle at var(--cx,62%) var(--cy,58%),transparent 0 9%,#a5402a22 9.4% 10%,transparent 10.4% 17%,#a5402a1c 17.4% 18%,transparent 18.4% 26%,#a5402a16 26.4% 27%,transparent 27.4% 36%,#a5402a12 36.4% 37%,transparent 37.4% 47%,#a5402a0e 47.4% 48%,transparent 48.4%),
+ linear-gradient(135deg,var(--m1,#d9cbbb),var(--m2,#b98a73))}
+.media img,.media video{inset:-9% 0;height:118%;transform:translateY(var(--py,0px)) scale(var(--ms,1));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.work-card a:hover .media{--ms:1.06}
+
+/* 自定义光标 */
+.cursor{position:fixed;left:0;top:0;z-index:90;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--redwood);pointer-events:none;
+ display:grid;place-items:center;transform:translate(var(--x,-100px),var(--y,-100px)) scale(var(--s,1));transition:width .35s,height .35s,margin .35s,background .35s,opacity .3s;opacity:0}
+.has-cursor .cursor{opacity:1}
+.cursor-label{font:600 13px var(--font);letter-spacing:.06em;color:var(--paper);opacity:0;transition:opacity .25s;white-space:nowrap}
+.cursor.big{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--ink)}
+.cursor.big .cursor-label{opacity:1}
+.header-on-dark .cursor:not(.big){background:var(--redwood-2)}
+.has-cursor [data-cursor],.has-cursor [data-cursor] *{cursor:none}
+
+/* 磁吸按钮 */
+.magnetic{transform:translate(var(--mx,0px),var(--my,0px));transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+
+/* 菜单链接依次滑入 */
+.site-menu nav a{transform:translateY(24px);opacity:0;animation:menu-link .7s cubic-bezier(.19,1,.22,1) forwards;animation-delay:calc(var(--n)*55ms + 80ms)}
+@keyframes menu-link{to{transform:none;opacity:1}}
+
+/* 水润层：WebGL 画布固定在内容背后，按 .media 的位置绘制图片；DOM 里的占位渐变与图片隐藏，标签保留 */
+.liquid-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+main,.site-footer{position:relative;z-index:1}
+.gl-media .media::before,.gl-media .media>img,.gl-media .media>video{opacity:0}
+.gl-media .work-card a:hover .media{border-radius:var(--radius)}
+
+/* 柔软滞后：快速滚动时文字按不同“质量”落后几像素，停下后弹回（--vel 由动效层逐帧写入） */
+.section-title,.about-copy,.reel-copy,.work-head .eyebrow{translate:0 calc(var(--vel,0) * 16px)}
+.work-card .tags{translate:0 calc(var(--vel,0) * 22px)}
+.work-card h3{translate:0 calc(var(--vel,0) * 30px)}
+.work-card:nth-child(even) .tags{translate:0 calc(var(--vel,0) * 34px)}
+.work-card:nth-child(even) h3{translate:0 calc(var(--vel,0) * 46px)}
+.rings-title,.rings-body{translate:0 calc(var(--vel,0) * 20px)}
+
+/* ================= 风格化：红杉叶 · 木纹 · 年轮 ================= */
+
+/* 纸面顺纹（--grain 由 roots-redwood-wood.js 生成） */
+body{background-color:var(--paper);background-image:var(--grain,none);background-size:640px}
+
+/* 红杉叶前景层：在内容之上、顶栏之下，不拦截鼠标 */
+.foliage-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:20;pointer-events:none}
+
+/* 页脚 REDWOOD：红木纹理填字 */
+/* 逐字母动画会让每个字母成为独立图层，所以木纹填充放在每个字母上 */
+.footer-word.wood .letter{background:var(--wood) center/520px;-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* 加载幕：年轮随进度一圈圈长出，每四圈一道深色晚材 */
+.preloader-rings{position:relative;width:min(240px,46vw);aspect-ratio:1}
+.preloader-rings span{position:absolute;left:50%;top:50%;width:calc((var(--i) + 1) / 14 * 100%);aspect-ratio:1;translate:-50% -50%;
+ border:1px solid var(--redwood-2);border-radius:49% 51% 47% 53% / 52% 48% 51% 49%;
+ opacity:clamp(0,var(--load,0) * 14 - var(--i),1);transform:scale(calc(.75 + .25 * clamp(0,var(--load,0) * 14 - var(--i),1))) rotate(calc(var(--i) * 23deg));transition:opacity .3s}
+.preloader-rings span:nth-child(4n){border-width:2.5px;border-color:#7d3220}
+.preloader-rings span:first-child{background:var(--redwood-2)}
+
+/* 右下角滚动年轮 */
+.scroll-rings{position:fixed;right:var(--gutter);bottom:20px;z-index:25;width:56px;height:56px;padding:0;border-radius:50%;background:#efebe4e6;backdrop-filter:blur(6px);
+ box-shadow:0 6px 24px #0000001a;opacity:0;transition:opacity .6s,transform .4s}
+.loaded .scroll-rings{opacity:1}
+.scroll-rings:hover{transform:scale(1.08)}
+.scroll-rings svg{width:100%;height:100%;display:block}
+.scroll-rings circle{fill:none}
+.scroll-rings .ring{stroke:#cbbfae;stroke-width:1;transition:stroke .5s}
+.scroll-rings .ring.on{stroke:var(--redwood)}
+.scroll-rings .ring:nth-child(4n).on{stroke:#6e2b19;stroke-width:1.6}
+.scroll-rings .arc{stroke:var(--redwood);stroke-width:2.2;stroke-linecap:round;transform:rotate(-90deg);transform-origin:30px 30px;transition:stroke-dashoffset .2s}
+
+/* 按钮悬停：从光标处向外的年轮纹（--hx/--hy 由磁吸脚本写入） */
+.pill,.menu-toggle{position:relative;overflow:hidden;isolation:isolate}
+.pill::before,.menu-toggle::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:inherit;pointer-events:none;
+ background:repeating-radial-gradient(circle at var(--hx,50%) var(--hy,50%),transparent 0 5px,currentColor 5.5px 6.5px,transparent 7px 11px);opacity:0;transition:opacity .45s}
+.pill:hover::before,.menu-toggle:hover::before{opacity:.18}
+body.embedded .scroll-rings,body.embedded .foliage-canvas{display:none}
+
+/* 声音按钮：关闭时一条平线，开启时线条变成流动的波形（路径由脚本绘制） */
+.sound-toggle{width:44px;height:44px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;transition:background .35s}
+.sound-toggle svg{width:26px;height:12px;overflow:visible}
+.sound-toggle path{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;transition:stroke .35s}
+.sound-toggle[aria-pressed=true]{background:var(--ink)}
+.sound-toggle[aria-pressed=true] path{stroke:var(--paper)}
+.sound-toggle:hover{background:var(--ink)}.sound-toggle:hover path{stroke:var(--paper)}
+.header-on-dark .sound-toggle{background:#ffffff1f}.header-on-dark .sound-toggle path{stroke:var(--night-ink)}
+
+/* 平滑滚动接管时关闭原生平滑，避免两套滚动打架 */
+html.smooth{scroll-behavior:auto}
+
+@media(prefers-reduced-motion:reduce){
+ .preloader{display:none}
+ body:not(.loaded){overflow:auto}
+ [data-lines] .line-inner,[data-letters] .letter{transform:none;opacity:1;transition:none}
+ .hero-stage{clip-path:none;transform:none;transition:none}
+ .media::before,.media img,.media video{transform:none;transition:none}
+ .section-title,.about-copy,.reel-copy,.work-head .eyebrow,.work-card .tags,.work-card h3,.rings-title,.rings-body{translate:none!important}
+ .cursor{display:none}
+ .preloader-rings span{transition:none}
+ .site-menu nav a{animation:none;transform:none;opacity:1}
+}
+
+/* 嵌入红树谷预览时：只保留首屏，隐藏顶栏，显示“进入完整页面”。 */
+.open-full{display:none}
+body.embedded .site-header,body.embedded .site-menu,body.embedded .preloader,body.embedded .cursor{display:none!important}
+body.embedded .open-full{display:inline-flex;position:fixed;right:16px;bottom:16px;z-index:40;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:13px}
+
+@media(max-width:820px){
+ .about-grid{grid-template-columns:1fr}
+ .work-grid{grid-template-columns:1fr}
+ .work-card:nth-child(even){margin-top:0}
+ .footer-cols{grid-template-columns:1fr 1fr}
+ .reel-copy{left:var(--gutter);right:var(--gutter);top:13vh;width:auto}
+ .reel-words{gap:5vw}
+ .hero{padding-top:92px}
+ .hero-stage{min-height:56vh}
+ .site-menu nav a{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .reveal{opacity:1;transform:none;transition:none}
+ [data-roll] .roll-char{transition:none}
+ .reel-pin{height:auto}.reel-sticky{position:relative;height:auto;padding:60px 0;gap:30px}
+ .reel-frame{transform:none;border-radius:var(--radius)}
+ .reel-copy{position:static;width:auto;opacity:1;transform:none}
+ .reel-words{position:static}
+}
+/* 交互巡检：「向下探索」扩大点击范围 */
+.hero-foot a{position:relative}
+.hero-foot a::after{content:"";position:absolute;inset:-9px -6px}
+
+/* ---------- 项目详情弹窗（roots-project-dialog.js）：纸面卡片从被点的项目位置展开，背后页面虚化 ---------- */
+html.dialog-open{overflow:hidden}
+.project-dialog{width:min(1080px,calc(100vw - 2*var(--gutter)));max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:calc(var(--radius)*1.4);background:var(--paper);color:var(--ink);box-shadow:0 40px 120px #17130f55;overflow:hidden}
+.project-dialog::backdrop{background:#17130f73;backdrop-filter:blur(10px) saturate(.9)}
+.project-dialog[open]{animation:pd-in .52s cubic-bezier(.16,.84,.28,1)}
+.project-dialog[open]::backdrop{animation:pd-fade .4s ease}
+@keyframes pd-in{from{opacity:0;translate:var(--from,0 40px);scale:.55}to{opacity:1;translate:0 0;scale:1}}
+@keyframes pd-fade{from{opacity:0}}
+.pd-sheet{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain}
+.pd-media{position:sticky;top:0;align-self:start;height:min(calc(100dvh - 48px),720px);overflow:hidden;background:var(--paper-2)}
+.pd-media>img,.pd-media>video,.pd-media>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* 项目截图按 4:3 完整显示，不裁成竖条 */
+.pd-media:has(img){height:auto;aspect-ratio:4/3}
+.pd-media .media-label{z-index:1}
+.pd-content{display:flex;flex-direction:column;gap:18px;padding:clamp(28px,4vw,56px) clamp(24px,3.4vw,48px)}
+.pd-tags{margin:0;color:var(--muted);font-size:13px;letter-spacing:.06em}
+.pd-title{margin:0;font-size:clamp(28px,3.2vw,46px);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.pd-summary{margin:0;font-size:17px;line-height:1.75}
+.pd-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0;padding:16px 0;border-block:1px solid var(--line)}
+.pd-meta dt{font:11px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.pd-meta dd{margin:4px 0 0;font-weight:600;font-size:14px}
+.pd-body p{margin:0 0 14px;color:#3b342c}
+.pd-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px}
+.pd-count{font:12px var(--mono);letter-spacing:.14em;color:var(--muted)}
+.pd-close{position:absolute;right:16px;top:16px;z-index:2;width:44px;height:44px;border-radius:50%;background:#efebe4e6;font-size:24px;line-height:1;transition:background .3s,color .3s,rotate .4s}
+.pd-close:hover{background:var(--ink);color:var(--paper);rotate:90deg}
+@media(max-width:820px){
+ .pd-sheet{grid-template-columns:1fr}
+ .pd-media{position:relative;height:auto;aspect-ratio:4/3}
+ .pd-meta{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){.project-dialog[open],.project-dialog[open]::backdrop{animation:none}}
+
+/* ---------- 彩蛋：首屏根结里浮出的树根螺旋入口（roots-secret.js） ---------- */
+.root-secret{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:3;padding:10px 18px;border-radius:999px;background:#17130fd9;color:var(--night-ink);font-size:13px;letter-spacing:.06em;backdrop-filter:blur(8px);box-shadow:0 0 0 1px #c9644a66,0 0 30px #a5402a55;animation:secret-rise .9s cubic-bezier(.16,.84,.28,1)}
+.root-secret span{color:var(--redwood-2)}
+.root-secret:hover{background:var(--redwood);color:#fff}
+@keyframes secret-rise{from{opacity:0;translate:-50% 24px;filter:blur(6px)}}

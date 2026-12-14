@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的 AI 视频视觉与动效参考图鉴看板 · Visual Atlas v2</title>
+<style>
+  :root {
+    --bg: #080F1A;
+    --panel: #101A2B;
+    --panel-soft: #0C1524;
+    --border: rgba(188, 208, 236, 0.16);
+    --gold: #F2CE62;
+    --gold-soft: rgba(242, 206, 98, 0.14);
+    --cyan: #63B3ED;
+    --cyan-soft: rgba(99, 179, 237, 0.14);
+    --text: #F0F5FC;
+    --muted: #92A8C6;
+    --green: #48C78E;
+    --red: #E85555;
+    --purple: #B794F4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse at 18% 0%, #13233D 0%, var(--bg) 52%);
+    color: var(--text);
+    font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 120px;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(8, 15, 26, 0.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 30px;
+  }
+  .topbar-inner {
+    max-width: 1480px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .brand h1 {
+    font-size: 21px; font-weight: 900; letter-spacing: 0.4px;
+    background: linear-gradient(90deg, #FFF7D6, #F2CE62 65%, #90CDF4);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .brand p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .search-wrap { display: flex; align-items: center; gap: 10px; flex: 1; max-width: 440px; }
+  .search-input {
+    width: 100%; padding: 9px 15px; border-radius: 10px;
+    background: #0C1524; border: 1px solid var(--border);
+    color: var(--text); font-size: 13.5px; outline: none; transition: border-color .2s;
+  }
+  .search-input:focus { border-color: var(--gold); }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .stats-pill {
+    font-size: 12.5px; color: var(--gold); padding: 7px 13px; border-radius: 999px;
+    background: var(--gold-soft); border: 1px solid rgba(242,206,98,0.35); white-space: nowrap;
+  }
+  .repo-toggle {
+    font-size: 12.5px; font-weight: 700; color: #BEE3F8; padding: 7px 13px; border-radius: 999px;
+    background: var(--cyan-soft); border: 1px solid rgba(99,179,237,0.4); cursor: pointer; white-space: nowrap;
+  }
+  .repo-toggle:hover { background: rgba(99,179,237,0.24); }
+
+  /* Collapsible GitHub Sources Strip */
+  .repo-panel {
+    max-width: 1480px; margin: 16px auto 0; padding: 0 30px;
+  }
+  .repo-panel.collapsed { display: none; }
+  .repo-box {
+    background: rgba(14, 24, 40, 0.92); border: 1px solid rgba(99,179,237,0.28);
+    border-radius: 14px; padding: 14px 18px;
+  }
+  .repo-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .repo-head h2 { font-size: 14px; font-weight: 800; color: #BEE3F8; }
+  .repo-head span { font-size: 12px; color: var(--muted); }
+  .repo-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+  }
+  @media (max-width: 1120px) { .repo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 680px) { .repo-grid { grid-template-columns: 1fr; } }
+  .repo-item {
+    display: flex; flex-direction: column; gap: 4px; text-decoration: none;
+    background: #0B1322; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; transition: border-color .18s, transform .18s;
+  }
+  .repo-item:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .repo-name { font-size: 12.5px; font-weight: 800; color: #F5FAFF; display: flex; justify-content: space-between; gap: 6px; }
+  .repo-badge {
+    font-size: 10px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap;
+  }
+  .repo-badge.native { background: rgba(72,199,142,0.16); color: #8EF0C3; border: 1px solid rgba(72,199,142,0.4); }
+  .repo-badge.adapt  { background: rgba(242,206,98,0.14); color: #F7DE84; border: 1px solid rgba(242,206,98,0.38); }
+  .repo-desc { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+  /* Filter tabs */
+  .filters {
+    max-width: 1480px; margin: 18px auto 0; padding: 0 30px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  .tab {
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    cursor: pointer; transition: all .18s;
+  }
+  .tab:hover { border-color: rgba(242,206,98,0.45); color: var(--text); }
+  .tab.active { background: var(--gold); color: #080F1A; border-color: var(--gold); }
+  .src-chip {
+    padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: rgba(99,179,237,0.1); border: 1px solid rgba(99,179,237,0.35); color: #90CDF4;
+    cursor: pointer; transition: all .18s;
+  }
+  .src-chip.active { background: #63B3ED; color: #08121E; border-color: #63B3ED; }
+  .hint-inline { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+  /* Card Grid */
+  .grid {
+    max-width: 1480px; margin: 18px auto 0; padding: 0 30px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(332px, 1fr)); gap: 18px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px); border-color: rgba(242,206,98,0.45);
+    box-shadow: 0 16px 36px rgba(0,0,0,0.42);
+  }
+  .card.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(242,206,98,0.3), 0 16px 36px rgba(0,0,0,0.45);
+  }
+
+  /* Live Preview Stage */
+  .preview {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+    background: #070E18; border-bottom: 1px solid var(--border);
+  }
+  .card-id {
+    position: absolute; left: 10px; top: 10px; z-index: 12;
+    padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 900;
+    background: rgba(7,14,24,0.88); border: 1px solid rgba(242,206,98,0.65); color: var(--gold);
+  }
+  .cat-tag {
+    position: absolute; right: 10px; top: 10px; z-index: 12;
+    padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    background: rgba(16,28,48,0.88); border: 1px solid rgba(188,208,236,0.28); color: #C5D8F0;
+  }
+  .anim-dot {
+    position: absolute; left: 10px; bottom: 8px; z-index: 12;
+    font-size: 10px; color: #8EF0C3; background: rgba(7,14,24,0.84);
+    padding: 2px 7px; border-radius: 5px; border: 1px solid rgba(72,199,142,0.4);
+  }
+  .origin-tag {
+    position: absolute; right: 10px; bottom: 8px; z-index: 12;
+    font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+    background: rgba(10, 22, 38, 0.88); border: 1px solid rgba(99,179,237,0.45); color: #90CDF4;
+    text-decoration: none;
+  }
+  .origin-tag.local {
+    border-color: rgba(242,206,98,0.38); color: #F7DE84;
+  }
+
+  /* Card Body */
+  .body { padding: 14px 15px 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .title-row h3 { font-size: 15.5px; font-weight: 800; color: #FFFFFF; }
+  .check-btn {
+    padding: 4px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--muted);
+    cursor: pointer; white-space: nowrap; transition: all .15s;
+  }
+  .card.selected .check-btn { background: var(--gold); color: #080F1A; border-color: var(--gold); }
+  .desc { font-size: 12.5px; color: #C4D4EA; line-height: 1.48; }
+  .when { font-size: 11.8px; color: #8FA7C7; line-height: 1.42; }
+  .when b { color: #F5DC87; }
+  .prompt-box {
+    margin-top: auto; background: #0B1321; border: 1px solid rgba(188,208,236,0.14);
+    border-radius: 9px; padding: 8px 10px; font-size: 11.5px; color: #BFD2EB;
+    line-height: 1.42; font-family: "Consolas", "Microsoft YaHei", monospace;
+    max-height: 74px; overflow: hidden;
+  }
+  .actions { display: flex; gap: 8px; margin-top: 3px; }
+  .btn-copy {
+    flex: 1; padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 800;
+    background: rgba(242,206,98,0.14); border: 1px solid rgba(242,206,98,0.5); color: var(--gold);
+    cursor: pointer; transition: all .15s;
+  }
+  .btn-copy:hover { background: var(--gold); color: #080F1A; }
+  .btn-copy.copied { background: var(--green); border-color: var(--green); color: #07140E; }
+
+  /* Floating Order Dock */
+  .dock {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
+    width: min(980px, calc(100vw - 32px));
+    background: rgba(12, 22, 38, 0.96); backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(242,206,98,0.55); border-radius: 15px;
+    padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    box-shadow: 0 20px 54px rgba(0,0,0,0.72);
+  }
+  .dock-left { font-size: 13px; color: #DCE8F8; }
+  .dock-left b { color: var(--gold); }
+  .dock-btns { display: flex; gap: 9px; flex-shrink: 0; }
+  .btn-clear {
+    padding: 8px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+    background: transparent; border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+  }
+  .btn-order {
+    padding: 8px 17px; border-radius: 9px; font-size: 13px; font-weight: 900;
+    background: linear-gradient(135deg, #F8DF83, #D79E30); border: none; color: #080F1A; cursor: pointer;
+  }
+
+  /* ==================== LIVE PREVIEWS: ORIGINAL 12 ==================== */
+  .pv-newswall {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 42%, #132542, #060B14 80%);
+    perspective: 420px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .nw-card {
+    width: 74px; height: 90px; border-radius: 4px; background: #F4F1E8;
+    box-shadow: 0 12px 26px rgba(0,0,0,0.75); padding: 7px;
+    transform: rotateY(-12deg) rotateX(6deg); animation: nwFloat 4.2s ease-in-out infinite;
+  }
+  .nw-card:nth-child(2) { transform: scale(1.12) translateZ(22px); border: 1.5px solid var(--gold); animation-delay: -1.4s; }
+  .nw-card:nth-child(3) { opacity: 0.65; animation-delay: -2.8s; }
+  .nw-line { height: 5px; background: #263244; border-radius: 2px; margin-bottom: 5px; }
+  .nw-hl { height: 7px; background: #F5CE5E; border-radius: 2px; margin-bottom: 6px; width: 75%; }
+  .nw-gold { position: absolute; bottom: 20px; font-size: 24px; font-weight: 900; color: #F1EBC3; text-shadow: 0 0 18px rgba(249,236,168,0.45); letter-spacing: 2px; }
+  @keyframes nwFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+
+  .pv-cream { width: 100%; height: 100%; background: #EFECE6; display: flex; align-items: center; padding: 18px 20px; gap: 14px; }
+  .cr-frame {
+    width: 58%; height: 74%; background: #0B1422; border: 4px solid #1E1E1E; border-radius: 5px;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+    color: #F5DC87; font-weight: 900; font-size: 15px;
+  }
+  .cr-note { color: #C93B3B; font-weight: 900; font-size: 15px; line-height: 1.35; }
+  .cr-arrow { position: absolute; right: 54px; bottom: 26px; width: 86px; height: 46px; }
+  .cr-path { stroke-dasharray: 120; stroke-dashoffset: 120; animation: drawLine 3s ease-in-out infinite; }
+  @keyframes drawLine { 0%,15% { stroke-dashoffset: 120; } 55%,85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 120; } }
+
+  .pv-studio { width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #241D12, #070A0F 74%); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .st-bezel {
+    width: 84%; height: 76%; border-radius: 10px; border: 1.5px solid rgba(229,198,126,0.72);
+    box-shadow: 0 0 28px rgba(216,168,90,0.32), inset 0 0 16px rgba(0,0,0,0.6);
+    padding: 8px; display: flex; gap: 8px; background: #0C1219;
+  }
+  .st-person {
+    border-radius: 7px; background: linear-gradient(135deg, #3A4B5C, #1B2532);
+    border: 1px solid rgba(229,198,126,0.6); display: flex; align-items: center; justify-content: center;
+    color: #F4E6BE; font-size: 12px; font-weight: 800; animation: splitPerson 4.5s ease-in-out infinite;
+  }
+  .st-board {
+    border-radius: 7px; background: #141E28; border: 1px solid rgba(130,170,210,0.3);
+    display: flex; align-items: center; justify-content: center; color: #8EF0C3; font-size: 11px; font-weight: 700;
+    overflow: hidden; animation: splitBoard 4.5s ease-in-out infinite;
+  }
+  @keyframes splitPerson { 0%,25%,90%,100% { width: 100%; } 45%,75% { width: 32%; } }
+  @keyframes splitBoard  { 0%,25%,90%,100% { width: 0%; opacity: 0; } 45%,75% { width: 68%; opacity: 1; } }
+
+  .pv-3dlayer { width: 100%; height: 100%; background: radial-gradient(circle at 55% 50%, #0D2622, #070D15 75%); perspective: 520px; display: flex; align-items: center; justify-content: center; }
+  .l3-wrap { position: relative; width: 146px; height: 92px; transform-style: preserve-3d; animation: tilt3d 4.2s ease-in-out infinite; }
+  .l3 { position: absolute; inset: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+  .l3-back { background: rgba(20,34,54,0.8); border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.35); font-size: 26px; animation: zBack 4.2s ease-in-out infinite; }
+  .l3-mid  { background: rgba(16,44,40,0.75); border: 2px solid #48C78E; color: #9CF2CA; font-size: 13px; box-shadow: 0 0 18px rgba(72,199,142,0.35); }
+  .l3-top  { border: 1.5px dashed #F2CE62; color: #F7DE84; font-size: 11px; align-items: flex-start; justify-content: flex-start; padding: 6px 8px; animation: zFront 4.2s ease-in-out infinite; }
+  @keyframes tilt3d { 0%,18%,92%,100% { transform: rotateY(0deg); } 40%,74% { transform: rotateY(-28deg) rotateX(8deg); } }
+  @keyframes zBack  { 0%,18%,92%,100% { transform: translateZ(0px); } 40%,74% { transform: translateZ(-28px); } }
+  @keyframes zFront { 0%,18%,92%,100% { transform: translateZ(0px); } 40%,74% { transform: translateZ(32px); } }
+
+  .pv-fastcut { width: 100%; height: 100%; background: #091220; display: flex; align-items: center; justify-content: center; }
+  .fc-box {
+    width: 72%; height: 60%; border-radius: 10px; border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900;
+    animation: beatCut 2.4s steps(1) infinite, beatPulse 0.6s ease-out infinite;
+  }
+  @keyframes beatCut { 0% { background: #142642; color: #FFF; } 25% { background: #1E2E1E; color: #8EF0C3; } 50% { background: #2D2212; color: #F7DE84; } 75% { background: #27172E; color: #E2B6FF; } }
+  @keyframes beatPulse { 0% { transform: scale(1.1); filter: blur(2px); } 35%,100% { transform: scale(1); filter: blur(0); } }
+
+  .pv-spot { width: 100%; height: 100%; background: #080E18; display: flex; align-items: center; justify-content: center; }
+  .spot-paper { width: 82%; padding: 13px 15px; border-radius: 8px; background: #EAE6DC; color: #242B35; font-size: 12.5px; line-height: 1.55; position: relative; overflow: hidden; }
+  .spot-hl { background: #F9DC6E; color: #161B24; padding: 1px 5px; border-radius: 3px; font-weight: 900; }
+  .spot-mask {
+    position: absolute; top: 0; bottom: 0; left: -45%; right: -45%; pointer-events: none;
+    background: radial-gradient(ellipse 96px 46px at 50% 50%, transparent 48%, rgba(5,10,18,0.74) 100%);
+    animation: spotMove 3.6s ease-in-out infinite;
+  }
+  @keyframes spotMove { 0%,100% { transform: translateX(-14%); } 50% { transform: translateX(14%); } }
+
+  .pv-flip { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; animation: bgFlip 4.2s ease-in-out infinite; }
+  .fl-screen {
+    width: 58%; height: 62%; border-radius: 7px; background: #0B1526; border: 4px solid #1E1E1E;
+    display: flex; align-items: center; justify-content: center; color: #F5DC87; font-weight: 900; font-size: 15px;
+    animation: boxFlip 4.2s ease-in-out infinite;
+  }
+  @keyframes bgFlip  { 0%,35%,92%,100% { background: #08101C; } 52%,82% { background: #EFECE6; } }
+  @keyframes boxFlip { 0%,35%,92%,100% { transform: perspective(400px) rotateY(-20deg) scale(1.1); } 52%,82% { transform: perspective(400px) rotateY(0deg) scale(0.92); } }
+
+  .pv-curve { width: 100%; height: 100%; background: radial-gradient(circle at 50% 60%, #132542, #070E18); padding: 18px; }
+  .cv-line { stroke-dasharray: 290; stroke-dashoffset: 290; animation: growCurve 3.4s ease-in-out infinite; }
+  @keyframes growCurve { 0%,10% { stroke-dashoffset: 290; } 60%,88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 290; } }
+
+  .pv-fan { width: 100%; height: 100%; background: radial-gradient(circle at 26% 52%, #2B3B55, #070E18 68%); display: flex; align-items: center; justify-content: center; gap: 6px; perspective: 450px; }
+  .fan-c {
+    width: 66px; height: 78px; border-radius: 8px; background: #142540; border: 1.5px solid rgba(188,208,236,0.4);
+    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #DCE8F8;
+    animation: fanBob 3.6s ease-in-out infinite;
+  }
+  .fan-c:nth-child(1) { transform: rotateY(18deg) translateY(6px); }
+  .fan-c:nth-child(2) { width: 80px; height: 92px; border: 2px solid var(--gold); color: var(--gold); box-shadow: 0 0 20px rgba(242,206,98,0.28); animation-delay: -1.2s; }
+  .fan-c:nth-child(3) { transform: rotateY(-18deg) translateY(6px); animation-delay: -2.4s; }
+  @keyframes fanBob { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+
+  .pv-chap { width: 100%; height: 100%; background: #08101C; padding: 34px 14px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+  .ch-bar { display: flex; align-items: center; gap: 5px; background: rgba(16,28,46,0.92); border: 1px solid rgba(242,206,98,0.3); border-radius: 8px; padding: 5px 8px; }
+  .ch-item { flex: 1; height: 22px; border-radius: 5px; background: rgba(255,255,255,0.06); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 800; color: #B5C8E2; }
+  .ch-item.done { background: rgba(242,206,98,0.22); color: #F8E29B; }
+  .ch-fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #E8B84A, #F7DE84); animation: progFill 3.2s linear infinite; }
+  .ch-item.act span { position: relative; z-index: 2; color: #09101B; }
+  .ch-rec { font-size: 10px; font-family: Consolas, monospace; color: #F5DC87; white-space: nowrap; }
+  .ch-rec b { color: #FF5B5B; animation: blinkRec 1s infinite; }
+  @keyframes progFill { 0% { width: 0%; } 85%,100% { width: 100%; } }
+  @keyframes blinkRec { 0%,49% { opacity: 1; } 50%,100% { opacity: 0.25; } }
+
+  .pv-nodes { width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #11223B, #070E18); display: flex; align-items: center; justify-content: center; gap: 9px; }
+  .nd { padding: 8px 13px; border-radius: 9px; background: #102135; border: 1.5px solid rgba(184,196,212,0.5); font-size: 11.5px; font-weight: 800; color: #F2F7FF; }
+  .nd.gold { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 18px rgba(242,206,98,0.28); animation: ndPulse 2.4s ease-in-out infinite; }
+  .nd-arr { color: var(--gold); font-weight: 900; }
+  @keyframes ndPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+
+  .pv-meta { width: 100%; height: 100%; background: linear-gradient(135deg, #1A2F4B 0%, #2A1F42 50%, #12292A 100%); display: flex; align-items: center; justify-content: space-around; padding: 14px; }
+  .mt-orb { width: 66px; height: 66px; border-radius: 50%; background: conic-gradient(from 0deg, #F5CE5E, #48C78E, #63B3ED, #E85555, #F5CE5E); filter: blur(1px); animation: spinOrb 5s linear infinite; box-shadow: 0 0 26px rgba(242,206,98,0.35); }
+  .mt-card { width: 144px; padding: 9px 11px; border-radius: 9px; background: #F7F4EC; color: #1A2230; box-shadow: 0 12px 26px rgba(0,0,0,0.55); font-size: 11px; line-height: 1.5; font-weight: 700; }
+  .mt-card b { color: #C93B3B; display: block; margin-bottom: 2px; font-size: 11.5px; }
+  @keyframes spinOrb { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* ==================== LIVE PREVIEWS: 12 NEW GITHUB-INSPIRED ==================== */
+  /* #T01 Decrypted Text */
+  .pv-decrypt {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #0E2326, #060B12 78%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  }
+  .dc-code { font-family: Consolas, monospace; font-size: 11px; color: #48C78E; letter-spacing: 2px; opacity: 0.8; }
+  .dc-text { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 21px; font-weight: 900; color: #F5FAFF; letter-spacing: 2px; text-shadow: 0 0 16px rgba(72,199,142,0.45); }
+
+  /* #T02 Blur Text Reveal */
+  .pv-blurtxt {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 45%, #19243A, #070C15 76%);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .bt-w { font-size: 20px; font-weight: 900; color: #F7FAFF; animation: blurWord 3.4s ease-out -1.1s infinite; }
+  .bt-w:nth-child(2) { color: var(--gold); animation-delay: -0.9s; }
+  .bt-w:nth-child(3) { animation-delay: -0.7s; }
+  @keyframes blurWord {
+    0% { opacity: 0; filter: blur(10px); transform: translateY(12px); }
+    25%,78% { opacity: 1; filter: blur(0px); transform: translateY(0); }
+    100% { opacity: 0; filter: blur(6px); transform: translateY(-6px); }
+  }
+
+  /* #T03 Shiny Metallic Text */
+  .pv-shiny {
+    width: 100%; height: 100%; background: #070B12;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  }
+  .sh-title {
+    font-size: 26px; font-weight: 900; letter-spacing: 3px;
+    background: linear-gradient(110deg, #566378 25%, #FFF8DC 46%, #F2CE62 52%, #566378 72%);
+    background-size: 240% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shineSweep 2.8s linear infinite;
+  }
+  .sh-sub { font-size: 11px; color: #7C92B2; letter-spacing: 3px; }
+  @keyframes shineSweep { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+
+  /* #T04 Rough Notation Hand-Drawn Highlight & Circle */
+  .pv-rough {
+    width: 100%; height: 100%; background: #F1EEE7;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    color: #1F2633; font-size: 16px; font-weight: 900;
+  }
+  .rg-row { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 2px 6px; }
+  .rg-mark { position: relative; z-index: 2; padding: 0 5px; }
+  .rg-hl {
+    position: absolute; left: 0; top: 3px; bottom: 2px; z-index: -1; border-radius: 3px;
+    background: rgba(250, 212, 86, 0.85); transform: rotate(-1.2deg);
+    animation: roughHl 3.2s ease-in-out infinite;
+  }
+  .rg-circle { position: absolute; inset: -7px -12px; width: calc(100% + 24px); height: calc(100% + 14px); pointer-events: none; }
+  .rg-stroke { stroke-dasharray: 260; stroke-dashoffset: 260; animation: roughDraw 3.2s ease-in-out infinite; }
+  @keyframes roughHl { 0%,12% { width: 0%; } 42%,86% { width: 100%; } 100% { width: 0%; } }
+  @keyframes roughDraw { 0%,30% { stroke-dashoffset: 260; } 64%,88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 260; } }
+
+  /* #M09 Border Beam */
+  .pv-beamcard {
+    width: 100%; height: 100%; background: #070C16;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .bb-shell {
+    position: relative; width: 74%; height: 62%; border-radius: 13px; padding: 2px; overflow: hidden;
+    background: rgba(188,208,236,0.14);
+  }
+  .bb-spin {
+    position: absolute; inset: -65%;
+    background: conic-gradient(from 0deg, transparent 0deg, transparent 250deg, #63B3ED 295deg, #F2CE62 340deg, transparent 360deg);
+    animation: spinOrb 3s linear infinite;
+  }
+  .bb-inner {
+    position: relative; z-index: 2; width: 100%; height: 100%; border-radius: 11px;
+    background: linear-gradient(145deg, #101B2E, #0A1220);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  }
+  .bb-inner b { font-size: 15px; color: #FFF8DC; }
+  .bb-inner span { font-size: 11px; color: #90CDF4; }
+
+  /* #M10 Animated Beam Multi-Node */
+  .pv-animbeam {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #10203A, #070C15);
+    display: flex; align-items: center; justify-content: center; padding: 10px;
+  }
+  .ab-flow { stroke-dasharray: 28 110; animation: beamFlow 2.1s linear infinite; }
+  .ab-flow.d2 { animation-delay: -0.7s; }
+  .ab-flow.d3 { animation-delay: -1.4s; }
+  @keyframes beamFlow { from { stroke-dashoffset: 138; } to { stroke-dashoffset: 0; } }
+
+  /* #M11 Number Ticker */
+  .pv-ticker {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 48%, #1A233A, #070C16 76%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  }
+  .tk-num { font-size: 38px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--gold); text-shadow: 0 0 24px rgba(242,206,98,0.35); }
+  .tk-lbl { font-size: 11.5px; color: #A0B7D4; letter-spacing: 1.5px; }
+
+  /* #M12 Orbiting Circles */
+  .pv-orbit {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #12213B, #070C15 76%);
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .ob-core {
+    width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #F8DF83, #D79E30);
+    color: #09101B; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 22px rgba(242,206,98,0.45); z-index: 3;
+  }
+  .ob-ring {
+    position: absolute; border-radius: 50%; border: 1px dashed rgba(188,208,236,0.3);
+    animation: spinOrb 8s linear infinite;
+  }
+  .ob-r1 { width: 92px; height: 92px; animation-delay: -2.6s; }
+  .ob-r2 { width: 142px; height: 142px; animation-duration: 13s; animation-direction: reverse; }
+  .ob-dot {
+    position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    padding: 2px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 800;
+    background: #132845; border: 1px solid #63B3ED; color: #BEE3F8;
+  }
+  .ob-dot.g { top: auto; bottom: -8px; border-color: #48C78E; color: #8EF0C3; }
+
+  /* #M13 Typing Code Block */
+  .pv-code {
+    width: 100%; height: 100%; background: #070C16;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cd-win {
+    width: 82%; border-radius: 9px; background: #0E1626; border: 1px solid rgba(188,208,236,0.22);
+    padding: 9px 12px; font-family: Consolas, monospace; font-size: 11px; line-height: 1.65;
+  }
+  .cd-dots { display: flex; gap: 5px; margin-bottom: 6px; }
+  .cd-dots i { width: 7px; height: 7px; border-radius: 50%; display: block; background: #E85555; }
+  .cd-dots i:nth-child(2) { background: #F2CE62; }
+  .cd-dots i:nth-child(3) { background: #48C78E; }
+  .cd-line { color: #6E85A3; white-space: nowrap; overflow: hidden; }
+  .cd-line.hi {
+    color: #F8E39A; background: rgba(242,206,98,0.14); border-left: 2.5px solid var(--gold);
+    padding-left: 6px; margin: 2px -6px; width: 0; animation: typeCode 3.2s steps(24) -1.5s infinite;
+  }
+  @keyframes typeCode { 0%,8% { width: 0; } 52%,88% { width: calc(100% + 12px); } 100% { width: 0; } }
+
+  /* #M14 Before/After Wipe */
+  .pv-wipe { position: relative; width: 100%; height: 100%; overflow: hidden; }
+  .wp-old {
+    position: absolute; inset: 0; background: #1E222B; color: #8992A2;
+    display: flex; align-items: center; justify-content: flex-end; padding-right: 18px; font-size: 14px; font-weight: 800;
+  }
+  .wp-new-wrap {
+    position: absolute; left: 0; top: 0; bottom: 0; overflow: hidden;
+    border-right: 3px solid var(--gold); box-shadow: 4px 0 18px rgba(242,206,98,0.55);
+    background: linear-gradient(135deg, #12294D, #0B1930 62%, #241E42);
+    animation: wipeWidth 3.6s ease-in-out -1.1s infinite;
+  }
+  .wp-new-inner {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 340px;
+    display: flex; align-items: center; padding-left: 20px; color: var(--gold); font-size: 15px; font-weight: 900;
+    text-shadow: 0 0 14px rgba(242,206,98,0.4);
+  }
+  @keyframes wipeWidth { 0%,12% { width: 28%; } 52%,82% { width: 74%; } 100% { width: 28%; } }
+
+  /* #M15 Iris / Blinds Transition */
+  .pv-iris {
+    position: relative; width: 100%; height: 100%; background: #0C1524;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ir-base { font-size: 15px; font-weight: 800; color: #7F97B8; }
+  .ir-over {
+    position: absolute; inset: 0; background: linear-gradient(135deg, #1E3A5F, #132844);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: #F7DE84;
+    animation: irisOpen 3.2s ease-in-out -1.2s infinite;
+  }
+  @keyframes irisOpen {
+    0%,15% { clip-path: circle(0% at 50% 50%); }
+    52%,82% { clip-path: circle(78% at 50% 50%); }
+    100% { clip-path: circle(0% at 50% 50%); }
+  }
+
+  /* #S04 Aurora Mesh Stage */
+  .pv-aurora {
+    position: relative; width: 100%; height: 100%; background: #060913; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .au-blob {
+    position: absolute; width: 180px; height: 130px; border-radius: 50%; filter: blur(32px); opacity: 0.55;
+    animation: auDrift 5.5s ease-in-out infinite;
+  }
+  .au-b1 { background: #38BDF8; left: -20px; top: -15px; }
+  .au-b2 { background: #8B5CF6; right: -20px; bottom: -20px; animation-delay: -2.6s; }
+  .au-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(188,208,236,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(188,208,236,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .au-txt { position: relative; z-index: 2; font-size: 17px; font-weight: 900; color: #F4F9FF; letter-spacing: 2px; text-shadow: 0 0 18px rgba(99,179,237,0.55); }
+  @keyframes auDrift { 0%,100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(28px, 14px) scale(1.15); } }
+
+  /* ==================== LIVE PREVIEWS: 8 NEW 3D & SPATIAL MATRIX ==================== */
+  /* #D01 3D Tilted Marquee Matrix */
+  .pv-m3d {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 45%, #132542, #060A12 80%);
+    perspective: 460px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .m3d-stage {
+    display: flex; gap: 8px; transform: rotateX(34deg) rotateZ(-16deg) scale(1.06);
+    transform-style: preserve-3d;
+  }
+  .m3d-col { display: flex; flex-direction: column; gap: 7px; animation: m3dUp 4.2s ease-in-out infinite alternate; }
+  .m3d-col.rev { animation-name: m3dDown; }
+  .m3d-tile {
+    width: 58px; height: 38px; border-radius: 6px; background: linear-gradient(145deg, #162B4A, #0D1A2F);
+    border: 1px solid rgba(144,205,244,0.34); box-shadow: 0 8px 16px rgba(0,0,0,0.6);
+    display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; color: #90CDF4;
+  }
+  .m3d-tile.hi {
+    border-color: var(--gold); color: var(--gold); background: linear-gradient(145deg, #2B2413, #15140D);
+    transform: translateZ(16px); box-shadow: 0 12px 24px rgba(242,206,98,0.28);
+  }
+  @keyframes m3dUp   { from { transform: translateY(-14px); } to { transform: translateY(14px); } }
+  @keyframes m3dDown { from { transform: translateY(14px); } to { transform: translateY(-14px); } }
+
+  /* #D02 3D Cylinder Carousel */
+  .pv-car3d {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 55%, #162642, #070C15 76%);
+    perspective: 520px; display: flex; align-items: center; justify-content: center;
+  }
+  .car-ring {
+    position: relative; width: 78px; height: 86px; transform-style: preserve-3d;
+    animation: carSpin 7.2s linear infinite;
+  }
+  .car-face {
+    position: absolute; inset: 0; border-radius: 9px; background: rgba(18, 35, 62, 0.92);
+    border: 1.5px solid rgba(144,205,244,0.45); color: #DCE8F8; font-size: 11px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(0,0,0,0.55);
+  }
+  .car-face.f1 { transform: rotateY(0deg) translateZ(92px); border-color: var(--gold); color: var(--gold); }
+  .car-face.f2 { transform: rotateY(72deg) translateZ(92px); }
+  .car-face.f3 { transform: rotateY(144deg) translateZ(92px); }
+  .car-face.f4 { transform: rotateY(216deg) translateZ(92px); }
+  .car-face.f5 { transform: rotateY(288deg) translateZ(92px); }
+  @keyframes carSpin { from { transform: rotateX(-6deg) rotateY(0deg); } to { transform: rotateX(-6deg) rotateY(-360deg); } }
+
+  /* #D03 Z-Axis Depth Flythrough */
+  .pv-zfly {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #10243E, #050911 80%);
+    perspective: 420px; position: relative; overflow: hidden;
+  }
+  .zf-layer {
+    position: absolute; left: 50%; top: 50%; width: 138px; height: 82px; margin: -41px 0 0 -69px;
+    border-radius: 9px; border: 1.5px solid rgba(99,179,237,0.55); background: rgba(15, 31, 56, 0.72);
+    display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 900; color: #BEE3F8;
+    animation: zFly 3.6s linear infinite;
+  }
+  .zf-layer.l2 { animation-delay: -1.2s; border-color: var(--gold); color: var(--gold); }
+  .zf-layer.l3 { animation-delay: -2.4s; border-color: #48C78E; color: #8EF0C3; }
+  @keyframes zFly {
+    0%   { transform: translate3d(-34px, -14px, -280px) scale(0.55); opacity: 0; }
+    22%  { opacity: 0.95; }
+    78%  { opacity: 0.95; }
+    100% { transform: translate3d(26px, 12px, 190px) scale(1.22); opacity: 0; }
+  }
+
+  /* #D04 3D Spatial Dot Matrix Wave */
+  .pv-dotmat {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 55%, #12233E, #060B13 78%);
+    perspective: 420px; display: flex; align-items: center; justify-content: center;
+  }
+  .dm-plane {
+    display: grid; grid-template-columns: repeat(5, 22px); gap: 9px;
+    transform: rotateX(56deg) rotateZ(-36deg); transform-style: preserve-3d;
+  }
+  .dm-cell {
+    width: 22px; height: 22px; border-radius: 5px; background: rgba(99,179,237,0.22);
+    border: 1px solid rgba(99,179,237,0.55); box-shadow: 0 0 12px rgba(99,179,237,0.25);
+    animation: dmPulse 2.4s ease-in-out infinite;
+  }
+  .dm-cell.c1 { animation-delay: -0.3s; }
+  .dm-cell.c2 { animation-delay: -0.6s; background: rgba(242,206,98,0.45); border-color: var(--gold); box-shadow: 0 0 18px rgba(242,206,98,0.55); }
+  .dm-cell.c3 { animation-delay: -0.9s; background: rgba(72,199,142,0.34); border-color: #48C78E; }
+  @keyframes dmPulse { 0%,100% { transform: translateZ(0px); } 50% { transform: translateZ(26px); } }
+
+  /* #D05 Isometric 3D Blocks Matrix */
+  .pv-iso {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #14223B, #070C15 78%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .iso-g { animation: isoFloat 3.2s ease-in-out infinite; }
+  .iso-g.d2 { animation-delay: -1.0s; }
+  .iso-g.d3 { animation-delay: -2.0s; }
+  @keyframes isoFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+
+  /* #D06 3D Perspective Horizon Grid */
+  .pv-pgrid {
+    position: relative; width: 100%; height: 100%; overflow: hidden;
+    background: linear-gradient(180deg, #070C18 0%, #101F3B 46%, #070C16 100%);
+    perspective: 260px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 34px;
+  }
+  .pg-title { position: relative; z-index: 3; font-size: 16px; font-weight: 900; color: var(--gold); letter-spacing: 2px; text-shadow: 0 0 18px rgba(242,206,98,0.45); }
+  .pg-hor { position: absolute; left: 0; right: 0; top: 47%; height: 2px; background: linear-gradient(90deg, transparent, #63B3ED, var(--gold), #63B3ED, transparent); z-index: 2; }
+  .pg-floor {
+    position: absolute; left: -35%; right: -35%; top: 47%; height: 120%;
+    transform: rotateX(68deg); transform-origin: top center;
+    background-image: linear-gradient(rgba(99,179,237,0.34) 1px, transparent 1px), linear-gradient(90deg, rgba(99,179,237,0.34) 1px, transparent 1px);
+    background-size: 28px 28px; animation: gridScroll 2.2s linear infinite;
+  }
+  @keyframes gridScroll { from { background-position: 0 0; } to { background-position: 0 28px; } }
+
+  /* #D07 3D Glass Cube Stage */
+  .pv-cube {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #172844, #070C15 76%);
+    perspective: 460px; display: flex; align-items: center; justify-content: center;
+  }
+  .cb-wrap {
+    position: relative; width: 68px; height: 68px; transform-style: preserve-3d;
+    animation: cubeTurn 6.4s linear infinite;
+  }
+  .cb-f {
+    position: absolute; inset: 0; border-radius: 7px; border: 1.5px solid rgba(242,206,98,0.68);
+    background: rgba(18, 36, 64, 0.78); color: #F7DE84; font-size: 11px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 14px rgba(99,179,237,0.22);
+  }
+  .cb-f.f1 { transform: translateZ(34px); }
+  .cb-f.f2 { transform: rotateY(90deg) translateZ(34px); border-color: #63B3ED; color: #BEE3F8; }
+  .cb-f.f3 { transform: rotateY(180deg) translateZ(34px); border-color: #48C78E; color: #8EF0C3; }
+  .cb-f.f4 { transform: rotateY(-90deg) translateZ(34px); border-color: #B794F4; color: #E2C6FF; }
+  .cb-f.f5 { transform: rotateX(90deg) translateZ(34px); }
+  .cb-f.f6 { transform: rotateX(-90deg) translateZ(34px); }
+  @keyframes cubeTurn { from { transform: rotateX(-18deg) rotateY(22deg); } to { transform: rotateX(-18deg) rotateY(382deg); } }
+
+  /* #D08 3D Double-Sided Flip Insight Card */
+  .pv-flipcard {
+    width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #1C2034, #070B13 78%);
+    perspective: 520px; display: flex; align-items: center; justify-content: center;
+  }
+  .fc3-body {
+    position: relative; width: 178px; height: 92px; transform-style: preserve-3d;
+    animation: cardFlip3d 4.2s ease-in-out -2.3s infinite;
+  }
+  .fc3-side {
+    position: absolute; inset: 0; border-radius: 11px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    font-weight: 900; box-shadow: 0 14px 28px rgba(0,0,0,0.55);
+  }
+  .fc3-front { background: linear-gradient(145deg, #32161E, #1B0D12); border: 1.5px solid #E85555; color: #FFB3B3; }
+  .fc3-back  { background: linear-gradient(145deg, #2A2411, #141724); border: 1.5px solid var(--gold); color: var(--gold); transform: rotateY(180deg); }
+  .fc3-side small { font-size: 10.5px; opacity: 0.85; font-weight: 700; }
+  @keyframes cardFlip3d {
+    0%,28% { transform: rotateY(0deg) rotateX(6deg); }
+    48%,78% { transform: rotateY(180deg) rotateX(6deg); }
+    100% { transform: rotateY(360deg) rotateX(6deg); }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>AI 视频视觉与动效参考图鉴看板 · Visual Atlas v2.2</h1>
+        <p>12 张自研主力 + 12 张 GitHub 高星精选 + 8 张三维动画与空间矩阵 · 离线循环预览 + Remotion 逐帧点菜</p>
+      </div>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="text" placeholder="搜索动效 / 场景 / 开源库（如：三维、矩阵、立方体、Magic UI、解密）...">
+      </div>
+      <div class="header-right">
+        <button class="repo-toggle" id="repoToggle">GitHub 开源源库 (8) ▾</button>
+        <div class="stats-pill" id="countPill">显示 32 / 共 32 张卡</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="repo-panel" id="repoPanel">
+    <div class="repo-box">
+      <div class="repo-head">
+        <h2>GitHub 精选开源动效与三维参考源（点击可直达原仓库）</h2>
+        <span>绿色「Remotion 原生」可直接按帧接入；金色「逐帧复刻」由 Codex 按 useCurrentFrame() 无闪烁复刻，不引入多余重型依赖</span>
+      </div>
+      <div class="repo-grid" id="repoGrid"></div>
+    </div>
+  </section>
+
+  <nav class="filters" id="filterBar">
+    <button class="tab active" data-cat="全部">全部</button>
+    <button class="tab" data-cat="风格基线">风格基线</button>
+    <button class="tab" data-cat="开场与转场">开场与转场</button>
+    <button class="tab" data-cat="文字动效">文字动效</button>
+    <button class="tab" data-cat="三维与空间矩阵">三维与空间矩阵</button>
+    <button class="tab" data-cat="信息与数据">信息与数据</button>
+    <button class="tab" data-cat="包装与分屏">包装与分屏</button>
+    <button class="tab" data-cat="节奏与转化">节奏与转化</button>
+    <button class="src-chip" id="onlyGithubBtn">仅看 GitHub 开源灵感</button>
+    <span class="hint-inline">点每张卡右上「+ 加入点菜」，底栏一键复制发我即可开片</span>
+  </nav>
+
+  <main class="grid" id="cardGrid"></main>
+
+  <div class="dock">
+    <div class="dock-left" id="dockStatus">尚未勾选卡片（勾选 2–4 张后可一键生成新片点菜指令发给 AI）</div>
+    <div class="dock-btns">
+      <button class="btn-clear" id="btnClear">清空勾选</button>
+      <button class="btn-order" id="btnOrder">一键复制点菜指令</button>
+    </div>
+  </div>
+
+<script>
+const GITHUB_REPOS = [
+  {
+    name: 'magicuidesign/magicui',
+    url: 'https://github.com/magicuidesign/magicui',
+    mode: 'adapt',
+    badge: '逐帧复刻',
+    desc: '高星设计工程动效库：流光描边 Border Beam、节点脉冲连线、滚动数字、轨道生态图。'
+  },
+  {
+    name: 'DavidHDev/react-bits',
+    url: 'https://github.com/DavidHDev/react-bits',
+    mode: 'adapt',
+    badge: '逐帧复刻',
+    desc: '极全 React 动效集合：矩阵解密文字、柔焦逐词浮现、金属扫光大字、动态文字排版。'
+  },
+  {
+    name: 'rough-stuff/rough-notation',
+    url: 'https://github.com/rough-stuff/rough-notation',
+    mode: 'native',
+    badge: 'Remotion 原生',
+    desc: '手绘荧光马克笔、红笔圈画、双下划线、删除线批注（有官方 Remotion 适配思路）。'
+  },
+  {
+    name: 'av/remotion-bits',
+    url: 'https://github.com/av/remotion-bits',
+    mode: 'native',
+    badge: 'Remotion 原生',
+    desc: '专攻 Remotion 的可组合动画积木：代码块打字高亮、动态文字、粒子与 3D 轮播。'
+  },
+  {
+    name: 'lifeprompt-team/remotion-scenes',
+    url: 'https://github.com/lifeprompt-team/remotion-scenes',
+    mode: 'native',
+    badge: 'Remotion 原生',
+    desc: '200+ 开源 Remotion 场景：虹膜/百叶窗转场、极光网格背景、数据图表与片头模板。'
+  },
+  {
+    name: 'codse/animata + @remotion/transitions',
+    url: 'https://github.com/codse/animata',
+    mode: 'adapt',
+    badge: '组合复刻',
+    desc: '前后对比滑帘、卡片形变与官方 TransitionSeries 踩拍转场组合，适合反差对比。'
+  },
+  {
+    name: 'remotion-dev/template-three',
+    url: 'https://github.com/remotion-dev/template-three',
+    mode: 'native',
+    badge: 'Remotion 3D',
+    desc: 'Remotion 官方 @remotion/three 三维模板：通过 <ThreeCanvas> 逐帧驱动真 3D 场景与模型。'
+  },
+  {
+    name: 'pmndrs/react-three-fiber + drei',
+    url: 'https://github.com/pmndrs/react-three-fiber',
+    mode: 'native',
+    badge: '真 3D 底座',
+    desc: 'React 最强 WebGL/Three.js 渲染生态：立体点阵波浪、相机推拉环绕、立体几何矩阵与灯光。'
+  }
+];
+
+const CARDS = [
+  /* ===== 原有 12 张已验证主力 ===== */
+  {
+    id: '#S01', cat: '风格基线', origin: '自研已验证', repoUrl: '',
+    title: '暗蓝布纹新闻墙（已验证主力）',
+    desc: '深海蓝固定绒布质感 + 径向暗角 + 透视卡片墙 + 暖金大字与稳定白字字幕，权威感与科技感拉满。',
+    when: '全片主视觉基调、AI 实测复盘、财经/科技硬核拆解。',
+    prompt: '采用暗蓝布纹新闻墙风格（复用 src/style/news_style.ts）：#070E18 深蓝布纹底 + 径向暗角 + 暖金 #F1EBC3 大字 + 3D 透视景深卡片 + 底部安全区白字字幕，标题零叠字切换。',
+    preview: `<div class="pv-newswall">
+      <div class="nw-card"><div class="nw-hl"></div><div class="nw-line"></div><div class="nw-line"></div></div>
+      <div class="nw-card"><div class="nw-hl"></div><div class="nw-line"></div><div class="nw-line"></div><div class="nw-line"></div></div>
+      <div class="nw-card"><div class="nw-hl"></div><div class="nw-line"></div><div class="nw-line"></div></div>
+      <div class="nw-gold">7250亿</div>
+    </div>`
+  },
+  {
+    id: '#S02', cat: '风格基线', origin: '自研已验证', repoUrl: '',
+    title: '暖白纸画框 + 红笔手绘批注',
+    desc: '高级暖白纸底色（#EFECE6）配精致黑边演示画框，右侧留白淡入克制红字 + SVG 手绘弯箭头一笔勾出。',
+    when: '从“成果炫技”切入“方法论/核心问题拆解”，制造强烈明暗情绪反转。',
+    prompt: '切换到暖白纸画布（#EFECE6），画面居中偏左落入黑色细边框演示画框，右侧留白处淡入红色极简批注关键词，并用 SVG stroke-dashoffset 一笔勾出红色手绘弯箭头指向画面核心。',
+    preview: `<div class="pv-cream">
+      <div class="cr-frame">核心成果画面</div>
+      <div class="cr-note">全片只问<br>这一句</div>
+      <svg class="cr-arrow" viewBox="0 0 90 50" fill="none">
+        <path class="cr-path" d="M 76 6 Q 52 40, 10 28" stroke="#C93B3B" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>`
+  },
+  {
+    id: '#S04', cat: '风格基线', origin: 'GitHub · Remotion Scenes', repoUrl: 'https://github.com/lifeprompt-team/remotion-scenes',
+    title: '柔和极光网格暗影舞台（Aurora）',
+    desc: '纯黑基底叠加缓慢漂移的低饱和紫青极光柔雾 + 极细透视网格，未来感与科技测评质感拉满。',
+    when: '想跳出暗蓝新闻墙换新口味时，适合 AI 产品测评、模型对比、前沿工具盘点。',
+    prompt: '参考 lifeprompt-team/remotion-scenes 的 Aurora Mesh 风格，用 Remotion useCurrentFrame() 驱动双色低饱和极光柔雾（#38BDF8 / #8B5CF6，低透明度防抢文字）缓速漂移，叠加极细暗色网格底纹。',
+    preview: `<div class="pv-aurora"><div class="au-blob au-b1"></div><div class="au-blob au-b2"></div><div class="au-grid"></div><div class="au-txt">AURORA STAGE</div></div>`
+  },
+  {
+    id: '#S03', cat: '包装与分屏', origin: '自研已验证', repoUrl: '',
+    title: '影棚微倾画框 ⇄ 左人像右大屏',
+    desc: '普通书桌实拍口播套入暖光外晕微倾画框；讲干货时丝滑弹簧收缩为左 28% 人像框 + 右 69% 演示黑板。',
+    when: '有真人出镜口播时全程包装（直接复用 Remotion <StudioTalkingFrame /> 组件）。',
+    prompt: '复用 <StudioTalkingFrame /> 组件：单人口播用 solo 暖光微倾 3D 画框；切入干货演示时在转折帧用 transitionFrame 丝滑弹簧过渡到左 28% 圆角人像 + 右 69% 深色演示黑板（竖屏自动转上下分屏）。',
+    preview: `<div class="pv-studio"><div class="st-bezel"><div class="st-person">口播框</div><div class="st-board">右侧演示黑板</div></div></div>`
+  },
+  {
+    id: '#M07', cat: '包装与分屏', origin: '自研已验证', repoUrl: '',
+    title: '顶部常驻章节进度条 + REC 码',
+    desc: '极薄克制的顶部 4–5 章导航栏，当前章内部平滑流光填充，右上角挂呼吸小红点 ● REC 实时帧码。',
+    when: '2 分钟以上干货/教程视频全片常驻，直接拉升专业感与完播预期（复用 <ChapterProgressBar />）。',
+    prompt: '全片顶部常驻 <ChapterProgressBar /> 组件，拆成 4–5 个 2–4 字大章（如 痛点 / 踩坑 / 方法 / 团队 / 方向），开启 showRecTimecode 与跨场连续帧偏移 globalFrameOffset。',
+    preview: `<div class="pv-chap">
+      <div class="ch-bar">
+        <div class="ch-item done">痛点</div>
+        <div class="ch-item act"><div class="ch-fill"></div><span>方法</span></div>
+        <div class="ch-item">团队</div>
+        <div class="ch-item">方向</div>
+        <div class="ch-rec"><b>●</b> 01:24</div>
+      </div>
+      <div style="text-align:center;font-size:11.5px;color:#7F97B8;">主画面区（自动预留顶部安全间距）</div>
+    </div>`
+  },
+  {
+    id: '#M09', cat: '包装与分屏', origin: 'GitHub · Magic UI', repoUrl: 'https://github.com/magicuidesign/magicui',
+    title: '流光描边聚焦卡（Border Beam）',
+    desc: '深色核心卡片边缘有一束青金高光沿圆角边框持续巡游，高级克制地锁死观众视线。',
+    when: '重点展示核心结论卡、工具对比赢家卡、核心提示词卡，告别呆板静态白框。',
+    prompt: '参考 magicuidesign/magicui 的 Border Beam 动效，用 Remotion useCurrentFrame() 驱动 conic-gradient 旋转角度（零 CSS 时钟漂移），让一束暖金+青蓝流光沿核心圆角卡片外框匀速巡游。',
+    preview: `<div class="pv-beamcard"><div class="bb-shell"><div class="bb-spin"></div><div class="bb-inner"><b>核心结论聚焦卡</b><span>Border Beam 巡游流光</span></div></div></div>`
+  },
+
+  /* ===== 开场与转场 ===== */
+  {
+    id: '#M01', cat: '开场与转场', origin: '自研已验证', repoUrl: '',
+    title: '3D 透视三层纵深分层爆炸图',
+    desc: '2D 画面沿 Y 轴侧转 22° 拉开「底字层 / 主体绿框层 / 前层虚线 UI」三层 Z 轴纵深，踩音乐 3 拍依次亮标。',
+    when: '开场拆解“画面 / 镜头 / 包装”或“编导 / 动效 / 声音”多维架构的高光 3 秒。',
+    prompt: '在音乐重拍处将画面沿 Y 轴侧转 -22° 拉开三层 CSS 3D translateZ 透明纵深（底字层 / 绿光边框主体层 / 前层虚线 UI 框），随音乐连续 3 拍依次亮起 3 枚外挂发光标签与呼吸取景框，配 3 声定位咔哒音效。',
+    preview: `<div class="pv-3dlayer"><div class="l3-wrap"><div class="l3 l3-back">AI</div><div class="l3 l3-mid">主体画面</div><div class="l3 l3-top">包装 UI</div></div></div>`
+  },
+  {
+    id: '#M02', cat: '开场与转场', origin: '自研已验证', repoUrl: '',
+    title: '踩拍动态模糊快切爆发',
+    desc: '按 bgm_pipeline 算出的 beat_frames 每 1–2 拍甩模糊闪切 3–4 张高光成果画面，瞬间炸出开场冲击力。',
+    when: '黄金前 3–5 秒成果炫技、“过去 vs 现在”强烈反差切入。',
+    prompt: '读取 bgm_pipeline.py 生成的 beat_frames，每 1–2 拍在重拍帧触发高光画面快切，每次切镜附加 4 帧横向动态模糊 + 1.08→1.0 冲击缩放与紧致踩拍 whoosh 音效。',
+    preview: `<div class="pv-fastcut"><div class="fc-box">踩拍快切</div></div>`
+  },
+  {
+    id: '#M04', cat: '开场与转场', origin: '自研已验证', repoUrl: '',
+    title: '暗黑 3D 弹性反转进暖白画框',
+    desc: '侧倾暗黑 3D 画面在乐句重拍处弹簧回正缩小落进黑边画框，底层同步翻转为暖白画布，丝滑换情绪。',
+    when: '片头悬念/展示结束，正式切入正文拆解的大章节转场。',
+    prompt: '在乐句交接重拍用弹簧曲线将侧倾 3D 画面回正并缩放落入精致黑色画框，同时底层背景从暗蓝影棚平滑翻转为暖白纸（#EFECE6），配 1 声干脆收拢切换音。',
+    preview: `<div class="pv-flip"><div class="fl-screen">回正落框</div></div>`
+  },
+  {
+    id: '#M14', cat: '开场与转场', origin: 'GitHub · Animata', repoUrl: 'https://github.com/codse/animata',
+    title: '前后对比光剑拉帘（Before / After）',
+    desc: '一道金色发光竖线从左向右丝滑扫过，实时把“旧版平淡画面”一刀擦成“新版高级包装”。',
+    when: '开场强反差对比、改版前后展示、提示词优化前后对比、剪辑提效前后对照。',
+    prompt: '参考 codse/animata 对比滑块与 @remotion/transitions，在音乐重拍用 spring() 驱动 clip-path: inset() 与发光金色分割线从左至右扫过，同画面展示优化前（压灰）与优化后（高清亮色）强烈反差。',
+    preview: `<div class="pv-wipe"><div class="wp-old">BEFORE 原始版</div><div class="wp-new-wrap"><div class="wp-new-inner">AFTER 电影级升级版</div></div></div>`
+  },
+  {
+    id: '#M15', cat: '开场与转场', origin: 'GitHub · Remotion Scenes', repoUrl: 'https://github.com/lifeprompt-team/remotion-scenes',
+    title: '圆形虹膜踩拍扫幕转场（Iris Wipe）',
+    desc: '踩在音乐重拍上的圆形光圈由中心疾速扩张切入下一场，干净利落、视觉焦点高度集中。',
+    when: '大章节切换、从问题切入解法、快节奏高能转场（可替代生硬硬切）。',
+    prompt: '参考 lifeprompt-team/remotion-scenes 与 @remotion/transitions，在音乐重拍帧用 interpolate() + Easing.inOut(Easing.cubic) 驱动 clip-path: circle(0% → 85%) 虹膜扩张转场（12–16 帧完成），配紧致扫风音效。',
+    preview: `<div class="pv-iris"><div class="ir-base">上一场画面</div><div class="ir-over">下一章切入</div></div>`
+  },
+
+  /* ===== 文字动效（全新专区 · GitHub 精选） ===== */
+  {
+    id: '#T01', cat: '文字动效', origin: 'GitHub · React Bits', repoUrl: 'https://github.com/DavidHDev/react-bits',
+    title: '矩阵乱码解密标题（Decrypted Text）',
+    desc: '标题字符先以随机代码符号高速跳动，再从左向右逐字锁定成清晰大字，极客与 AI 感扑面而来。',
+    when: 'AI 技术揭秘、核心原理大标题、代码/工作流章节入场标题。',
+    prompt: '参考 DavidHDev/react-bits 的 DecryptedText，在 Remotion 中用基于 frame 的确定性伪随机表驱动字符解密（严禁 Math.random 防渲染闪烁），18–24 帧内从左至右逐字锁定为清晰标题。',
+    preview: `<div class="pv-decrypt"><div class="dc-code">// DECRYPTING FRAME</div><div class="dc-text" id="dcLive">AI 工作流核心架构</div></div>`
+  },
+  {
+    id: '#T02', cat: '文字动效', origin: 'GitHub · React Bits', repoUrl: 'https://github.com/DavidHDev/react-bits',
+    title: '柔焦模糊逐词浮现（Blur Text）',
+    desc: '整句金句按词语依次从柔焦模糊 + 轻微下沉丝滑清焦浮起，电影感与高级感兼备。',
+    when: '深度观点输出、温柔反转金句、开篇设问与片尾走心收束句。',
+    prompt: '参考 DavidHDev/react-bits 的 BlurText，将核心句按词组拆分，每组错开 4–5 帧用 spring() 从 opacity:0 / blur(10px) / translateY(14px) 丝滑清焦落位，核心关键词给暖金色。',
+    preview: `<div class="pv-blurtxt"><span class="bt-w">少即是多</span><span class="bt-w">·</span><span class="bt-w">高级克制</span></div>`
+  },
+  {
+    id: '#T03', cat: '文字动效', origin: 'GitHub · React Bits', repoUrl: 'https://github.com/DavidHDev/react-bits',
+    title: '金属质感镜面扫光大字（Shiny Text）',
+    desc: '深色舞台上的大标题周期性划过一道斜向镜面金银高光，沉稳大气不喧宾夺主。',
+    when: '视频主片名、大章节主标题、产品级质感大字卡片。',
+    prompt: '参考 DavidHDev/react-bits 的 ShinyText，在深色背景上用 background-clip: text + interpolate(frame) 驱动线性高光带斜向划过标题，搭配极简副标题，沉稳高级。',
+    preview: `<div class="pv-shiny"><div class="sh-title">重塑 AI 剪辑流</div><div class="sh-sub">CINEMATIC TITLE MOTION</div></div>`
+  },
+  {
+    id: '#T04', cat: '文字动效', origin: 'GitHub · Rough Notation', repoUrl: 'https://github.com/rough-stuff/rough-notation',
+    title: '手绘马克笔荧光涂亮 + 红笔圈画',
+    desc: '模拟真实纸面手绘笔触：一笔刷出歪扭荧光黄底色、红笔手绘椭圆圈画重点词或双下划线。',
+    when: '暖白纸教学、文档划重点、复盘笔记风格、口播说到核心关键词时瞬间抓住注意力。',
+    prompt: '参考 rough-stuff/rough-notation（及 Remotion SVG 路径绘制思路），在暖白纸或文档截图关键词下，用 useCurrentFrame() 驱动微斜手绘荧光笔横刷填充 + SVG stroke-dashoffset 红笔手绘椭圆圈画，配清脆纸笔音效。',
+    preview: `<div class="pv-rough">
+      <div class="rg-row">好包装的核心是<span class="rg-mark">视觉对比<span class="rg-hl"></span></span></div>
+      <div class="rg-row">而不是<span class="rg-mark" style="color:#C93B3B;">堆砌特效
+        <svg class="rg-circle" viewBox="0 0 110 38" fill="none">
+          <path class="rg-stroke" d="M 10 22 C 6 6, 98 3, 102 18 C 106 33, 14 36, 12 19" stroke="#C93B3B" stroke-width="2.8" stroke-linecap="round"/>
+        </svg></span></div>
+    </div>`
+  },
+
+  /* ===== 信息与数据 ===== */
+  {
+    id: '#M03', cat: '信息与数据', origin: '自研已验证', repoUrl: '',
+    title: '椭圆聚光灯局部高亮扫读',
+    desc: '裁出真实截图核心一句，柔边椭圆聚光灯缓推扫亮黄色荧光标记，暗压四周噪音，手机小屏一眼看清。',
+    when: '展示聊天记录、报错信息、提问截图等真实举证素材（杜绝整页白块缩成蚂蚁字）。',
+    prompt: '将真实截图精准裁切至核心 1–2 句，对关键词加柔和黄色荧光高亮；外层叠宽羽化椭圆聚光灯（绝不用硬矩形边）缓推聚焦，四周压暗 65%，隐私信息实遮。',
+    preview: `<div class="pv-spot"><div class="spot-paper">用真实截图展示关键证据，<span class="spot-hl">黄色高亮核心词</span>，四周柔和压暗聚焦。<div class="spot-mask"></div></div></div>`
+  },
+  {
+    id: '#M05', cat: '信息与数据', origin: '自研已验证', repoUrl: '',
+    title: '金色生长折线 + 节点卡片弹出',
+    desc: 'SVG 金色曲线实时沿路径绘制生长（起跑 → 踩坑微降 → 攀升），途经节点依次弹出真实缩略图卡片。',
+    when: '讲成长历程、数据变化、从翻车到跑通的趋势表达（告别干文字列表）。',
+    prompt: '使用 @remotion/paths 绘制实时生长的发光金色 SVG 趋势曲线（含微降与攀升波峰），曲线到达每个里程碑节点时依次弹簧弹出带真实缩略图的微型卡片。',
+    preview: `<div class="pv-curve"><svg viewBox="0 0 280 120" width="100%" height="100%" fill="none">
+      <path d="M 18 96 Q 76 86, 118 98 T 194 56 T 262 20" stroke="rgba(242,206,98,0.22)" stroke-width="4" stroke-linecap="round"/>
+      <path class="cv-line" d="M 18 96 Q 76 86, 118 98 T 194 56 T 262 20" stroke="#F2CE62" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="18" cy="96" r="5" fill="#F2CE62"/><circle cx="118" cy="98" r="5" fill="#E85555"/><circle cx="262" cy="20" r="6" fill="#48C78E"/>
+    </svg></div>`
+  },
+  {
+    id: '#M08', cat: '信息与数据', origin: '自研已验证', repoUrl: '',
+    title: '角色分工 / 流程节点连线图',
+    desc: '深蓝玻璃节点框 + 发光金色连线，按口播顺序依次点亮每个节点，结构清晰标明「示意」。',
+    when: '讲清工作流步骤、多智能体分工、前后因果关系（用图替代整段口播文字卡）。',
+    prompt: '使用深蓝玻璃节点框与金色渐进连线绘制角色/流程节点图（左下角低调标清「示意」），按口播关键词依次点亮对应节点与连线流光，同屏信息精简至每节点 ≤6 字。',
+    preview: `<div class="pv-nodes"><div class="nd">我</div><div class="nd-arr">→</div><div class="nd gold">监制</div><div class="nd-arr">→</div><div class="nd">编导/动效/声音</div></div>`
+  },
+  {
+    id: '#M10', cat: '信息与数据', origin: 'GitHub · Magic UI', repoUrl: 'https://github.com/magicuidesign/magicui',
+    title: '能量流光架构连线（Animated Beam）',
+    desc: '多路输入沿优雅弧线发射发光能量束汇聚到中枢 AI，再分发输出，把抽象工作流秒变科幻感架构图。',
+    when: '讲清“多素材/多工具 → 中枢 Agent → 自动出片”的流转关系，比静态箭头高级十倍。',
+    prompt: '参考 magicuidesign/magicui 的 Animated Beam，用 SVG 贝塞尔曲线 + stroke-dashoffset 由 useCurrentFrame() 驱动发光能量流沿轨道从左侧输入节点流向中央 AI 核心再汇聚至成品节点（标注「示意」）。',
+    preview: `<div class="pv-animbeam"><svg viewBox="0 0 290 130" width="100%" height="100%" fill="none">
+      <path d="M 46 28 C 96 28, 102 65, 145 65" stroke="rgba(144,205,244,0.22)" stroke-width="2.5"/>
+      <path d="M 46 65 L 145 65" stroke="rgba(144,205,244,0.22)" stroke-width="2.5"/>
+      <path d="M 46 102 C 96 102, 102 65, 145 65" stroke="rgba(144,205,244,0.22)" stroke-width="2.5"/>
+      <path d="M 145 65 L 244 65" stroke="rgba(242,206,98,0.25)" stroke-width="3"/>
+      <path class="ab-flow" d="M 46 28 C 96 28, 102 65, 145 65" stroke="#63B3ED" stroke-width="3" stroke-linecap="round"/>
+      <path class="ab-flow d2" d="M 46 65 L 145 65" stroke="#48C78E" stroke-width="3" stroke-linecap="round"/>
+      <path class="ab-flow d3" d="M 46 102 C 96 102, 102 65, 145 65" stroke="#B794F4" stroke-width="3" stroke-linecap="round"/>
+      <path class="ab-flow" d="M 145 65 L 244 65" stroke="#F2CE62" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="38" cy="28" r="14" fill="#102135" stroke="#63B3ED"/><text x="38" y="32" text-anchor="middle" fill="#BEE3F8" font-size="9" font-weight="800">文案</text>
+      <circle cx="38" cy="65" r="14" fill="#102135" stroke="#48C78E"/><text x="38" y="69" text-anchor="middle" fill="#8EF0C3" font-size="9" font-weight="800">原声</text>
+      <circle cx="38" cy="102" r="14" fill="#102135" stroke="#B794F4"/><text x="38" y="106" text-anchor="middle" fill="#D6BCFA" font-size="9" font-weight="800">音乐</text>
+      <circle cx="145" cy="65" r="20" fill="#1B2A44" stroke="#F2CE62" stroke-width="2"/><text x="145" y="69" text-anchor="middle" fill="#F7DE84" font-size="11" font-weight="900">AI</text>
+      <rect x="224" y="49" width="48" height="32" rx="8" fill="#162A24" stroke="#48C78E" stroke-width="1.5"/><text x="248" y="69" text-anchor="middle" fill="#8EF0C3" font-size="10" font-weight="800">成片</text>
+    </svg></div>`
+  },
+  {
+    id: '#M11', cat: '信息与数据', origin: 'GitHub · Magic UI', repoUrl: 'https://github.com/magicuidesign/magicui',
+    title: '弹性数字里程碑计数（Number Ticker）',
+    desc: '关键数字从 0 带缓动减速疾速滚动定格至目标大数字，配合微弹放大与发光强调，数字冲击力拉满。',
+    when: '报效率提升倍数、省下多少小时、收藏/播放战绩、对比价格与耗时。',
+    prompt: '参考 magicuidesign/magicui 的 Number Ticker，使用 Remotion spring() + Math.round() 按帧插值滚动核心数字（配合 font-variant-numeric: tabular-nums 杜绝字符抖动），落定瞬间 1.06→1.0 轻微弹性回弹。',
+    preview: `<div class="pv-ticker"><div class="tk-num" id="tkLive">3.8×</div><div class="tk-lbl">单期剪辑提效实测</div></div>`
+  },
+  {
+    id: '#M12', cat: '信息与数据', origin: 'GitHub · Magic UI', repoUrl: 'https://github.com/magicuidesign/magicui',
+    title: '双轨环绕工具生态图（Orbiting Circles）',
+    desc: '中央锁定核心主角，内外两层虚线轨道上多个 AI 工具与能力图标反向匀速公转，体系感极强。',
+    when: '盘点你的工具箱矩阵、讲“以人为中心调度一整套 AI 生态”，一眼建立专业护城河。',
+    prompt: '参考 magicuidesign/magicui 的 Orbiting Circles，用 useCurrentFrame() 计算公转角度（内圈顺时针、外圈逆时针，图标反向自转保持文字始终正立），中心高亮核心理念或头像。',
+    preview: `<div class="pv-orbit">
+      <div class="ob-ring ob-r1"><span class="ob-dot">编导</span></div>
+      <div class="ob-ring ob-r2"><span class="ob-dot">动效</span><span class="ob-dot g">声音</span></div>
+      <div class="ob-core">总控</div>
+    </div>`
+  },
+  {
+    id: '#M13', cat: '信息与数据', origin: 'GitHub · Remotion Bits', repoUrl: 'https://github.com/av/remotion-bits',
+    title: '代码块逐行打字 + 聚焦高亮',
+    desc: '极客暗色编辑器窗口内逐字敲出提示词或命令，讲到哪一行就点亮哪一行并柔弱化其余行。',
+    when: '展示核心 Prompt 公式、脚本命令、工作流配置文件，让硬核干货极易读懂与截图收藏。',
+    prompt: '参考 av/remotion-bits 的 TypingCodeBlock，在精致圆角深色编辑器框内按口播时间戳逐行显现文本，当前讲解行叠加左侧金条 + 暖光底高亮，非重点行降至 opacity: 0.42。',
+    preview: `<div class="pv-code"><div class="cd-win">
+      <div class="cd-dots"><i></i><i></i><i></i></div>
+      <div class="cd-line">// Step 1: 对齐双时间轴</div>
+      <div class="cd-line hi">bgm_pipeline.py all --duck</div>
+      <div class="cd-line">// Step 2: 锁D盘渲染并刷新剪映</div>
+    </div></div>`
+  },
+
+  /* ===== 三维与空间矩阵（8 张全新沉淀） ===== */
+  {
+    id: '#D01', cat: '三维与空间矩阵', origin: 'CSS 3D · 空间矩阵', repoUrl: '',
+    title: '3D 倾斜反向瀑布流矩阵墙（3D Marquee）',
+    desc: '整面案例/素材卡片矩阵沿 3D 俯仰角铺满空间，奇偶列反向匀速滑行，中心单卡亮金边微抬聚焦。',
+    when: '片头震撼展示“几十张案例/素材/工具合集矩阵”、证明积累厚度与高密度信息墙。',
+    prompt: '采用纯 CSS 3D 零 WebGL 方案：外层设 perspective(1100px)，矩阵容器 rotateX(34deg) rotateZ(-16deg) preserve-3d，奇偶列随 useCurrentFrame() 反向匀速滚动，指定核心卡 translateZ(24px) 亮金边微抬聚焦。',
+    preview: `<div class="pv-m3d"><div class="m3d-stage">
+      <div class="m3d-col"><div class="m3d-tile">S01</div><div class="m3d-tile">文案</div><div class="m3d-tile">分镜</div></div>
+      <div class="m3d-col rev"><div class="m3d-tile">节拍</div><div class="m3d-tile hi">核心矩阵</div><div class="m3d-tile">音效</div></div>
+      <div class="m3d-col"><div class="m3d-tile">3D层</div><div class="m3d-tile">封面</div><div class="m3d-tile">归档</div></div>
+      <div class="m3d-col rev"><div class="m3d-tile">图鉴</div><div class="m3d-tile">剪映</div><div class="m3d-tile">终版</div></div>
+    </div></div>`
+  },
+  {
+    id: '#D02', cat: '三维与空间矩阵', origin: 'GitHub · Remotion Bits', repoUrl: 'https://github.com/av/remotion-bits',
+    title: '3D 环形剧场画廊轮播（3D Carousel）',
+    desc: '多张真实作品/工具卡按圆柱面环绕排布并绕 Y 轴公转，转到正中时放大高亮，两侧自然透视退远。',
+    when: '逐一盘点 4–6 个工具、方案或制作阶段，踩着音乐每 2 拍转到下一张主角卡。',
+    prompt: '参考 av/remotion-bits 的 Carousel3D，将 5 张卡片按 rotateY(i*72deg) translateZ(R) 排成 3D 圆柱环，用 spring() 在音乐重拍步进旋转角度，正中主卡高亮金框、远侧卡片柔和降透明度。',
+    preview: `<div class="pv-car3d"><div class="car-ring">
+      <div class="car-face f1">主视觉</div><div class="car-face f2">节奏</div><div class="car-face f3">分镜</div><div class="car-face f4">动效</div><div class="car-face f5">配乐</div>
+    </div></div>`
+  },
+  {
+    id: '#D03', cat: '三维与空间矩阵', origin: 'CSS 3D · 空间矩阵', repoUrl: '',
+    title: 'Z 轴景深穿行飞越矩阵（Depth Flythrough）',
+    desc: '多层半透明数据卡/截图矩阵沿 Z 轴从深邃远景迎面疾速飞近并掠过镜头，拉满空间穿梭爽感。',
+    when: '讲“信息爆炸 / 穿越海量尝试直达最终解法 / 3 秒高能过场衔接”。',
+    prompt: '用 CSS 3D perspective + translate3d(x, y, z) 排布 6–10 层错落半透明卡片矩阵，随 useCurrentFrame() 将相机 Z 轴线性推进（配合近端柔焦淡出与低频扫风音效），营造穿梭空间矩阵纵深感。',
+    preview: `<div class="pv-zfly"><div class="zf-layer">LAYER 01 · 数据源</div><div class="zf-layer l2">LAYER 02 · 核心法则</div><div class="zf-layer l3">LAYER 03 · 成品输出</div></div>`
+  },
+  {
+    id: '#D04', cat: '三维与空间矩阵', origin: 'GitHub · @remotion/three', repoUrl: 'https://github.com/remotion-dev/template-three',
+    title: '三维空间点阵脉冲矩阵（Spatial Dot Matrix）',
+    desc: '透视俯拍的 5×5 / 8×8 立体发光点阵网格，能量波纹从中心向外涟漪抬升，核心坐标点爆亮锁定。',
+    when: '讲 AI 算力、多维向量检索、知识库节点网络、大模型底层原理的抽象可视化。',
+    prompt: '轻量版用 CSS 3D rotateX(56deg) rotateZ(-36deg) 网格按距中心距离做 sin(frame) translateZ 涟漪抬升；重度真 3D 版接入 @remotion/three <ThreeCanvas> + InstancedMesh 逐帧驱动（严禁用 useFrame），零闪烁。',
+    preview: `<div class="pv-dotmat"><div class="dm-plane">
+      <div class="dm-cell"></div><div class="dm-cell c1"></div><div class="dm-cell c3"></div><div class="dm-cell c1"></div><div class="dm-cell"></div>
+      <div class="dm-cell c1"></div><div class="dm-cell c3"></div><div class="dm-cell c2"></div><div class="dm-cell c3"></div><div class="dm-cell c1"></div>
+      <div class="dm-cell c3"></div><div class="dm-cell c2"></div><div class="dm-cell c2"></div><div class="dm-cell c2"></div><div class="dm-cell c3"></div>
+      <div class="dm-cell c1"></div><div class="dm-cell c3"></div><div class="dm-cell c2"></div><div class="dm-cell c3"></div><div class="dm-cell c1"></div>
+      <div class="dm-cell"></div><div class="dm-cell c1"></div><div class="dm-cell c3"></div><div class="dm-cell c1"></div><div class="dm-cell"></div>
+    </div></div>`
+  },
+  {
+    id: '#D05', cat: '三维与空间矩阵', origin: 'GitHub · Remotion Scenes', repoUrl: 'https://github.com/lifeprompt-team/remotion-scenes',
+    title: '等距立体架构模块矩阵（Isometric 3D）',
+    desc: '科技发布会经典 2.5D/3D 等距立体方块矩阵，按口播顺序逐块悬浮亮起金边，层级清晰直观。',
+    when: '拆解系统分层、多 Agent 协作栈、知识库模块架构、产品功能矩阵（标注「示意」）。',
+    prompt: '采用等距视角 SVG/3D 立体块矩阵（顶面/左暗面/右受光面三面明暗分明），按口播时间戳用 spring() 依次让对应模块向上悬浮 14px 并点亮顶面金框，左下角低调标注「示意」。',
+    preview: `<div class="pv-iso"><svg viewBox="0 0 240 130" width="220" height="122" fill="none">
+      <g class="iso-g"><polygon points="68,48 100,32 132,48 100,64" fill="#1E3A5F" stroke="#63B3ED" stroke-width="1.3"/><polygon points="68,48 100,64 100,84 68,68" fill="#102138" stroke="#63B3ED" stroke-opacity="0.5"/><polygon points="132,48 100,64 100,84 132,68" fill="#152B47" stroke="#63B3ED" stroke-opacity="0.5"/></g>
+      <g class="iso-g d2"><polygon points="108,68 140,52 172,68 140,84" fill="#3B3014" stroke="#F2CE62" stroke-width="1.8"/><polygon points="108,68 140,84 140,104 108,88" fill="#1F1A0D" stroke="#F2CE62" stroke-opacity="0.6"/><polygon points="172,68 140,84 140,104 172,88" fill="#2A2210" stroke="#F2CE62" stroke-opacity="0.6"/></g>
+      <g class="iso-g d3"><polygon points="148,48 180,32 212,48 180,64" fill="#133329" stroke="#48C78E" stroke-width="1.3"/><polygon points="148,48 180,64 180,84 148,68" fill="#0B1F19" stroke="#48C78E" stroke-opacity="0.5"/><polygon points="212,48 180,64 180,84 212,68" fill="#0F2A22" stroke="#48C78E" stroke-opacity="0.5"/></g>
+    </svg></div>`
+  },
+  {
+    id: '#D06', cat: '三维与空间矩阵', origin: 'CSS 3D · 空间矩阵', repoUrl: '',
+    title: '3D 透视无尽地平线网格舞台',
+    desc: '下半屏发光透视空间网格向镜头持续滚动延伸，地平线泛出蓝金光束，上方稳托核心金字标题。',
+    when: '讲未来方向、宏观趋势推演、科技频道大气开篇与章节大过渡舞台底座。',
+    prompt: '下半屏用 perspective(400px) + rotateX(70deg) 透视发光网格，随 useCurrentFrame() 做背景无缝前推滚动，地平线叠蓝金渐变光带压暗远端融合，上方居中放稳重暖金主标题。',
+    preview: `<div class="pv-pgrid"><div class="pg-title">SPATIAL MATRIX</div><div class="pg-hor"></div><div class="pg-floor"></div></div>`
+  },
+  {
+    id: '#D07', cat: '三维与空间矩阵', origin: 'GitHub · Remotion Scenes', repoUrl: 'https://github.com/lifeprompt-team/remotion-scenes',
+    title: '3D 玻璃多面体 / 立方体维度旋转',
+    desc: '6 面半透明发光玻璃立方体在空间中沿 X/Y 轴丝滑转面，每个面承载不同维度关键词或核心视角。',
+    when: '讲“一个复杂问题的 4 个切面 / 编导·动效·声音·审片多维协同 / 概念隐喻主视觉”。',
+    prompt: '参考 lifeprompt-team/remotion-scenes 的 3D Cube，用 CSS 3D preserve-3d 构造 6 面玻璃态发光立方体（或复杂材质用 @remotion/three <ThreeCanvas>），踩音乐重拍用 spring() 每次精准转 90° 展示下一维度。',
+    preview: `<div class="pv-cube"><div class="cb-wrap">
+      <div class="cb-f f1">文案</div><div class="cb-f f2">节奏</div><div class="cb-f f3">动效</div><div class="cb-f f4">声音</div><div class="cb-f f5">AI</div><div class="cb-f f6">V2</div>
+    </div></div>`
+  },
+  {
+    id: '#D08', cat: '三维与空间矩阵', origin: 'GitHub · R3F / CSS 3D', repoUrl: 'https://github.com/pmndrs/react-three-fiber',
+    title: '3D 景深双面翻转洞察卡（Flip Card）',
+    desc: '卡片在 3D 透视空间绕 Y 轴弹性翻转 180°：正面“常见误区（暗红）”瞬间翻成背面“本质解法（暖金）”。',
+    when: '强反转金句、打破误区、对比“表面做法 vs 底层规律”的高记忆点瞬间。',
+    prompt: '构建 backface-visibility: hidden 的双面 3D 透视卡片（正面暗红痛点/误区，背面暖金本质/解法），在口播转折重拍用 spring({damping:14, stiffness:130}) 驱动 rotateY(0→180deg) 弹性翻转，配清脆翻牌音效。',
+    preview: `<div class="pv-flipcard"><div class="fc3-body">
+      <div class="fc3-side fc3-front"><span>误区 · 死磕特效</span><small>费时费力还显杂乱</small></div>
+      <div class="fc3-side fc3-back"><span>本质 · 节奏与对比</span><small>少即是多 · 声画合一</small></div>
+    </div></div>`
+  },
+
+  /* ===== 节奏与转化 ===== */
+  {
+    id: '#M06', cat: '节奏与转化', origin: '自研已验证', repoUrl: '',
+    title: '羽化人像 + 3D 悬浮扇形展台',
+    desc: '真人头像大椭圆柔羽化融进深蓝底色，右侧展开 3 张已过审真实成片的 3D 倾斜悬浮展台，优雅收尾。',
+    when: '片尾关注引导、成果盘点、一材多用回顾全片高光（零伪造订阅按钮）。',
+    prompt: '左侧用宽椭圆径向羽化将真实头像自然融进深蓝绒布背景（零矩形硬边），右侧铺开 3 张本片已过审高光成片的 3D 悬浮扇形卡片展台（中位金框主卡微抬），尾帧定格 1 秒稳健收束。',
+    preview: `<div class="pv-fan"><div class="fan-c">流程拆解</div><div class="fan-c">真实过程</div><div class="fan-c">AI 技巧</div></div>`
+  },
+  {
+    id: '#C01', cat: '节奏与转化', origin: '自研已验证', repoUrl: '',
+    title: '3秒视觉隐喻短片 + 片尾收藏钩子',
+    desc: '中段抽象比喻处插 1 段 3 秒高饱和 AI 概念动画打破疲劳；片尾亮出“可带走的清单/提示词卡”猛拉收藏率。',
+    when: '全片中后段提神调味 + 片尾把“泛泛求关注”升级为“高价值干货促收藏”。',
+    prompt: '① 在中段核心比喻句安排 1–2 处 3 秒高饱和视觉隐喻插片（公式：具象隐喻物 + 物理动作 + 电影材质光影 + 3s推镜，不冒充真实截图）；② 片尾亮出一张清晰可读的「可带走提示词/流程清单卡」作为收藏钩子。',
+    preview: `<div class="pv-meta"><div class="mt-orb"></div><div class="mt-card"><b>可带走干货卡</b>1. 三戳分镜法<br>2. 视觉图鉴模板<br>3. 一键复制提示词</div></div>`
+  }
+];
+
+const urlParams = new URLSearchParams(window.location.search);
+const CAT_ALIAS = { '3d': '三维与空间矩阵' };
+let activeCat = CAT_ALIAS[urlParams.get('cat')] || urlParams.get('cat') || '全部';
+let onlyGithub = urlParams.get('src') === 'github';
+let query = '';
+const selected = new Set();
+if (onlyGithub) document.getElementById('onlyGithubBtn').classList.add('active');
+if (activeCat !== '全部') {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.cat === activeCat));
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderRepos() {
+  document.getElementById('repoGrid').innerHTML = GITHUB_REPOS.map(r => `
+    <a class="repo-item" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">
+      <div class="repo-name">
+        <span>${escapeHtml(r.name)}</span>
+        <span class="repo-badge ${r.mode}">${escapeHtml(r.badge)}</span>
+      </div>
+      <div class="repo-desc">${escapeHtml(r.desc)}</div>
+    </a>`).join('');
+}
+
+function render() {
+  const grid = document.getElementById('cardGrid');
+  const filtered = CARDS.filter(c => {
+    const catOk = activeCat === '全部' || c.cat === activeCat;
+    const ghOk = !onlyGithub || Boolean(c.repoUrl);
+    const blob = (c.id + c.title + c.cat + c.origin + c.desc + c.when + c.prompt).toLowerCase();
+    return catOk && ghOk && (!query || blob.includes(query));
+  });
+  document.getElementById('countPill').textContent = `显示 ${filtered.length} / 共 ${CARDS.length} 张卡`;
+  grid.innerHTML = filtered.map(c => {
+    const isSel = selected.has(c.id);
+    const originEl = c.repoUrl
+      ? `<a class="origin-tag" href="${escapeHtml(c.repoUrl)}" target="_blank" rel="noopener">${escapeHtml(c.origin)} ↗</a>`
+      : `<span class="origin-tag local">${escapeHtml(c.origin)}</span>`;
+    return `
+      <article class="card ${isSel ? 'selected' : ''}" data-id="${escapeHtml(c.id)}">
+        <div class="preview">
+          <span class="card-id">${escapeHtml(c.id)}</span>
+          <span class="cat-tag">${escapeHtml(c.cat)}</span>
+          <span class="anim-dot">● LIVE 预览</span>
+          ${originEl}
+          ${c.preview}
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3>${escapeHtml(c.title)}</h3>
+            <button class="check-btn" onclick="toggleSelect('${escapeHtml(c.id)}')">${isSel ? '✓ 已点选' : '+ 加入点菜'}</button>
+          </div>
+          <p class="desc">${escapeHtml(c.desc)}</p>
+          <p class="when"><b>适用：</b>${escapeHtml(c.when)}</p>
+          <div class="prompt-box">${escapeHtml(c.prompt)}</div>
+          <div class="actions">
+            <button class="btn-copy" onclick="copyPrompt(this, '${escapeHtml(c.id)}')">一键复制单卡提示词</button>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+  updateDock();
+}
+
+function toggleSelect(id) {
+  if (selected.has(id)) selected.delete(id); else selected.add(id);
+  render();
+}
+
+function markCopied(btn, defaultLabel) {
+  btn.textContent = '✓ 已复制到剪贴板';
+  btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = defaultLabel; btn.classList.remove('copied'); }, 1500);
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+}
+
+async function copyText(text, btn, defaultLabel) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      fallbackCopy(text);
+    }
+  } catch {
+    fallbackCopy(text);
+  }
+  markCopied(btn, defaultLabel);
+}
+
+function copyPrompt(btn, id) {
+  const c = CARDS.find(x => x.id === id);
+  copyText(`【参考图鉴 ${c.id} · ${c.title}（${c.origin}）】\n${c.prompt}`, btn, '一键复制单卡提示词');
+}
+
+function updateDock() {
+  const el = document.getElementById('dockStatus');
+  if (!selected.size) {
+    el.innerHTML = '尚未勾选卡片（勾选 2–4 张后可一键生成新片点菜指令发给 AI）';
+    return;
+  }
+  const names = [...selected].map(id => {
+    const c = CARDS.find(x => x.id === id);
+    return `${escapeHtml(c.id)} ${escapeHtml(c.title)}`;
+  });
+  el.innerHTML = `已点选 <b>${selected.size} 张</b>：${names.join(' ｜ ')}`;
+}
+
+/* Tiny live loops for #T01 Decrypted Text and #M11 Number Ticker */
+const DECRYPT_TARGET = 'AI 工作流核心架构';
+const GLYPHS = '01#%*<>@$&=/';
+let animStep = 0;
+setInterval(() => {
+  animStep = (animStep + 1) % 44;
+  const dc = document.getElementById('dcLive');
+  if (dc) {
+    const reveal = Math.max(0, Math.min(DECRYPT_TARGET.length, Math.floor((animStep - 4) / 2)));
+    dc.textContent = [...DECRYPT_TARGET].map((ch, idx) => {
+      if (ch === ' ') return ' ';
+      if (idx < reveal || animStep >= 26) return ch;
+      return GLYPHS[(animStep * 7 + idx * 3) % GLYPHS.length];
+    }).join('');
+  }
+  const tk = document.getElementById('tkLive');
+  if (tk) {
+    const ratio = animStep <= 22 ? 1 - Math.pow(1 - animStep / 22, 3) : 1;
+    tk.textContent = (0.4 + 3.4 * ratio).toFixed(1) + '×';
+  }
+}, 95);
+
+document.getElementById('repoToggle').addEventListener('click', function() {
+  const panel = document.getElementById('repoPanel');
+  const collapsed = panel.classList.toggle('collapsed');
+  this.textContent = collapsed ? 'GitHub 开源源库 (8) ▸' : 'GitHub 开源源库 (8) ▾';
+});
+
+document.getElementById('filterBar').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  activeCat = btn.dataset.cat;
+  render();
+});
+
+document.getElementById('onlyGithubBtn').addEventListener('click', function() {
+  onlyGithub = !onlyGithub;
+  this.classList.toggle('active', onlyGithub);
+  render();
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  render();
+});
+
+document.getElementById('btnClear').addEventListener('click', () => {
+  selected.clear();
+  render();
+});
+
+document.getElementById('btnOrder').addEventListener('click', function() {
+  if (!selected.size) { alert('请先勾选至少 1 张视觉/动效卡片！'); return; }
+  const lines = ['请按以下【我的视觉图鉴 v2 点菜清单】设计本期视频分镜与动效：'];
+  [...selected].forEach(id => {
+    const c = CARDS.find(x => x.id === id);
+    lines.push(`- ${c.id} ${c.title}（${c.origin}）：${c.prompt}`);
+  });
+  copyText(lines.join('\n'), this, '一键复制点菜指令');
+});
+
+renderRepos();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+/* Living cabin exterior aurora/leaves + subtle, film-integrated cat, fireplace & lights */
+
+.window-aurora-layer {
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity 700ms ease;
+}
+.aurora-wave-a {
+  transform-origin: 550px 210px;
+  animation: cabin-aurora-a 12s ease-in-out infinite alternate;
+}
+.aurora-wave-b {
+  transform-origin: 1160px 180px;
+  animation: cabin-aurora-b 15s ease-in-out -4s infinite alternate;
+}
+.archive-room[data-pendant="dim"] .window-aurora-layer { opacity: 1.45; }
+
+.window-leaves path {
+  animation: cabin-leaf-fall var(--leaf-dur) linear var(--leaf-delay) infinite;
+}
+
+/* Sleeping orange cat animations */
+.cat-breathe {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: cat-breath 4.4s ease-in-out infinite;
+}
+.cat-tail {
+  transform-origin: -46px 646px;
+  animation: cat-tail-sway 5.6s ease-in-out infinite;
+}
+.cat-ear {
+  transform-origin: 70px 605px;
+  animation: cat-ear-twitch 7.5s ease-in-out infinite;
+}
+.cat-zzz text {
+  fill: #f6e4cc;
+  font: 600 17px/1 "Microsoft YaHei", sans-serif;
+  opacity: 0;
+  animation: cat-zzz-float 5.0s ease-out var(--z-delay) infinite;
+}
+.archive-room[data-cat="awake"] .cat-breathe {
+  animation: cat-perk 520ms ease-out forwards;
+}
+.archive-room[data-cat="awake"] .cat-tail {
+  animation: cat-tail-happy 680ms ease-in-out infinite;
+}
+.archive-room[data-cat="awake"] .cat-zzz {
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.cat-hearts text {
+  fill: #ffbe78;
+  font: 700 22px/1 sans-serif;
+  opacity: 0;
+  pointer-events: none;
+}
+.archive-room[data-cat="awake"] .cat-hearts text {
+  animation: cat-heart-rise 1.9s ease-out var(--h-delay) forwards;
+}
+
+/* Softly blended fireplace flames, sparks & warm room wash */
+.fire-glow-layer {
+  mix-blend-mode: screen;
+  transition: opacity 420ms ease, filter 420ms ease;
+}
+.fire-room-wash {
+  animation: fire-wash-flicker 3.1s ease-in-out infinite alternate;
+}
+.fire-flames-group {
+  mix-blend-mode: screen;
+  transform-origin: 1661px 724px;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flame-outer {
+  transform-origin: 1661px 724px;
+  animation: flame-dance-a 1.15s ease-in-out infinite alternate;
+}
+.flame-mid {
+  transform-origin: 1663px 724px;
+  animation: flame-dance-b 0.88s ease-in-out -0.3s infinite alternate;
+}
+.flame-core {
+  transform-origin: 1662px 724px;
+  animation: flame-dance-a 0.72s ease-in-out -0.5s infinite alternate;
+}
+.fire-sparks circle {
+  fill: #ffd88a;
+  opacity: 0;
+  animation: fire-spark-rise var(--sp-dur) ease-out var(--sp-delay) infinite;
+}
+.archive-room[data-fire="stoked"] .flame-outer,
+.archive-room[data-fire="stoked"] .flame-mid,
+.archive-room[data-fire="stoked"] .flame-core {
+  animation-duration: 0.45s;
+}
+.archive-room[data-fire="stoked"] .fire-flames-group {
+  transform: scale(1.06, 1.32);
+}
+.archive-room[data-fire="stoked"] .fire-room-wash {
+  opacity: 1;
+  filter: brightness(1.38);
+}
+
+/* Interactive indoor lights */
+.light-fx {
+  mix-blend-mode: screen;
+  transition: opacity 480ms ease;
+}
+.desk-lamp-cone { animation: warm-pulse 5.4s ease-in-out infinite alternate; }
+.shelf-lantern-glow { animation: lantern-flicker 3.2s ease-in-out infinite alternate; }
+.pendant-glow { animation: warm-pulse 6.6s ease-in-out -1.5s infinite alternate; }
+.lava-glow { animation: lava-halo 4.8s ease-in-out infinite alternate; }
+.lava-blob-a { animation: lava-rise-a 7.5s ease-in-out infinite; }
+.lava-blob-b { animation: lava-rise-b 9.2s ease-in-out -3s infinite; }
+.lava-blob-c { animation: lava-rise-a 6.1s ease-in-out -5s infinite; }
+
+.room-dim-veil {
+  fill: #070e1d;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 650ms ease;
+}
+.desk-dark-patch {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 480ms ease;
+}
+
+.archive-room[data-desk="off"] .desk-lamp-cone { opacity: 0; }
+.archive-room[data-desk="off"] .desk-dark-patch { opacity: 0.50; }
+.archive-room[data-lantern="off"] .shelf-lantern-glow { opacity: 0; }
+.archive-room[data-lantern="bright"] .shelf-lantern-glow { opacity: 1; filter: brightness(1.38); }
+.archive-room[data-pendant="dim"] .pendant-glow { opacity: 0.14; }
+.archive-room[data-pendant="dim"] .room-dim-veil { opacity: 0.34; }
+.archive-room[data-lava="high"] .lava-glow { opacity: 1; filter: brightness(1.4); }
+.archive-room[data-lava="high"] .lava-blob-a,
+.archive-room[data-lava="high"] .lava-blob-b,
+.archive-room[data-lava="high"] .lava-blob-c { animation-duration: 3.4s; }
+.archive-room[data-lava="off"] .lava-glow,
+.archive-room[data-lava="off"] .lava-blobs { opacity: 0; }
+
+/* Subtle steam over the JAZZ coffee mug */
+.coffee-steam path {
+  fill: none;
+  stroke: #e2ecf6;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: steam-curl 4.4s ease-in-out var(--st-delay) infinite;
+}
+
+/* Clickable cabin prop buttons (aligned to unified -390..2310 SVG space, yield when magnifier active) */
+.cabin-props {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.archive-room[data-exploring="true"] .cabin-props {
+  opacity: 0;
+  visibility: hidden;
+}
+.cabin-prop {
+  position: absolute;
+  inset: var(--y) auto auto var(--x);
+  translate: -50% -50%;
+  width: var(--w);
+  height: var(--h);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.cabin-prop::after {
+  /* 道具的提示光：没有边框，是一团贴着物体的暖色柔光，以“滤色”叠进画面，像物体自己在微微发亮 */
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffdca0c7, #ffb2556b 50%, transparent);
+  filter: blur(8px);
+  mix-blend-mode: screen;
+  transition: opacity 320ms ease, scale 420ms cubic-bezier(.22, 1, .36, 1);
+  opacity: 0;
+  pointer-events: none;
+}
+.cabin-prop:hover::after,
+.cabin-prop:focus-visible::after {
+  opacity: 1;
+  scale: 1.08;
+}
+.prop-cat { --x: 0.8%; --y: 58.6%; --w: 11.4%; --h: 7.8%; border-radius: 26px; }
+.prop-fireplace { --x: 86.5%; --y: 63.1%; --w: 7.8%; --h: 18.0%; border-radius: 36px; }
+.prop-desk-lamp { --x: -2.2%; --y: 48.5%; --w: 6.2%; --h: 9.2%; }
+.prop-lantern { --x: -5.1%; --y: 21.9%; --w: 4.8%; --h: 7.4%; }
+.prop-pendant { --x: 32.6%; --y: 15.1%; --w: 10.2%; --h: 16.0%; }
+.prop-lava { --x: 73.3%; --y: 56.1%; --w: 4.8%; --h: 12.6%; border-radius: 24px; }
+
+/* Hide far-left panorama-only lantern button on narrow <=16:9 screens so it doesn't sit off-screen */
+@container (aspect-ratio <= 16 / 9) {
+  .prop-lantern { display: none; }
+  .prop-cat { --x: 4.2%; --w: 8.8%; }
+  .prop-desk-lamp { --x: 1.5%; --w: 4.6%; }
+}
+
+/* Floating warm interaction bubble */
+.cabin-bubble {
+  position: absolute;
+  z-index: 4;
+  left: clamp(136px, var(--bx, 50%), calc(100% - 136px));
+  top: clamp(72px, var(--by, 50%), calc(100% - 76px));
+  translate: -50% -115%;
+  padding: 7px 14px;
+  border: 1px solid #ffd59e62;
+  border-radius: 999px;
+  background: #131c2ae6;
+  color: #fff2dc;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 24px #04091480;
+  backdrop-filter: blur(6px);
+  animation: bubble-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cabin-hint {
+  margin-left: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #0d1726bf;
+  border: 1px solid #b9d1ee2b;
+  color: #d7e4f2;
+  font-size: 12px;
+  letter-spacing: .04em;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+.archive-world:has(.archive-room[data-exploring="true"]) .cabin-hint { opacity: 0; }
+
+@keyframes cabin-aurora-a {
+  0% { opacity: 0.28; transform: translate(0, 0) scale(1, 1); }
+  50% { opacity: 0.56; transform: translate(16px, -8px) scale(1.04, 1.06); }
+  100% { opacity: 0.34; transform: translate(-12px, 6px) scale(0.98, 1.02); }
+}
+@keyframes cabin-aurora-b {
+  0% { opacity: 0.24; transform: translate(0, 0) scale(1); }
+  50% { opacity: 0.52; transform: translate(-18px, -10px) scale(1.05, 1.06); }
+  100% { opacity: 0.30; transform: translate(14px, 6px) scale(0.97, 1.02); }
+}
+@keyframes cabin-leaf-fall {
+  0% { transform: translate(0, -120px) rotate(0deg); opacity: 0; }
+  14% { opacity: 0.80; }
+  50% { transform: translate(-52px, 210px) rotate(130deg); opacity: 0.74; }
+  88% { opacity: 0.58; }
+  100% { transform: translate(-96px, 520px) rotate(260deg); opacity: 0; }
+}
+@keyframes cat-breath {
+  0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.22; }
+  50% { transform: scaleY(1.06) translateY(-2px); opacity: 0.48; }
+}
+@keyframes cat-perk {
+  0% { transform: scale(1, 1) translateY(0); opacity: 0.40; }
+  45% { transform: scale(1.05, 1.14) translateY(-5px); opacity: 1; }
+  100% { transform: scale(1.02, 1.07) translateY(-2px); opacity: 0.82; }
+}
+@keyframes cat-tail-sway {
+  0%, 72%, 100% { transform: rotate(0deg); }
+  82% { transform: rotate(-9deg); }
+  90% { transform: rotate(4deg); }
+}
+@keyframes cat-tail-happy {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(12deg); }
+}
+@keyframes cat-ear-twitch {
+  0%, 84%, 100% { transform: rotate(0deg); }
+  88% { transform: rotate(-10deg); }
+  92% { transform: rotate(3deg); }
+}
+@keyframes cat-zzz-float {
+  0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
+  20% { opacity: 0.72; }
+  75% { opacity: 0.40; }
+  100% { transform: translate(20px, -40px) scale(1.12); opacity: 0; }
+}
+@keyframes cat-heart-rise {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.92; }
+  100% { transform: translate(var(--hx, 8px), -60px) scale(1.12); opacity: 0; }
+}
+@keyframes flame-dance-a {
+  0% { transform: scale(0.96, 0.93) skewX(-2.5deg); opacity: 0.72; }
+  50% { transform: scale(1.04, 1.09) skewX(2.5deg); opacity: 0.92; }
+  100% { transform: scale(0.98, 1.01) skewX(-1.5deg); opacity: 0.80; }
+}
+@keyframes flame-dance-b {
+  0% { transform: scale(1.03, 0.95) skewX(3deg); opacity: 0.76; }
+  55% { transform: scale(0.95, 1.10) skewX(-3deg); opacity: 0.94; }
+  100% { transform: scale(1.02, 0.99) skewX(2deg); opacity: 0.82; }
+}
+@keyframes fire-spark-rise {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  18% { opacity: 0.88; }
+  100% { transform: translate(var(--sx, 8px), -62px) scale(0.32); opacity: 0; }
+}
+@keyframes fire-wash-flicker {
+  0% { opacity: 0.44; }
+  48% { opacity: 0.68; }
+  74% { opacity: 0.52; }
+  100% { opacity: 0.74; }
+}
+@keyframes warm-pulse {
+  0% { opacity: 0.54; }
+  100% { opacity: 0.82; }
+}
+@keyframes lantern-flicker {
+  0% { opacity: 0.62; transform: scale(0.98); }
+  50% { opacity: 0.88; transform: scale(1.03); }
+  100% { opacity: 0.70; transform: scale(1); }
+}
+@keyframes lava-halo {
+  0% { opacity: 0.52; }
+  100% { opacity: 0.82; }
+}
+@keyframes lava-rise-a {
+  0%, 100% { transform: translateY(20px) scale(0.9, 1.1); }
+  50% { transform: translateY(-26px) scale(1.12, 0.92); }
+}
+@keyframes lava-rise-b {
+  0%, 100% { transform: translateY(-22px) scale(1.08, 0.95); }
+  50% { transform: translateY(22px) scale(0.88, 1.12); }
+}
+@keyframes steam-curl {
+  0% { transform: translateY(8px); opacity: 0; }
+  30% { opacity: 0.32; }
+  100% { transform: translateY(-22px); opacity: 0; }
+}
+@keyframes bubble-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 700px) {
+  .cabin-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .window-aurora-layer *, .window-leaves *, .cat-breathe, .cat-tail, .cat-ear,
+  .cat-zzz *, .flame-outer, .flame-mid, .flame-core, .fire-sparks *,
+  .fire-room-wash, .light-fx, .lava-blob-a, .lava-blob-b, .lava-blob-c,
+  .coffee-steam * {
+    animation: none !important;
+  }
+}
+/* 交互巡检：手机上木屋里的小道具（台灯、熔岩灯、橘猫）点击区域太小，向外扩一圈透明热区 */
+@media (pointer: coarse), (max-width: 700px) {
+  .cabin-prop::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; }
+}
+
+/* ===== 互动引导与反馈加强 ===== */
+/* 可点的道具：平时每隔几秒轻轻亮一圈，提示“这里能点”；各道具错开节奏 */
+.cabin-prop::after { animation: prop-invite 4.8s ease-in-out var(--invite-delay, 0s) infinite; }
+.cabin-prop:hover::after, .cabin-prop:focus-visible::after { animation: none; }
+.prop-cat { --invite-delay: 0s; }
+.prop-fireplace { --invite-delay: -1.2s; }
+.prop-pendant { --invite-delay: -2.4s; }
+.prop-lava { --invite-delay: -3.1s; }
+.prop-desk-lamp { --invite-delay: -0.6s; }
+.prop-lantern { --invite-delay: -1.8s; }
+.prop-speaker { --invite-delay: -3.8s; }
+@keyframes prop-invite {
+  0%, 66%, 100% { opacity: 0; }
+  80% { opacity: .75; }
+}
+
+/* 小音箱：这一页的音乐开关，右侧竖向音乐胶囊让位 */
+.prop-speaker { --x: 28.5%; --y: 58.6%; --w: 4.6%; --h: 12.4%; border-radius: 10px; overflow: visible; }
+.prop-speaker:is([aria-pressed="true"], [data-armed]) { animation: speaker-thump .84s ease-in-out infinite; }
+.prop-speaker:is([aria-pressed="true"], [data-armed])::after { animation: speaker-glow .84s ease-in-out infinite; }
+@keyframes speaker-glow { 0%, 100% { opacity: .45; } 12% { opacity: .85; } }
+.speaker-notes { position: absolute; left: 50%; top: 0; pointer-events: none; }
+.speaker-notes i {
+  position: absolute; left: 0; top: 0; font: 700 18px/1 sans-serif; font-style: normal; color: #ffd796;
+  text-shadow: 0 0 8px #ff9e4a99; opacity: 0;
+}
+.prop-speaker:is([aria-pressed="true"], [data-armed]) .speaker-notes i { animation: speaker-note 2.6s ease-out infinite; }
+.prop-speaker:is([aria-pressed="true"], [data-armed]) .speaker-notes i:nth-child(2) { animation-delay: .87s; --nx: 18px; }
+.prop-speaker:is([aria-pressed="true"], [data-armed]) .speaker-notes i:nth-child(3) { animation-delay: 1.73s; --nx: -16px; }
+@keyframes speaker-thump { 0%, 100% { scale: 1; } 12% { scale: 1.035 .97; } }
+@keyframes speaker-note {
+  0% { transform: translate(-50%, 0) scale(.6); opacity: 0; }
+  20% { opacity: .95; }
+  100% { transform: translate(calc(-50% + var(--nx, 6px)), -64px) scale(1.1) rotate(-12deg); opacity: 0; }
+}
+
+/* 小猫：心形更大（醒来时的暖光见 cat-perk）；SVG 元素自带模糊滤镜，这里不能再用 CSS filter，否则会把模糊冲掉 */
+.cat-hearts text { font-size: 28px; }
+
+/* 壁炉添柴：额外迸出的火星 */
+.fire-sparks .spark-burst {
+  fill: #ffe0a0; opacity: 0;
+  animation: fire-spark-burst 1.3s cubic-bezier(.2, .7, .3, 1) var(--sp-delay) forwards;
+}
+@keyframes fire-spark-burst {
+  0% { transform: translate(0, 0) scale(1.2); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translate(var(--sx), var(--sy)) scale(.3); opacity: 0; }
+}
+
+/* 开灯瞬间亮闪一下 */
+.archive-room[data-flare="desk"] .desk-lamp-cone,
+.archive-room[data-flare="lantern"] .shelf-lantern-glow,
+.archive-room[data-flare="pendant"] .pendant-glow,
+.archive-room[data-flare="lava"] .lava-glow { animation: light-flare 600ms ease-out; }
+/* 只动透明度：台灯光锥自带 SVG 模糊滤镜，用 CSS filter 会把模糊冲掉 */
+@keyframes light-flare { 0% { opacity: .15; } 35% { opacity: 1; } 100% { opacity: .8; } }
+
+/* 放大镜探索时的提示文字（平时隐藏，拿起放大镜后替换道具提示） */
+.explore-hint {
+  display: none; padding: 5px 12px; border-radius: 999px; background: #2a1d0fd9; border: 1px solid #ffcf8a55;
+  color: #ffe6bf; font-size: 12px; letter-spacing: .04em; pointer-events: none;
+}
+.archive-world:has(.archive-room[data-exploring="true"]) .explore-hint { display: inline-block; }
+.archive-world:has(.archive-room[data-exploring="true"]) .cabin-hint { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cabin-prop::after, .prop-speaker, .speaker-notes i, .spark-burst { animation: none !important; }
+}
+
+/* 随音乐律动（music-pulse.js 写 .archive-room 的 --pulse，0～1）：炉火与熔岩灯的光晕跟着低音一明一暗 */
+.music-pulse { mix-blend-mode: screen; pointer-events: none; opacity: calc(var(--pulse, 0) * .9); }
+.pulse-lava { opacity: calc(var(--pulse, 0) * .75); }
+.archive-room[data-lava="off"] .pulse-lava { display: none; }
+/* 三处线索都找到：整间屋子被暖光轻轻托亮一下 */
+.archive-room[data-all-found="true"]::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 70% 60% at 50% 62%, #ffcf8a3a, transparent 70%);
+  animation: all-found-glow 2.8s ease-out both;
+}
+@keyframes all-found-glow { 0% { opacity: 0; } 22% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .music-pulse, .archive-room[data-all-found="true"]::after { display: none; } }

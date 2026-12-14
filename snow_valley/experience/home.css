@@ -1,0 +1,293 @@
+/* 首页双幕结构：01 暗红厅堂（v18 悬浮人物，默认）↔ 02 初雪山谷（序章海报）。
+   变量、品牌、导航、手机菜单来自 site-shell.css；这里负责双幕画布、交叉淡化与景深缩放转场。 */
+*{box-sizing:border-box}
+body{margin:0;background:#080a09;color:var(--paper);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.home{
+ --hero-bottom:clamp(24px,5.2svh,56px);
+ position:relative;min-height:560px;height:100svh;isolation:isolate;overflow:hidden;
+ background:#080a09;transition:background-color 850ms var(--ease-out);
+}
+.home[data-scene="valley"]{background:var(--night)}
+
+/* 双幕舞台层：交叉淡化 + 柔和景深缩放（切换瞬间有穿过镜头的纵深感） */
+.scene-layer{
+ position:absolute;inset:0;z-index:-3;pointer-events:none;
+ opacity:0;transform:scale(1.06);visibility:hidden;
+ transition:opacity 900ms var(--ease-out),transform 1100ms var(--ease-out),visibility 0s linear 900ms;
+ will-change:opacity,transform;
+}
+.home[data-scene="float"] .scene-float,
+.home[data-scene="valley"] .scene-valley{
+ opacity:1;transform:scale(1);visibility:visible;
+ transition:opacity 900ms var(--ease-out),transform 1100ms var(--ease-out),visibility 0s linear 0s;
+}
+html[data-home-scene="valley"] .scene-float{opacity:0;visibility:hidden}
+html[data-home-scene="valley"] .scene-valley{opacity:1;transform:scale(1);visibility:visible}
+/* 直达或刷新 #scene=hub 时首帧隐去全屏序章，待中枢落位后再露出右上真首页，彻底消除刷新闪现第一页 */
+html[data-home-scene="hub"] .home{opacity:0;pointer-events:none}
+
+/* 01 幕：暗红厅堂 v18 悬浮人物（保留原版 6 层柔边遮罩以隐去原画烘焙旧字，并叠加柔和鼠标视差） */
+.stage{
+ position:absolute;inset:0;pointer-events:none;transform-origin:52% 46%;
+ transform:translate3d(calc(var(--px,0) * -8px),calc(var(--py,0) * -5px),0) scale(1.03);
+ transition:transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+.stage :is(img,canvas){
+ display:block;width:100%;height:100%;object-fit:cover;object-position:50% 44%;
+ -webkit-mask-image:
+  linear-gradient(to bottom,transparent 6%,#000 16%,#000 58%,transparent 70%),
+  radial-gradient(ellipse 18% 24% at 17% 46%,#000 50%,transparent 100%),
+  radial-gradient(ellipse 18% 32% at 81% 54%,#000 52%,transparent 100%),
+  radial-gradient(ellipse 32% 39% at 89% 88%,#000 46%,transparent 100%),
+  radial-gradient(ellipse 27% 13% at 63% 75%,#000 40%,transparent 100%),
+  radial-gradient(ellipse 22% 9% at 18% 64%,#000 38%,transparent 100%);
+ mask-image:
+  linear-gradient(to bottom,transparent 6%,#000 16%,#000 58%,transparent 70%),
+  radial-gradient(ellipse 18% 24% at 17% 46%,#000 50%,transparent 100%),
+  radial-gradient(ellipse 18% 32% at 81% 54%,#000 52%,transparent 100%),
+  radial-gradient(ellipse 32% 39% at 89% 88%,#000 46%,transparent 100%),
+  radial-gradient(ellipse 27% 13% at 63% 75%,#000 40%,transparent 100%),
+  radial-gradient(ellipse 22% 9% at 18% 64%,#000 38%,transparent 100%);
+}
+.stage canvas{position:absolute;inset:0}
+.stage .poster-in-motion{visibility:hidden}
+.stage::after{
+ content:"";position:absolute;inset:0;
+ background:
+  linear-gradient(90deg,#080a0966 0%,#080a091f 34%,transparent 54%),
+  linear-gradient(180deg,#080a0999 0%,transparent 15%),
+  linear-gradient(0deg,#080a09f2 0%,#080a098c 18%,transparent 38%);
+}
+.home.is-leaving .scene-float .stage{transform:scale(1.13);transition:transform 1.8s cubic-bezier(.55,0,.2,1)}
+/* 落位至中枢右上凹弧槽时：轻提亮并收轻四周暗角，使悬浮人物与老电脑在小窗中清澈通透 */
+.home-stage-dock.is-docked .stage{transform:scale(1.04)}
+.home-stage-dock.is-docked .stage :is(img,canvas){object-position:56% 42%;filter:brightness(1.14) saturate(1.06)}
+.home-stage-dock.is-docked .stage::after{opacity:.32}
+.home-stage-dock.is-docked .home-grade{opacity:.28}
+
+/* 02 幕：初雪红树谷静态全景 + 鼠标视差 + 轻雪画布 */
+.home-bg{
+ position:absolute;inset:0;pointer-events:none;transform-origin:57% 44%;
+ transform:translate3d(calc(var(--px,0) * -14px),calc(var(--py,0) * -8px),0) scale(1.05);
+ transition:transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+.home-bg :is(picture,img){display:block;width:100%;height:100%}
+.home-bg img{object-fit:cover;object-position:50% 50%}
+.home.is-leaving .home-bg{transform:scale(1.2);transition:transform 1.9s cubic-bezier(.55,0,.2,1)}
+.home-grade{
+ position:absolute;inset:0;pointer-events:none;
+ background:
+  linear-gradient(90deg,#050b17f2 0%,#050b17b8 22%,#050b1740 40%,transparent 54%),
+  linear-gradient(180deg,#050b17a6 0%,transparent 16%),
+  linear-gradient(0deg,#050b1799 0%,transparent 22%);
+}
+.home-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* 山谷随音乐律动：低音冲击时远山方向亮起一团冷光、近处一层暖光（--pulse 由 music-pulse.js 的 createBassPulse 每帧写入，只动透明度） */
+.valley-pulse{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:calc(var(--pulse,0) * .85);
+ background:radial-gradient(60% 45% at 58% 38%,#9fd4ff55,transparent 70%),radial-gradient(70% 40% at 50% 100%,#ffb36a2e,transparent 70%)}
+/* 首页音乐控件「SOUND」（home-music-fx.js）：与右下的场景切换同一套玻璃胶囊语言；
+   九根细条读真实频谱，等待出声时轻轻起伏。首页不用全站右侧的竖向胶囊 */
+.home-sound{
+ display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 14px 0 12px;border-radius:999px;
+ border:1px solid rgba(240,241,234,.18);background:rgba(14,15,14,.62);backdrop-filter:blur(12px);
+ box-shadow:0 8px 24px rgba(0,0,0,.32);color:#d6ddd2;cursor:pointer;
+ font:10.5px/1 var(--mono);letter-spacing:.16em;
+ transition:border-color 400ms,background-color 500ms,color 400ms;
+}
+.home[data-scene="valley"] .home-sound{border-color:var(--line);background:var(--glass);color:#cfe0f5}
+.home-sound:hover{border-color:rgba(240,241,234,.42);color:#fff}
+.home-sound:focus-visible{outline:1px solid #f0f1ea;outline-offset:3px}
+.hs-wave{display:flex;align-items:center;gap:2px;height:14px}
+.hs-wave i{width:2px;height:14px;border-radius:1px;background:currentColor;opacity:.85;transform:scaleY(.16);transform-origin:50% 50%;transition:transform .08s linear}
+.hs-label{opacity:.7}
+.hs-state{min-width:2.4em;color:#f0f1ea}
+.home-sound:is([aria-pressed="true"],[data-armed]) .hs-state{color:var(--accent)}
+.home-sound[aria-pressed="false"]:not([data-armed]) .hs-state{opacity:.5}
+.home-sound[data-armed] .hs-wave i{animation:hs-idle 1.6s ease-in-out infinite}
+.home-sound[data-armed] .hs-wave i:nth-child(3n+2){animation-delay:-.5s}
+.home-sound[data-armed] .hs-wave i:nth-child(3n){animation-delay:-1s}
+@keyframes hs-idle{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(.62)}}
+@media(max-width:640px){.hs-label{display:none}}
+@media(prefers-reduced-motion:reduce){.valley-pulse{display:none}.home-sound[data-armed] .hs-wave i{animation:none}}
+
+/* 共享顶栏 + 双幕品牌文案切换（红厅为 AI TRAINER，雪谷为初雪红树谷） */
+.home-header{position:absolute;top:0;inset-inline:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--inset)}
+.home-brand-wrap{position:relative;display:inline-grid;align-items:center}
+.brand-scene{
+ grid-area:1/1;display:inline-flex;align-items:center;gap:11px;
+ opacity:0;transform:translateY(4px);pointer-events:none;
+ transition:opacity 460ms var(--ease-out),transform 460ms var(--ease-out);
+}
+.home[data-scene="float"] .brand-float,
+.home[data-scene="valley"] .brand-valley{opacity:1;transform:none;pointer-events:auto}
+.brand-copy-float strong{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.16em;color:#f0f1ea}
+.brand-copy-float span{color:#b9beb3}
+
+/* 双幕共用编辑文案容器：暗红厅堂锚在左下角，切入山谷时平滑升至左中 */
+.home-intro{
+ position:absolute;left:var(--inset);top:calc(100% - var(--hero-bottom));z-index:2;
+ width:min(560px,calc(100% - var(--inset) * 2));transform:translateY(-100%);
+ display:grid;gap:24px;text-shadow:0 2px 18px #040a16b3;
+ transition:top 780ms var(--ease-out),transform 780ms var(--ease-out),gap 780ms var(--ease-out);
+}
+.home[data-scene="valley"] .home-intro{top:50%;transform:translateY(-46%);gap:28px}
+
+.home-scenes-copy{position:relative}
+.home-copy{display:none}
+.home[data-scene="float"] .copy-float,
+.home[data-scene="valley"] .copy-valley{
+ display:block;animation:copy-reveal 680ms var(--ease-out) both;
+}
+@keyframes copy-reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* 01 幕专属排版（三行英文标题 + 下方副标） */
+.copy-float h1{
+ margin:0;font-family:var(--sans);font-weight:400;
+ font-size:clamp(30px,3.35vw,56px);line-height:1.12;letter-spacing:-.025em;color:#f0f1eae8;
+}
+.copy-float .eyebrow{margin:20px 0 0;font:12.5px/1.6 var(--mono);letter-spacing:.24em;color:#d6dbd0d9}
+
+/* 02 幕专属排版（初雪红树谷大号宋体地名） */
+.home-kicker{display:flex;align-items:center;gap:12px;margin:0;font:11.5px/1.4 var(--mono);letter-spacing:.24em;color:var(--accent)}
+.home-kicker::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+.valley-title{margin:18px 0 20px;font-family:var(--serif);font-weight:400;font-size:clamp(68px,8.4vw,136px);line-height:1.02;letter-spacing:.04em;color:#fbf7f0}
+.valley-title span{display:block}
+.valley-title span+span{padding-left:.5em}
+.home-english{margin:0;font:12px/1.7 var(--mono);letter-spacing:.24em;color:#d3e0efcc}
+
+/* 共用底部星门入口（文案由 home.js 按当前幕同步更新） */
+.home-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 26px;margin-top:4px;text-shadow:none}
+.finale-gate.home-gate{position:relative;right:auto;bottom:auto;z-index:auto}
+.home[data-scene="float"] .finale-gate.home-gate{background:rgba(16,17,16,.66);border-color:rgba(240,241,234,.22)}
+.home[data-scene="float"] .finale-gate.home-gate:hover{border-color:rgba(247,213,168,.55)}
+/* 首页入口比通用星门大一号：英文小字与中文主字都放大，“浏览项目”改用无衬线中文字号，避免等宽小字发虚 */
+.home-gate .fg-text{gap:5px}
+.home-gate .fg-text small{font-size:10.5px;letter-spacing:.26em}
+.home-gate .fg-text strong{font-size:17px}
+.home-actions .text-link{font:500 14.5px/1 var(--sans);letter-spacing:.14em;color:#e4e7dfd9}
+
+/* 右下控制区：山谷遥测（02 幕显现）+ 滚轮提示 + 极简纯状态指示胶囊 */
+.home-dock{
+ position:absolute;right:var(--inset);bottom:var(--hero-bottom);z-index:3;
+ display:grid;justify-items:end;gap:12px;
+}
+.home-telemetry{
+ margin:0;display:flex;gap:16px;font:11px/1.4 var(--mono);letter-spacing:.06em;
+ color:var(--soft);text-shadow:0 1px 6px #040b17cc;pointer-events:none;
+ opacity:0;transform:translateY(6px);
+ transition:opacity 520ms var(--ease-out),transform 520ms var(--ease-out);
+}
+.home[data-scene="valley"] .home-telemetry{opacity:1;transform:none}
+
+.scene-controls{display:flex;align-items:center;gap:12px}
+.scene-cue{
+ display:inline-flex;align-items:center;gap:7px;
+ font:10.5px/1 var(--mono);letter-spacing:.12em;color:#d6ddd2a6;
+ pointer-events:none;user-select:none;transition:color 400ms;
+}
+.home[data-scene="valley"] .scene-cue{color:#cfe0f5a6}
+.cue-wheel{
+ position:relative;display:inline-block;width:12px;height:18px;
+ border:1px solid currentColor;border-radius:999px;opacity:.85;
+}
+.cue-wheel::after{
+ content:"";position:absolute;left:50%;top:4px;width:2px;height:4px;border-radius:2px;
+ background:currentColor;transform:translateX(-50%);animation:cue-bob 2.2s ease-in-out infinite;
+}
+@keyframes cue-bob{0%,100%{transform:translate(-50%,0);opacity:.9}55%{transform:translate(-50%,5px);opacity:.35}}
+
+.scene-switch{
+ display:inline-flex;align-items:center;gap:2px;padding:3px 6px;border-radius:999px;
+ border:1px solid rgba(240,241,234,.18);background:rgba(14,15,14,.62);backdrop-filter:blur(12px);
+ box-shadow:0 8px 24px rgba(0,0,0,.32);
+ transition:background-color 500ms,border-color 500ms;
+}
+.home[data-scene="valley"] .scene-switch{border-color:var(--line);background:var(--glass)}
+.scene-switch button{
+ position:relative;display:grid;place-items:center;padding:8px 5px;border:0;border-radius:999px;
+ background:transparent;cursor:pointer;
+}
+.scene-switch button span{
+ display:block;width:7px;height:7px;border-radius:999px;
+ background:rgba(240,241,234,.32);
+ transition:width 380ms var(--ease-out),background-color 320ms,box-shadow 320ms;
+}
+.home[data-scene="valley"] .scene-switch button span{background:rgba(211,225,242,.34)}
+.scene-switch button:hover span{background:rgba(255,255,255,.72)}
+.scene-switch button[aria-pressed="true"] span{
+ width:24px;background:#f0f1ea;box-shadow:0 0 10px rgba(240,241,234,.45);
+}
+.home[data-scene="valley"] .scene-switch button[aria-pressed="true"] span{
+ background:var(--pill-active);box-shadow:0 0 10px rgba(247,213,168,.42);
+}
+
+/* 首次进场柔和渐现 */
+.home-lead,.home-dock{animation:shell-rise 900ms 380ms var(--ease-out) both}
+
+.sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.skip{position:absolute;left:20px;top:-100px;background:var(--glass-strong);padding:12px;z-index:10}
+.skip:focus{top:12px}
+
+@media(min-aspect-ratio:2/1){.stage :is(img,canvas){object-fit:contain}}
+@media(pointer:coarse){.scene-cue{display:none}}
+
+@media(max-width:960px){
+ .valley-title{font-size:clamp(56px,9.6vw,92px)}
+ .home-grade{background:
+  linear-gradient(90deg,#050b17f2 0%,#050b17cc 34%,#050b1740 62%,transparent 80%),
+  linear-gradient(180deg,#050b17a6 0%,transparent 16%),
+  linear-gradient(0deg,#050b17aa 0%,transparent 22%)}
+}
+
+/* 手机端：底部保留切换胶囊条；01 幕人物居上、文字压底，02 幕地名居上极光、按钮压底雪地 */
+@media(max-width:640px){
+ .home{min-height:600px;--hero-bottom:18px}
+ .home-header{padding:16px var(--inset)}
+ .home-intro{transition:none}
+ .stage :is(img,canvas){
+  object-position:53% 34%;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 8%,#000 20%,#000 48%,transparent 70%);
+  mask-image:linear-gradient(to bottom,transparent 8%,#000 20%,#000 48%,transparent 70%);
+ }
+ .stage::after{
+  background:
+   linear-gradient(180deg,#080a09cc 0%,transparent 18%),
+   linear-gradient(0deg,#080a09fa 0%,#080a09cc 30%,transparent 54%);
+ }
+ .home-bg img{object-position:50% 60%}
+ .home-grade{background:
+  linear-gradient(180deg,#050b17e6 0%,#050b1799 26%,transparent 44%),
+  linear-gradient(0deg,#050b17f5 0%,#050b17c2 26%,transparent 48%)}
+ .home[data-scene="float"] .home-intro{top:auto;bottom:72px;transform:none;gap:14px}
+ .home[data-scene="valley"] .home-intro{
+  top:78px;bottom:72px;transform:none;
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+ }
+ .copy-float .eyebrow{margin:12px 0 0;font-size:10.5px;letter-spacing:.18em}
+ .copy-float h1{font-size:clamp(26px,7.2vw,40px)}
+ .valley-title{margin:10px 0 10px;font-size:clamp(48px,15vw,68px)}
+ .home-english{font-size:10.5px;letter-spacing:.16em}
+ .home-actions{margin-top:0;gap:12px 18px}
+ .finale-gate.home-gate .fg-text small{display:block}
+ .home-dock{left:var(--inset);right:var(--inset);bottom:18px;justify-items:start}
+ .home-telemetry,.scene-cue{display:none}
+ .scene-switch{padding:6px 10px}
+ body[data-menu] :is(.home-intro,.home-dock){visibility:hidden}
+}
+
+@media(max-height:680px) and (min-width:641px){
+ .home{--hero-bottom:22px}
+ .home-intro{gap:16px}
+ .copy-float .eyebrow{margin-top:10px}
+ .copy-float h1{font-size:clamp(28px,3.1vw,46px)}
+ .valley-title{font-size:clamp(50px,7vw,92px);margin:10px 0 12px}
+ .home-actions{margin-top:0}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .stage{transform:none}
+ .home-bg{transform:scale(1.02)}
+ .scene-cue{display:none}
+}

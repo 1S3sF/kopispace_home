@@ -1,0 +1,65 @@
+/* 全站背景音乐按钮（site-music.js 自动挂到每个页面）：贴在右侧边缘正中，一枚竖向小胶囊。
+   开着时四根细条随音乐起伏，关着时是四个静止的小点。深浅页面上都用同一个深色玻璃底。 */
+.site-music{
+ position:fixed;right:14px;top:50%;z-index:2147482000;transform:translateY(-50%);
+ display:grid;justify-items:center;gap:8px;width:34px;padding:12px 0 11px;
+ border:1px solid #f3dcb438;border-radius:999px;background:#0c1730c7;backdrop-filter:blur(10px);
+ box-shadow:0 8px 26px #040a1640;color:#f6e6cf;cursor:pointer;font:inherit;
+ transition:border-color .3s,background-color .3s,transform .35s cubic-bezier(.22,1,.36,1),opacity .4s;
+ -webkit-tap-highlight-color:transparent;
+}
+.site-music:hover{border-color:#ffdca878;transform:translateY(-50%) translateX(-2px)}
+.site-music:active{transform:translateY(-50%) scale(.95)}
+.site-music:focus-visible{outline:2px solid #ffd29d;outline-offset:3px}
+.sm-bars{display:flex;align-items:flex-end;gap:2px;height:14px}
+.sm-bars i{display:block;width:2px;height:2px;border-radius:1px;background:currentColor;opacity:.75;transform-origin:50% 100%}
+.site-music[aria-pressed=true]{border-color:#ffdca870;color:#ffd9a0}
+.site-music[aria-pressed=true] .sm-bars i{height:14px;opacity:1;animation:sm-bar 1.6s ease-in-out infinite}
+.site-music[aria-pressed=true] .sm-bars i:nth-child(2){animation-duration:1.15s;animation-delay:-.4s}
+.site-music[aria-pressed=true] .sm-bars i:nth-child(3){animation-duration:1.9s;animation-delay:-.9s}
+.site-music[aria-pressed=true] .sm-bars i:nth-child(4){animation-duration:1.35s;animation-delay:-.2s}
+@keyframes sm-bar{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.sm-label{writing-mode:vertical-rl;font:11px/1 "Songti SC","STSong","Noto Serif SC","SimSun",serif;letter-spacing:.3em;opacity:.85}
+/* 悬停提示（从左侧滑出） */
+.site-music::after{
+ content:attr(data-tip);position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);
+ padding:5px 9px;border-radius:6px;background:#0c1730e6;color:#f6e6cf;font:11px/1 "Microsoft YaHei",sans-serif;letter-spacing:.08em;white-space:nowrap;
+ opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.22,1,.36,1);
+}
+.site-music:is(:hover,:focus-visible)::after{opacity:1;transform:translate(0,-50%)}
+/* 转场暗场、手机菜单打开时让开 */
+body[data-menu] .site-music,body:has(.fg-launch) .site-music{opacity:0;pointer-events:none}
+@media(max-width:640px){
+ /* 手机：贴住屏幕右边的半边小标签，尽量不挡内容 */
+ .site-music{right:0;width:24px;padding:11px 0 10px 2px;gap:6px;border-right:0;border-radius:12px 0 0 12px}
+ .site-music:hover{transform:translateY(-50%)}
+ .sm-bars{height:12px}
+ .sm-label{display:none}
+ .site-music::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-music,.site-music::after{transition:none}
+ .site-music[aria-pressed=true] .sm-bars i{animation:none;height:9px}
+}
+/* 声音面板（sound-panel.js，仅 <html data-sfx> 的页面）：从胶囊左侧弹出，两行开关 */
+.sound-panel{
+ position:fixed;right:58px;top:50%;z-index:2147482000;transform:translateY(-50%);
+ display:grid;gap:4px;width:212px;padding:8px;border:1px solid #f3dcb438;border-radius:16px;
+ background:#0c1730eb;backdrop-filter:blur(14px);box-shadow:0 14px 40px #040a1666;
+ animation:sp-in .28s cubic-bezier(.22,1,.36,1);
+}
+.sound-panel[hidden]{display:none}
+@keyframes sp-in{from{opacity:0;transform:translate(8px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+.sp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:transparent;color:#f6e6cf;font:inherit;text-align:left;cursor:pointer}
+.sp-row:hover{background:#ffffff10}
+.sp-row:focus-visible{outline:2px solid #ffd29d;outline-offset:-2px}
+.sp-text{display:grid;gap:3px}
+.sp-text strong{font:600 13.5px/1.2 "Microsoft YaHei",sans-serif;letter-spacing:.06em}
+.sp-text small{font:11px/1.2 "Microsoft YaHei",sans-serif;color:#f6e6cf99}
+.sp-switch{position:relative;flex:none;width:34px;height:20px;border-radius:999px;background:#ffffff26;transition:background-color .25s}
+.sp-switch i{position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#f6e6cf;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.sp-row[aria-checked=true] .sp-switch{background:#e9a94f}
+.sp-row[aria-checked=true] .sp-switch i{transform:translateX(14px);background:#fff6e6}
+.site-music[aria-expanded=true]::after{opacity:0}
+@media(max-width:640px){.sound-panel{right:32px;width:196px}}
+@media print{.site-music,.sound-panel{display:none}}
