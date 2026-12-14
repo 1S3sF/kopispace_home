@@ -7,7 +7,7 @@ export const treeForms={
 };
 const INTEREST_FORMS=['withered','withered','withered','sapling','sapling','sapling','redwood','redwood','golden','golden','cosmic','cosmic'];
 export const archiveContent={
- profile:{name:'LY',role:'AI 训练师',direction:'多模态数据与模型评测',intro:'3 年 AI 训练师经验，从视频标注、模型评测做到参考生视频数据构建。擅长从 Badcase 里找原因，并把经验写成规则、流程和工具。',resumeUrl:''},
+ profile:{role:'AI 训练师',direction:'多模态数据与模型评测',intro:'3 年 AI 训练师经验，从视频标注、模型评测做到参考生视频数据构建。擅长从 Badcase 里找原因，并把经验写成规则、流程和工具。',resumeUrl:''},
  resumeSections:[
   {title:"R2V 多模态数据构建 · 2026.01–2026.11",text:"担任参考生视频（R2V）数据项目负责人，带领 12 人团队完成从清洗、解耦、预标到质检的全流程。5 个月累计交付成对数据约 5 万条；质检通过率由 43% 提升至 89%，单条标注由 5 分钟缩短至 2 分钟；沉淀 3 套 SOP 与 52 种常见 Badcase。以上为团队成果。"},
   {title:"T2V 视频模型评测 · 2025.07–2025.12",text:"担任文生视频（T2V）评测组长，负责从评测标准、Benchmark 到报告输出的流程。构建覆盖 4 大场景、15 个细分维度的 800 条评测集；两周内帮助 3 名成员的评测准确率由 76% 提升至 91%；借助 workflow 与评测插件，结果汇总由半天缩短至 1 小时。"},
