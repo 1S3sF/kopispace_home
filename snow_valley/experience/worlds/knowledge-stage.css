@@ -1,0 +1,922 @@
+/* ==========================================================================
+   Star Tree Experience Layer: Frame-0 Loader, 3D Hero, Orbit Intro,
+   3-Window Cockpit, Welcome Card, 3D Terrain Nodes, Mini-Games & Transitions
+   ========================================================================== */
+
+/* Unified Space Filmstrip Card (WebGL 3D Canvas + Film Grain) */
+.cyera-space-card {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+}
+body[data-filmstrip] .cyera-space-card { z-index: 4; }
+body[data-filmstrip] .cyera-intro-story { z-index: 5; pointer-events: none; }
+body[data-filmstrip] .knowledge-stage {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: 6;
+  pointer-events: none;
+}
+body[data-filmstrip] :is(.cyera-space-card, .cyera-intro-story, .mission-cockpit) {
+  overflow: hidden;
+  contain: layout style paint;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+body[data-filmstrip] .cyera-grain-overlay { display: none; }
+body[data-filmstrip] .mission-footer { opacity: 0; }
+
+.cyera-webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+body.embedded .cyera-space-card { display: none; }
+
+.cyera-grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Frame-0 Stylized Loader: visible immediately on data-boot="loading" */
+.cyera-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 42%, #68289b 0%, #3d1666 56%, #1f0a38 100%);
+  opacity: 1;
+  transition: opacity 0.44s var(--cy-ease);
+}
+body[data-boot="ready"] .cyera-loader,
+body[data-boot="error"] .cyera-loader,
+body.embedded .cyera-loader {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.44s var(--cy-ease), visibility 0s linear 0.44s;
+}
+.loader-beam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 240px;
+  height: 100%;
+  translate: -50% 0;
+  background: linear-gradient(180deg, rgba(226, 174, 255, 0.38) 0%, rgba(206, 138, 248, 0.14) 68%, transparent 100%);
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  filter: blur(8px);
+}
+.loader-crystals {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  animation: cyera-spin 12s linear infinite;
+}
+.loader-crystals i {
+  position: absolute;
+  width: 22px;
+  height: 38px;
+  border: 1.8px solid var(--cy-ink);
+  background: linear-gradient(135deg, #f7b0fd, #c86df4);
+  clip-path: polygon(50% 0, 100% 24%, 85% 100%, 15% 100%, 0 24%);
+}
+.loader-crystals i:nth-child(1) { top: 8%; left: 32%; rotate: 16deg; }
+.loader-crystals i:nth-child(2) { top: 20%; right: 12%; width: 42px; height: 18px; rotate: 24deg; clip-path: none; border-radius: 3px; }
+.loader-crystals i:nth-child(3) { top: 34%; left: 46%; width: 24px; height: 24px; rotate: -18deg; background: #eed2ff; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.loader-crystals i:nth-child(4) { bottom: 20%; left: 26%; rotate: -26deg; }
+.loader-crystals i:nth-child(5) { bottom: 16%; right: 34%; width: 28px; height: 18px; rotate: 32deg; background: var(--cy-lime); clip-path: none; border-radius: 3px; }
+.loader-brand { position: relative; z-index: 2; text-align: center; }
+.loader-logo { display: block; font-size: 26px; font-weight: 700; letter-spacing: 0.04em; color: var(--cy-white); }
+.loader-sub { display: block; margin-top: 8px; font-size: 13px; letter-spacing: 0.14em; color: rgba(251, 251, 251, 0.78); }
+.loader-bar {
+  position: absolute;
+  bottom: 11%;
+  left: 50%;
+  translate: -50% 0;
+  width: min(260px, 60vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+.loader-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cy-white);
+  transform-origin: left;
+  animation: cyera-load-fill 0.75s var(--cy-ease) forwards;
+}
+
+@keyframes cyera-spin { to { rotate: 360deg; } }
+@keyframes cyera-load-fill {
+  0% { transform: scaleX(0.08); }
+  100% { transform: scaleX(1); }
+}
+
+/* Stage 1: Hero Space Overlay & ButtonCTA */
+.mission-hero {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: clamp(90px, 14svh, 140px) 22px clamp(42px, 10svh, 96px);
+  text-align: center;
+  background: radial-gradient(ellipse at 56% 40%, #5c228c 0%, #341259 54%, #1a092e 100%);
+  transition: opacity 0.3s ease;
+}
+body.has-webgl .mission-hero { background: transparent; }
+body[data-intro] .mission-hero { opacity: 0; pointer-events: none; }
+
+.mission-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 920px);
+  min-height: 52svh;
+}
+.mission-hero h1 {
+  font: 800 clamp(52px, 8vw, 112px)/1.02 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--cy-white);
+  text-shadow: 0 6px 24px rgba(22, 9, 35, 0.45);
+}
+.mission-hero p {
+  margin: 16px 0 56px;
+  font-size: clamp(14px, 1.8vw, 18px);
+  color: rgba(248, 236, 255, 0.92);
+}
+/* In WebGL mode, the 3D scene renders the crisp Z-occluded title behind foreground crystals. */
+body.has-webgl .mission-hero h1,
+body.has-webgl .mission-hero p {
+  color: transparent;
+  text-shadow: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.cyera-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 8px 8px 24px;
+  border-radius: 16px;
+  color: var(--cy-white);
+  font-size: 15px;
+  font-weight: 600;
+  isolation: isolate;
+  box-shadow: 0 12px 32px rgba(22, 9, 35, 0.42);
+}
+.cyera-cta .cta-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 16px;
+  background: var(--cy-ink);
+  border: 1px solid rgba(217, 175, 255, 0.34);
+  transform-origin: center;
+  transition: background-color 0.28s var(--cy-ease), transform 0.42s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.cyera-cta .cta-label {
+  white-space: nowrap;
+  background: linear-gradient(90deg, #fbfbfb 0%, #b48eda 50%, #fbfbfb 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cyera-shimmer 5s linear infinite;
+  transition: opacity 0.22s;
+}
+.cyera-cta .cta-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10.5px;
+  background: var(--cy-white);
+  color: var(--cy-ink);
+  font-size: 18px;
+  transition: background-color 0.28s var(--cy-ease), color 0.28s var(--cy-ease), transform 0.45s var(--cy-ease);
+}
+.cyera-cta:is(:hover, :focus-visible) .cta-bg { background: var(--cy-white); }
+.cyera-cta:is(:hover, :focus-visible) .cta-label { background: none; color: var(--cy-ink); }
+.cyera-cta:is(:hover, :focus-visible) .cta-icon { background: var(--cy-ink); color: var(--cy-white); transform: translateX(2px); }
+
+.cyera-cta.is-collapsing .cta-bg { transform: scaleX(0); }
+.cyera-cta.is-collapsing .cta-label { opacity: 0; }
+.cyera-cta.is-collapsing .cta-icon { transform: scale(0); }
+
+@keyframes cyera-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* Stage 2: 3-Ring Guardian Pod Orbit Intro */
+.cyera-intro-story {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.42s var(--cy-ease);
+}
+.cyera-intro-story.is-active { opacity: 1; }
+.intro-rings {
+  width: min(74vmin, 580px);
+  height: min(74vmin, 580px);
+  pointer-events: none;
+  transform: scale(0.72);
+  transition: transform 0.65s var(--cy-ease), opacity 0.42s ease;
+}
+.cyera-intro-story.is-active .intro-rings { transform: scale(1); }
+.cyera-intro-story.is-focus-beat .intro-rings {
+  transform: scale(1.22);
+  opacity: 0;
+}
+.intro-rings .ring-mid { transform-origin: 300px 300px; animation: cyera-spin 26s linear infinite; }
+.intro-rings .ring-inner {
+  transform-origin: 300px 300px;
+  filter: drop-shadow(0 0 10px rgba(123, 245, 131, 0.65));
+  animation: cyera-pulse-ring 2.6s ease-in-out infinite;
+}
+@keyframes cyera-pulse-ring { 50% { transform: scale(1.03); } }
+
+.intro-caption {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  max-width: min(28vw, 340px);
+  font-size: clamp(18px, 2vw, 27px);
+  font-weight: 600;
+  line-height: 1.48;
+  white-space: pre-line;
+  color: var(--cy-white);
+  text-shadow: 0 4px 20px rgba(22, 9, 35, 0.6);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.52s var(--cy-ease), transform 0.52s var(--cy-ease);
+}
+.intro-caption.is-shown { opacity: 1; transform: translateY(0); }
+.intro-caption-left { left: clamp(24px, 5.5vw, 88px); text-align: left; }
+.intro-caption-right { right: clamp(24px, 5.5vw, 88px); text-align: right; }
+.cyera-intro-story.is-focus-beat .intro-caption-left {
+  left: clamp(32px, 7.5vw, 118px);
+  max-width: min(36vw, 440px);
+  font-size: clamp(22px, 2.5vw, 34px);
+}
+.cyera-intro-story.is-focus-beat .intro-caption-right { opacity: 0; }
+
+.intro-controls {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  translate: -50% 0;
+}
+.intro-skip {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(251, 251, 251, 0.88);
+  padding: 8px 20px;
+  border-radius: 99px;
+  background: rgba(22, 9, 35, 0.28);
+}
+.intro-skip:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.intro-progress {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 0 4px 3px;
+}
+.intro-seg {
+  min-height: 22px;
+  padding: 16px 0 0;
+  display: flex;
+  align-items: flex-end;
+}
+.intro-seg::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+}
+.intro-seg i {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+.intro-seg i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cy-white);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.intro-seg.is-done i::after { transform: scaleX(1); }
+.intro-seg.is-current i::after {
+  transform: scaleX(1);
+  transition: transform var(--beat-ms, 4200ms) linear;
+}
+body[data-filmstrip] :is(.intro-controls, .intro-progress) { opacity: 0; transition: opacity 0.2s; }
+
+/* Stage 3: 3-Window Panoramic Curved Lavender Cockpit (Cyera 1:1) */
+body[data-exploring] { overflow: hidden; }
+body[data-exploring] .knowledge-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: clip;
+  background: var(--cy-void);
+}
+.mission-cockpit {
+  --window-width: 50.5vw;
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  transform-origin: 50% 50%;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 8%, rgba(246, 206, 255, 0.55) 0%, transparent 68%),
+    linear-gradient(180deg, #e2aefb 0%, #c88def 56%, #ae72de 100%);
+}
+.cockpit-bulkhead {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 110% 18% at 50% 84%, rgba(22, 9, 35, 0.18) 0%, transparent 70%),
+    linear-gradient(180deg, transparent 82.2%, rgba(22, 9, 35, 0.34) 82.4%, rgba(248, 224, 255, 0.25) 82.8%, transparent 83.4%);
+}
+.mission-windows {
+  position: absolute;
+  inset: clamp(56px, 6svh, 86px) 0 17.5svh;
+  perspective: 920px;
+  transform-style: preserve-3d;
+  overflow: clip;
+}
+.mission-window {
+  --jamb-x: 0px;
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: var(--window-width);
+  padding: clamp(14px, 1.75vw, 28px);
+  border: 1.6px solid rgba(22, 9, 35, 0.62);
+  border-radius: 17.5% / 24.5%;
+  background: linear-gradient(180deg, #eabffe 0%, #d49af7 45%, #bb7ee7 100%);
+  box-shadow:
+    0 2px 0 rgba(255, 238, 255, 0.36),
+    inset 0 0 0 clamp(8px, 1.05vw, 17px) rgba(244, 210, 255, 0.44),
+    inset var(--jamb-x) 0 0 clamp(8px, 1.05vw, 17px) rgba(58, 20, 92, 0.2),
+    inset 0 0 0 clamp(9.5px, 1.15vw, 19px) rgba(22, 9, 35, 0.52);
+  will-change: transform;
+}
+
+.mission-window-copy {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border: 2px solid var(--cy-ink);
+  border-radius: 14.5% / 21%;
+  color: var(--cy-white);
+  text-align: center;
+  background-color: var(--window-sky);
+  box-shadow: inset 0 0 28px rgba(32, 14, 48, 0.42);
+}
+.mission-window[data-world="notes"] { --world-position: 0%; --window-sky: #303665; }
+.mission-window[data-world="reading"] { --world-position: 50%; --window-sky: #3a75aa; }
+.mission-window[data-world="thinking"] { --world-position: 100%; --window-sky: #361d4e; }
+
+.window-vista {
+  position: absolute;
+  inset: -6% -14%;
+  pointer-events: none;
+  background-image: linear-gradient(#27103224, #28123610 54%, #1e102524), url(knowledge-world-landscapes.webp);
+  background-position: center, var(--world-position) center;
+  background-size: 100% 100%, 300% 100%;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+.window-glare {
+  position: absolute;
+  inset: -12% -35%;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.095) 36%,
+    rgba(255, 255, 255, 0.03) 44%,
+    transparent 49%,
+    rgba(255, 255, 255, 0.065) 54%,
+    transparent 60%
+  );
+  will-change: transform;
+}
+.window-constellation {
+  position: absolute;
+  inset: -4% -8%;
+  width: 116%;
+  height: 108%;
+  pointer-events: none;
+  opacity: 0.94;
+  will-change: transform;
+}
+.window-constellation .star-halo { animation: cyera-twinkle 3.8s ease-in-out infinite; }
+.window-constellation .sun-halo { animation: cyera-twinkle 5.2s ease-in-out infinite; }
+.window-constellation .orb-drift { animation: cyera-float-orb 6.4s ease-in-out infinite; }
+@keyframes cyera-twinkle { 50% { opacity: 0.5; } }
+@keyframes cyera-float-orb { 50% { transform: translateY(-7px); } }
+
+.window-ui {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: clamp(26px, 9svh, 84px) 22px clamp(20px, 5.5svh, 48px);
+  opacity: var(--ui-alpha, 1);
+  transition: opacity 0.25s ease;
+}
+.mission-window h2 {
+  font-size: clamp(34px, 5.8vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  text-shadow: 0 4px 24px rgba(22, 9, 35, 0.34);
+  transition: opacity 0.9s var(--cy-ease) 0.08s, transform 0.9s var(--cy-ease) 0.08s;
+}
+.mission-window p {
+  margin-top: clamp(10px, 2.5svh, 24px);
+  font-size: clamp(14px, 1.3vw, 19px);
+  color: rgba(255, 250, 255, 0.95);
+  text-shadow: 0 2px 8px rgba(38, 20, 55, 0.72);
+  transition: opacity 0.9s var(--cy-ease) 0.16s, transform 0.9s var(--cy-ease) 0.16s;
+}
+.mission-open {
+  margin-top: auto;
+  min-width: 112px;
+  padding: 11px 24px;
+  border-radius: 16px;
+  background: var(--cy-ink);
+  color: var(--cy-white);
+  font-size: 15px;
+  font-weight: 600;
+  pointer-events: none;
+  transition: opacity 0.9s var(--cy-ease) 0.24s, transform 0.9s var(--cy-ease) 0.24s, background-color 0.22s var(--cy-ease), color 0.22s var(--cy-ease);
+}
+.mission-open span { margin-inline-start: 6px; }
+.mission-window[data-position="0"] .mission-open { pointer-events: auto; }
+.mission-open:is(:hover, :focus-visible) { background: var(--cy-warm); color: var(--cy-ink); }
+
+body[data-filmstrip="forward-pull"] .mission-window :is(h2, p, .mission-open),
+body[data-filmstrip="forward-slide"] .mission-window :is(h2, p, .mission-open),
+body[data-filmstrip="forward-hold"] .mission-window :is(h2, p, .mission-open) {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: none;
+}
+body[data-filmstrip^="reverse"] .mission-window :is(h2, p, .mission-open) {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.36s var(--cy-ease), transform 0.36s var(--cy-ease);
+}
+
+/* Cyera Flanking Click & Custom Cursor Hit Zones */
+.cockpit-pane {
+  position: absolute;
+  top: 84px;
+  bottom: 16svh;
+  width: calc(50% - 23.5vw);
+  z-index: 4;
+  padding: 0;
+  cursor: none;
+}
+.cockpit-pane-left { left: 0; }
+.cockpit-pane-right { right: 0; }
+.cockpit-pane:focus-visible { outline-offset: -4px; }
+
+/* Minimal 3-Panel Cyera Radar Dashboard Console */
+.mission-console {
+  position: absolute;
+  inset: auto -3vw -8px;
+  height: clamp(98px, 16.2svh, 154px);
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 40vw) 1fr;
+  gap: clamp(16px, 2vw, 30px);
+  align-items: stretch;
+  pointer-events: none;
+  will-change: transform;
+}
+.console-wing,
+.console-center {
+  position: relative;
+  overflow: hidden;
+  border: 6px solid #753ca3;
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(180deg, #2d1149 0%, #1b0830 100%);
+  box-shadow: 0 0 0 1.8px var(--cy-ink), inset 0 0 0 1.5px rgba(210, 150, 255, 0.2);
+}
+.console-wing-left {
+  transform: skewY(-2.4deg);
+  transform-origin: right top;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14%, rgba(218, 178, 255, 0.22) 14.2% 14.6%, transparent 14.8% 20%),
+    repeating-linear-gradient(0deg, transparent 0 24%, rgba(218, 178, 255, 0.2) 24.4% 25%, transparent 25.4% 33%),
+    linear-gradient(180deg, #2b1046 0%, #19072d 100%);
+}
+.console-wing-right {
+  transform: skewY(2.4deg);
+  transform-origin: left top;
+}
+.console-wing-right svg,
+.console-radar-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.console-center {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(10px, 1.8svh, 18px);
+}
+.mission-indicator {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.console-hint {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(251, 251, 251, 0.44);
+  margin-bottom: 4px;
+}
+.mission-dots { display: flex; justify-content: center; gap: 2px; }
+.mission-dots button {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.mission-dots button::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(251, 251, 251, 0.3);
+  transition: background-color 0.3s ease-out, transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+.mission-dots button:hover::after { background: rgba(251, 251, 251, 0.72); }
+.mission-dots button[aria-current="true"]::after {
+  background: var(--cy-white);
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(251, 251, 251, 0.6);
+}
+
+.mission-footer {
+  position: fixed;
+  z-index: 6;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 18px;
+  pointer-events: none;
+  font-size: 11px;
+  color: rgba(246, 232, 255, 0.88);
+  text-shadow: 0 1px 6px rgba(22, 9, 35, 0.7);
+}
+.mission-contact { pointer-events: auto; text-decoration: underline; text-underline-offset: 4px; }
+
+/* 3-Layer Independently Spring-Damped Cyera Custom Cursor */
+.cyera-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+.cursor-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
+.cursor-ring-wrap { width: 114px; height: 114px; margin: -57px 0 0 -57px; }
+.cursor-core-wrap { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
+.cursor-arrow-wrap { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+.cyera-cursor .cursor-ring { width: 100%; height: 100%; animation: cyera-spin 15s linear infinite; }
+.cyera-cursor .cursor-core {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--cy-white);
+  box-shadow: 0 10px 28px rgba(22, 9, 35, 0.36);
+}
+.cursor-arrow-wrap svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.24s var(--cy-ease);
+}
+.cyera-cursor[data-dir="left"] .cursor-arrow-wrap svg { transform: rotate(180deg); }
+
+/* Stage 4: Centered White Welcome Card */
+.cyera-welcome-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  display: grid;
+  place-items: center;
+  background: var(--welcome-bg, linear-gradient(180deg, #2b0f4e, #d7b2f8));
+  transition: opacity 0.42s var(--cy-ease);
+}
+.cyera-welcome-layer.is-closing { opacity: 0; }
+.cyera-welcome-card {
+  width: min(312px, 88vw);
+  padding: 12px 12px 26px;
+  border-radius: 22px;
+  background: var(--cy-white);
+  color: var(--cy-ink);
+  text-align: center;
+  box-shadow: 0 28px 70px rgba(22, 9, 35, 0.35);
+  transform-origin: center;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 0.65s var(--cy-ease), opacity 0.35s ease;
+}
+.cyera-welcome-layer.is-open .cyera-welcome-card { transform: scaleY(1); opacity: 1; }
+.cyera-welcome-layer.is-closing .cyera-welcome-card { transform: scaleY(0); opacity: 0; }
+
+.welcome-art, .game-intro-art {
+  height: 156px;
+  border-radius: 14px;
+  background: var(--welcome-art, linear-gradient(254deg, #ce72f5, #160923));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.welcome-crystal-svg, .game-intro-svg { width: 108px; height: 108px; }
+.welcome-body, .game-intro-body { padding: 20px 14px 4px; }
+.welcome-title, .game-intro-title { font-size: 21px; font-weight: 700; color: var(--cy-ink); margin-bottom: 10px; line-height: 1.3; }
+.welcome-desc, .game-intro-desc { font-size: 14px; line-height: 1.65; color: #524a5e; margin-bottom: 20px; }
+
+.cyera-btn-dark {
+  min-width: 112px;
+  padding: 10px 24px;
+  border-radius: 12px;
+  background: var(--cy-ink);
+  color: var(--cy-white);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+.cyera-btn-dark:is(:hover, :focus-visible) { background: var(--cy-warm); color: var(--cy-ink); transform: translateY(-1px); }
+.cyera-btn-white {
+  padding: 10px 24px;
+  border-radius: 99px;
+  background: var(--cy-white);
+  color: var(--cy-ink);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(22, 9, 35, 0.28);
+}
+.cyera-btn-white:hover { background: var(--cy-warm); }
+.cyera-btn-ghost { padding: 10px 18px; border-radius: 99px; color: rgba(251, 251, 251, 0.85); font-size: 13px; }
+.cyera-btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* Stage 5: Live 3D World Terrain, Frosted Pills & 3-Circle Stepper */
+body.has-webgl[data-mode="branch"]:not(.embedded) .branch-world-art { display: none; }
+body.has-webgl[data-mode="branch"]:not(.embedded) .branch-view { cursor: grab; }
+body.has-webgl[data-mode="branch"]:not(.embedded) .branch-view.is-dragging { cursor: grabbing; }
+
+.world-pan-hint {
+  display: none;
+  position: fixed;
+  top: 26px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 13;
+  padding: 6px 16px;
+  border-radius: 99px;
+  background: rgba(22, 9, 35, 0.42);
+  color: rgba(251, 251, 251, 0.9);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+body.has-webgl[data-mode="branch"]:not(.embedded) .world-pan-hint { display: block; }
+
+@media (min-width: 901px) {
+  body[data-mode="branch"]:not(.embedded) :is(.branch-landscape, .branch-map, .topic-nodes, .challenge-layer) {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  body[data-mode="branch"]:not(.embedded) :is(.topic-node, .world-challenge-node) {
+    position: fixed;
+    left: var(--node-x, 50%);
+    top: var(--node-y, 55%);
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    transform: translate(-50%, -100%);
+    transition: opacity 0.25s;
+  }
+  body[data-mode="branch"]:not(.embedded) .topic-node.is-offscreen,
+  body[data-mode="branch"]:not(.embedded) .world-challenge-node.is-offscreen {
+    opacity: 0;
+    pointer-events: none;
+  }
+  body[data-mode="branch"]:not(.embedded) .topic-title,
+  .world-challenge-node .challenge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.94));
+    color: var(--cy-ink);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(22, 9, 35, 0.2);
+    backdrop-filter: blur(6px);
+    transition: background-color 0.2s, transform 0.2s, border-color 0.2s;
+  }
+  .world-challenge-node .challenge-pill {
+    background: linear-gradient(90deg, rgba(162, 252, 140, 0.92), rgba(123, 245, 131, 0.98));
+    border-color: var(--cy-ink);
+  }
+  .world-challenge-node .challenge-pill i { font-style: normal; font-size: 11px; }
+  body[data-mode="branch"]:not(.embedded) .topic-node:is(:hover, :focus-visible) .topic-title,
+  .world-challenge-node:is(:hover, :focus-visible) .challenge-pill {
+    background: var(--cy-white);
+    border-color: var(--cy-lime);
+    transform: translateY(-2px);
+  }
+  .cyera-leader {
+    display: block;
+    width: 1px;
+    height: 44px;
+    margin-top: 3px;
+    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0 4px, transparent 4px 10px);
+    pointer-events: none;
+  }
+  body[data-mode="branch"]:not(.embedded) .node-summary {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+.cyera-world-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cyera-world-stepper .step-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.72);
+  display: grid;
+  place-items: center;
+}
+.cyera-world-stepper .step-dot.is-active { border-style: solid; border-color: #fff; }
+.cyera-world-stepper .step-dot.is-active::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.cyera-world-stepper .step-dot.is-completed { border-style: solid; border-color: var(--cy-lime); background: var(--cy-white); }
+.cyera-world-stepper .step-dot.is-completed::after { content: "✓"; width: auto; height: auto; background: none; color: var(--cy-ink); font-size: 12px; font-weight: 800; line-height: 1; }
+.cyera-world-stepper .step-dash { width: 34px; height: 1px; border-top: 1.5px dashed rgba(255, 255, 255, 0.6); }
+
+/* Stage 6: Mini-Game & 3-Card Recap Overlay */
+.cyera-game-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 26;
+  display: grid;
+  place-items: center;
+  background: rgba(22, 9, 35, 0.76);
+  backdrop-filter: blur(4px);
+}
+.cyera-game-intro { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.cyera-modal-card {
+  width: min(332px, 90vw);
+  padding: 12px 12px 24px;
+  border-radius: 22px;
+  background: var(--cy-white);
+  color: var(--cy-ink);
+  text-align: center;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.45);
+  animation: cyera-scale-y-in 0.48s var(--cy-ease);
+}
+.game-intro-actions { display: flex; gap: 12px; align-items: center; }
+
+.cyera-game-stage { position: fixed; inset: 0; }
+.cyera-game-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+.cyera-game-hud { position: fixed; left: 50%; bottom: 48px; translate: -50% 0; text-align: center; pointer-events: none; }
+.cyera-game-prompt { font-size: 20px; font-weight: 600; color: var(--cy-white); text-shadow: 0 4px 16px rgba(22, 9, 35, 0.7); margin-bottom: 12px; }
+.cyera-game-dots { display: flex; justify-content: center; gap: 10px; }
+.cyera-game-dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.6); transition: background-color 0.25s, transform 0.25s; }
+.cyera-game-dots i.is-done { background: var(--cy-lime); border-color: var(--cy-lime); transform: scale(1.2); }
+.game-skip-btn { position: fixed; left: 28px; bottom: 28px; min-width: 82px; }
+
+.cyera-recap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: min(1020px, 92vw);
+  max-height: 90svh;
+  overflow: auto;
+  padding: 20px 10px;
+}
+.recap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: 100%; }
+.recap-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 24px;
+  border-radius: 20px;
+  background: var(--cy-white);
+  color: var(--cy-ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s var(--cy-ease), transform 0.6s var(--cy-ease);
+}
+.cyera-recap.is-shown .recap-card { opacity: 1; transform: translateY(0); }
+.cyera-recap.is-shown .recap-card:nth-child(2) { transition-delay: 0.1s; }
+.cyera-recap.is-shown .recap-card:nth-child(3) { transition-delay: 0.2s; }
+.recap-visual { height: 140px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px; }
+.recap-badge-box { width: 66px; height: 66px; border-radius: 16px; background: var(--cy-white); color: var(--cy-purple); font-size: 28px; display: grid; place-items: center; }
+.recap-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+.recap-card p { font-size: 14px; line-height: 1.65; color: #544d60; }
+.recap-kicker { font-size: 12px; font-weight: 700; color: var(--cy-purple); padding: 8px 12px; border-radius: 10px; background: #f2eafb; margin-bottom: 14px; }
+.recap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.recap-list li { padding-bottom: 10px; border-bottom: 1px solid #ece7f4; display: flex; flex-direction: column; gap: 2px; }
+.recap-list strong { font-size: 14px; color: var(--cy-ink); }
+.recap-list span { font-size: 11px; color: #7a7387; }
+.recap-card-center { align-items: center; justify-content: center; text-align: center; gap: 14px; }
+
+@media (max-width: 900px) {
+  .cyera-leader, .world-challenge-node, .world-pan-hint, .cockpit-pane, .cyera-cursor { display: none; }
+  .recap-grid { grid-template-columns: 1fr; }
+  .intro-caption { top: auto; bottom: 108px; max-width: 84vw; text-align: center; left: 50%; right: auto; translate: -50% 0; }
+  .intro-caption-right { bottom: 72px; }
+}
+@media (max-width: 650px) {
+  .mission-cockpit { --window-width: 76vw; }
+  .mission-window { padding: 10px; }
+  .mission-console { inset: auto 8% -6px; grid-template-columns: 1fr; }
+  .console-wing { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cyera-loader, .cyera-cursor { display: none !important; }
+  .mission-window h2, .mission-window p, .mission-open { opacity: 1; transform: none; }
+}

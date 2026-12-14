@@ -1,0 +1,146 @@
+.archive-world {
+  container-type: size;
+  background: #101e25;
+}
+.archive-room {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100cqw, 177.77778cqh);
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
+}
+.room-art { display: block; width: 100%; height: 100%; pointer-events: none; }
+.archive-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.archive-header { pointer-events: none; }
+.archive-header a { pointer-events: auto; }
+.scene-controls { bottom: max(12px, min(5%, 30px)); left: max(12px, min(6%, 55px)); pointer-events: none; }
+.scene-controls button { background: #111e26ef; pointer-events: auto; }
+.archive-room:has(#archive-hotspots:not([hidden])) { touch-action: none; }
+.room-object {
+  position: absolute;
+  inset: var(--y) auto auto var(--x);
+  translate: -50% -50%;
+  width: max(var(--w), 44px);
+  height: max(var(--h), 44px);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+}
+.resume-object { --x: 12.17%; --y: 78.94%; --w: 9.8%; --h: 7.4%; }
+.ledger-object { --x: 47.77%; --y: 61.29%; --w: 8.4%; --h: 6.2%; }
+.pack-object { --x: 89.54%; --y: 87.77%; --w: 7.0%; --h: 6.5%; }
+/* 拿起放大镜后，三处可读的东西（简历、档案册、兴趣卡包）轻轻呼吸发光，告诉访客去哪儿找；镜头扫到时光变亮 */
+.room-object::before {
+  /* 物体本身被一层暖光托起：无边框的柔光，以“滤色”叠在画上，像灯光正好落在这件东西上 */
+  content: ""; position: absolute; inset: -30% -20%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, #ffe6b8f0, #ffb66094 50%, transparent);
+  filter: blur(10px); mix-blend-mode: screen;
+  animation: hotspot-breathe 2.6s ease-in-out infinite;
+}
+/* 物体上方一颗缓缓浮动的小星光：告诉访客“这里有东西可以看” */
+.room-object::after {
+  content: "✦"; position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; pointer-events: none;
+  font: 20px/1 serif; color: #fff1d2; text-shadow: 0 0 6px #ffcf7a, 0 0 16px #ffa84a;
+  animation: hotspot-marker 2.6s ease-in-out infinite;
+}
+.room-object:is([data-found], [data-discovered])::after { content: "✓"; font: 700 13px/1 sans-serif; animation: none; opacity: .9; }
+/* 找到过的线索留着 ✓，光不再呼吸邀请，只保留一层淡淡的暖光 */
+.room-object[data-discovered]:not([data-found])::after { opacity: .6; }
+.room-object[data-discovered]:not([data-found])::before { animation: none; opacity: .4; }
+.ledger-object::before, .ledger-object::after { animation-delay: -.9s; }
+.pack-object::before, .pack-object::after { animation-delay: -1.7s; }
+.room-object[data-found]::before { animation: none; opacity: .75; }
+@keyframes hotspot-breathe { 0%, 100% { opacity: .4; scale: .94; } 50% { opacity: 1; scale: 1.06; } }
+@keyframes hotspot-marker { 0%, 100% { transform: translateY(0) scale(.85); opacity: .55; } 50% { transform: translateY(-6px) scale(1.1); opacity: 1; } }
+/* 刚进页面、还没用过放大镜时，放大镜按钮也呼吸发光，邀请访客拿起它 */
+.magnifier-toggle:not([data-used]) { animation: magnifier-invite 2.4s ease-in-out infinite; }
+@keyframes magnifier-invite { 0%, 100% { box-shadow: 0 0 0 0 #ffd28f00; } 50% { box-shadow: 0 0 0 4px #ffd28f33, 0 0 18px #ffbe6a55; } }
+.room-object-name {
+  position: absolute;
+  z-index: 2;
+  left: clamp(112px, var(--label-x), calc(100% - 112px));
+  top: var(--label-y);
+  translate: -50% -100%;
+  max-width: calc(100% - 16px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 12px;
+  border: 1px solid #f8c58391;
+  border-radius: 20px;
+  color: #fff1d7;
+  background: #20201cee;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.room-object-name[data-complete] {
+  border-color: #ffe299cc;
+  color: #fff4cf;
+  background: linear-gradient(135deg, #2d2314f2, #142230f2);
+  box-shadow: 0 0 18px #f5ca7244;
+}
+.pack-progress-pill {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 206, 132, 0.72);
+  background: rgba(11, 19, 29, 0.88);
+  color: #fae6b6;
+  font: 10px/1.5 Consolas, monospace;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(4, 10, 18, 0.65);
+  transition: opacity 160ms ease;
+}
+.pack-object[data-found] .pack-progress-pill {
+  opacity: 0;
+}
+.pack-object[data-complete="true"] .pack-progress-pill {
+  border-color: #ffe8a8;
+  background: linear-gradient(135deg, rgba(66, 46, 18, 0.92), rgba(20, 40, 52, 0.92));
+  color: #fff3cb;
+  box-shadow: 0 0 14px rgba(246, 204, 108, 0.45);
+}
+.lens-ring {
+  fill: #fff1ce10;
+  stroke: #ebd5ad;
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 3px 6px #0e1519);
+  animation: lens-arrival 220ms ease-out;
+}
+.lens-ring[data-found] { stroke: #ffcd78; }
+@keyframes lens-arrival { from { opacity: 0; } to { opacity: 1; } }
+.snow-field circle {
+  fill: #eef6ff;
+  animation: window-snowfall var(--fall-time) linear var(--fall-delay) infinite;
+}
+@keyframes window-snowfall {
+  from { transform: translate(0, -900px); }
+  to { transform: translate(155px, 940px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow-field circle, .lens-ring, .room-object::before, .room-object::after, .magnifier-toggle { animation: none; }
+}
+
+.room-panorama { display: none; }
+/* Exact 1:1 original 2.5:1 panorama expansion on wide viewports (zero black bars, zero zoom!) */
+@container (aspect-ratio > 16 / 9) {
+  .room-art { overflow: visible; }
+  .room-panorama { display: inline; }
+  .room-standard { display: none; }
+}
+/* 交互巡检：顶部文字链接扩大点击范围（伪元素，不改变布局） */
+.archive-header a{position:relative}
+.archive-header a::after{content:"";position:absolute;inset:-9px -6px}

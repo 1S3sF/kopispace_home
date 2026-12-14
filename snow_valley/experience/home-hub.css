@@ -1,0 +1,616 @@
+/* 全景中枢（03 幕）：极光星空三维雪格背景 + 中央 360° 开放式 3D 雪谷地形沙盒 + 5 个 #M01 三层纵深 3D 透视座舱视窗 + 可拖拽太空舱定向光圈 + 跨屏动效。
+   纯视觉呈现，无多余说明文字；移动端 ≤ 900px 自动降级为纵向玻璃卡片流，保证零横向溢出。 */
+
+/* 桌面端 .home-hub 保持 position:static（不触发 Blink position:fixed 隐式堆叠上下文），
+   让真实 <main class="home">（z-index:16）精准夹在右上背板（15）与右上玻璃描边/全息框/太空舱/跨屏流星（20~28）之间 */
+.home-hub{
+ position:static;color:#f2f7ff;
+}
+.hub-defs{position:fixed;width:0;height:0;pointer-events:none}
+
+/* 背景双画布与前景跨屏特效层（GPU 合成 opacity 过渡，零逐帧重栅格） */
+.hub-bg-canvas{
+ position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none;
+ background:#050b18;opacity:0;transition:opacity 360ms cubic-bezier(.22,1,.36,1);
+}
+.hub-fx-canvas{
+ position:fixed;inset:0;width:100%;height:100%;z-index:28;pointer-events:none;
+ opacity:0;transition:opacity 320ms ease;
+}
+
+/* 顶部中央轻量化导览介绍（无笨重背景框，自然浮于极光星空之上） */
+.hub-intro-head{
+ position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:23;
+ text-align:center;pointer-events:none;opacity:0;
+ transition:opacity 380ms cubic-bezier(.22,1,.36,1);
+}
+.hub-intro-kicker{
+ margin:0 0 2px;font-family:var(--mono,monospace);font-size:10px;letter-spacing:.28em;
+ color:rgba(154,232,255,.64);text-transform:uppercase;
+}
+.hub-intro-title{
+ margin:0;font-family:var(--serif,serif);font-size:clamp(17px,1.5vw,22px);font-weight:400;
+ letter-spacing:.18em;color:rgba(244,249,255,.94);text-shadow:0 4px 18px rgba(4,12,28,.85);
+}
+.hub-intro-desc{
+ margin:3px 0 0;font-size:11.5px;letter-spacing:.06em;color:rgba(206,226,248,.68);
+ text-shadow:0 2px 10px rgba(4,12,28,.9);white-space:nowrap;
+}
+.hub-webgl-note{
+ margin:6px auto 0;padding:3px 10px;border-radius:999px;width:fit-content;
+ font-size:10.5px;letter-spacing:.04em;color:#ffe6b2;
+ background:rgba(36,18,12,.72);border:1px solid rgba(255,196,112,.42);
+}
+.hub-sandbox-stage.is-fallback{
+ background-size:cover;background-position:center 55%;border-radius:50%;
+ -webkit-mask-image:radial-gradient(ellipse 68% 60% at 50% 54%,#000 54%,transparent 100%);
+ mask-image:radial-gradient(ellipse 68% 60% at 50% 54%,#000 54%,transparent 100%);
+}
+.hub-finale-tile.is-fallback{
+ background:radial-gradient(ellipse 90% 60% at 50% 25%,rgba(54,198,176,.28),rgba(42,36,104,.44) 45%,#060d1f 85%);
+}
+/* WebGL 丢失且迟迟没恢复（GPU 进程重置）时，藏起变白的画布，露出各自的静态底（home-hub.js fallBackUntilRestored） */
+.hub-sandbox-stage.is-fallback canvas,
+.hub-roots-canvas.is-fallback,
+.hub-finale-sky.is-fallback{visibility:hidden}
+
+/* 中央开放式 360° 环视 3D 雪谷地形沙盒舞台（整体下移，上方留给导览标题、极光与日出太阳） */
+.hub-sandbox-wrap{
+ position:fixed;left:var(--sx,21%);top:var(--sy,8.5%);width:var(--sw,58%);height:var(--sh,90%);
+ z-index:14;pointer-events:none;opacity:0;transition:opacity 380ms cubic-bezier(.22,1,.36,1);
+}
+.hub-sandbox-stage{position:absolute;inset:0;pointer-events:auto;cursor:grab}
+.hub-sandbox-stage:active{cursor:grabbing}
+.hub-sandbox-stage canvas{width:100%!important;height:100%!important;display:block}
+
+/* 沙盒底部气候与视界互动条（独立置于 z-index:25 绝不被遮挡：下雪模拟 / 太阳升起 / 紫绘效果 / 进入雪谷） */
+/* 底部一排：气候互动条 + 右侧独立的小播放器，整体居中 */
+.hub-bottom-dock{
+ position:fixed;left:50%;bottom:16px;z-index:25;transform:translateX(-50%);
+ display:flex;align-items:center;gap:10px;pointer-events:none;
+}
+.hub-sandbox-tools{
+ display:inline-flex;align-items:center;gap:5px;padding:4px 6px;border-radius:999px;
+ border:1px solid rgba(136,232,248,.22);background:rgba(6,14,26,.46);
+ opacity:0;pointer-events:none;transition:opacity 240ms ease,border-color 240ms ease,background-color 240ms ease;
+}
+.home-hub.is-entering .hub-sandbox-tools{opacity:.82;pointer-events:auto}
+.home-hub.is-entering .hub-sandbox-tools:hover,
+.home-hub.is-entering .hub-sandbox-tools:focus-within{opacity:1;border-color:rgba(136,232,248,.38);background:rgba(6,14,26,.68)}
+
+/* 小播放器：琥珀色玻璃胶囊，左侧圆形播放键，中间曲名，右侧七根随频谱跳动的竖条 */
+.hub-music-player{
+ display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 14px 0 5px;border-radius:999px;
+ border:1px solid rgba(255,214,150,.3);background:linear-gradient(100deg,rgba(40,26,12,.78),rgba(10,16,30,.74));
+ box-shadow:0 6px 20px rgba(2,6,16,.45);color:#f6e3c2;font:inherit;text-align:left;cursor:pointer;
+ opacity:0;pointer-events:none;transition:opacity 240ms ease,border-color 240ms,box-shadow 240ms,transform 240ms;
+}
+.home-hub.is-entering .hub-music-player{opacity:.92;pointer-events:auto}
+.home-hub.is-entering .hub-music-player:hover{opacity:1;border-color:rgba(255,214,150,.62);transform:translateY(-1px)}
+.hub-music-player:focus-visible{outline:2px solid #ffd29d;outline-offset:3px}
+.hub-music-player[aria-pressed="true"]{border-color:rgba(255,214,150,.6);box-shadow:0 6px 22px rgba(2,6,16,.45),0 0 18px rgba(255,180,90,.18)}
+.hub-music-disc{
+ display:grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;
+ background:radial-gradient(circle at 35% 30%,#ffe2ae,#c98a3e 62%,#7a4a1c);color:#2a1606;
+}
+.hub-music-disc svg{width:13px;height:13px}
+.hub-music-icon-pause,.hub-music-player[aria-pressed="true"] .hub-music-icon-play{display:none}
+.hub-music-player[aria-pressed="true"] .hub-music-icon-pause{display:block}
+.hub-music-meta{display:grid;gap:3px;line-height:1}
+.hub-music-meta small{font:9.5px/1 var(--mono,monospace);letter-spacing:.18em;color:rgba(255,222,170,.66)}
+.hub-music-meta strong{font-size:13.5px;font-weight:600;letter-spacing:.16em;color:#fff1d8}
+.hub-music-bars{display:flex;align-items:flex-end;gap:2.5px;height:18px}
+.hub-music-bars i{width:3px;height:100%;border-radius:2px;background:linear-gradient(#ffe0a6,#e0923e);transform:scaleY(.14);transform-origin:bottom;transition:transform 90ms linear}
+.hub-music-player:not([aria-pressed="true"]) .hub-music-bars i{opacity:.5}
+.hub-tool-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;
+ border:1px solid rgba(255,255,255,.12);background:rgba(12,24,42,.32);color:rgba(228,242,255,.82);
+ font-size:11px;letter-spacing:.04em;text-decoration:none;cursor:pointer;white-space:nowrap;
+ transition:border-color 220ms,background-color 220ms,color 220ms,transform 220ms;
+}
+.hub-tool-btn.hub-tool-icon{width:24px;padding:0}
+.hub-tool-btn svg{width:11px;height:11px;flex:none}
+.hub-tool-btn:hover{border-color:rgba(248,218,158,.65);background:rgba(20,38,64,.62);color:#fff;transform:translateY(-1px)}
+.hub-tool-btn[data-sandbox-style][aria-pressed="true"]{border-color:rgba(206,144,255,.78);background:rgba(120,62,196,.52);color:#fff}
+.hub-tool-btn[data-sandbox-sun][aria-pressed="true"]{border-color:rgba(255,196,108,.84);background:rgba(186,102,38,.52);color:#fff7e6}
+.hub-tool-btn[data-snow-mode="heavy"]{border-color:rgba(134,234,255,.8);background:rgba(36,114,158,.52);color:#f2fbff}
+.hub-tool-btn[data-snow-mode="none"]{opacity:.68}
+
+/* ===== 5 大异形视窗：#M01 3D 透视三层错位分层架构 =====
+   性能：整窗随 rotateY/rotateX 透视倾斜，但三层（背板 / 主画面 / 虚线 UI）只做平面错位、不再 preserve-3d 纵深，
+   常驻滤镜也已去掉——核显上两者合计约占 5～6fps，静态观感几乎不变 */
+.hub-slot{
+ position:fixed;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
+ z-index:15;overflow:visible;pointer-events:auto;perspective:1100px;
+ opacity:0;transition:opacity 380ms cubic-bezier(.22,1,.36,1),filter 260ms ease;
+}
+.hub-home-back{
+ position:fixed;left:var(--hx,66%);top:var(--hy,9%);width:var(--hw,31%);height:var(--hh,43%);
+ z-index:15;overflow:visible;pointer-events:none;perspective:1100px;
+ opacity:0;transition:opacity 340ms ease;
+}
+.hub-home-controls{
+ position:fixed;left:var(--hx,66%);top:var(--hy,9%);width:var(--hw,31%);height:var(--hh,43%);
+ z-index:24;overflow:visible;pointer-events:none;perspective:1100px;
+ opacity:0;transition:opacity 280ms ease;
+}
+/* 窄屏按阶段整体淡入；桌面端改为跟手渐显，见文末「桌面端跟手渐显」 */
+@media(max-width:900px){
+ .home-hub.is-entering :is(.hub-bg-canvas,.hub-fx-canvas,.hub-intro-head,.hub-sandbox-wrap,.hub-slot,.hub-overlay-svg,.hub-stars-pod){
+  opacity:1;
+ }
+}
+.home-hub.is-home-docked :is(.hub-home-back,.hub-home-controls){opacity:1}
+.home-hub:not(.is-visible) .hub-slot,
+.home-hub:not(.is-visible) .hub-sandbox-stage,
+.home-hub:not(.is-visible) .hub-stars-pod{pointer-events:none}
+.home-hub[data-focus] .hub-slot{filter:brightness(.91) saturate(.95)}
+.home-hub[data-focus="stars"] .hub-slot[data-slot="stars"],
+.home-hub[data-focus="roots"] .hub-slot[data-slot="roots"],
+.home-hub[data-focus="interests"] .hub-slot[data-slot="interests"],
+.home-hub[data-focus="finale"] .hub-slot[data-slot="finale"]{filter:brightness(1.07) saturate(1.08)}
+
+/* 3D 透视主体容器：左右两翼向中心沙盒内倾形成环抱座舱纵深感 */
+.hub-card-3d{
+ position:relative;width:100%;height:100%;
+ transform:rotateY(var(--ry,15deg)) rotateX(var(--rx,0deg)) translateZ(var(--tz,0px));
+ transition:transform 420ms cubic-bezier(.22,1,.36,1);
+}
+.hub-slot:hover .hub-card-3d,
+.home-hub.is-home-hovered .hub-home-back .hub-card-3d,
+.home-hub.is-home-hovered .hub-home-controls .hub-card-3d{
+ transform:rotateY(calc(var(--ry,15deg) * .60)) rotateX(calc(var(--rx,0deg) * .55)) translateZ(calc(var(--tz,0px) + 18px));
+}
+
+/* 第 1 层（底层）：深空暗玻璃背板，向后下方错位形成立体厚度与悬浮投影 */
+.hub-layer-back{
+ position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;
+ transform:translate(var(--bx,-12px),var(--by,8px));
+ transition:transform 420ms cubic-bezier(.22,1,.36,1),opacity 320ms ease;
+}
+.hub-slot:hover .hub-layer-back,
+.home-hub.is-home-hovered .hub-home-back .hub-layer-back{
+ transform:translate(calc(var(--bx,-12px) * 1.38),calc(var(--by,8px) * 1.38));
+}
+.hub-back-fill{fill:rgba(5,13,26,.76)}
+.hub-back-rim{fill:none;stroke-width:1.4;stroke-opacity:.42}
+
+/* 第 2 层（中层）：主体实时视窗 + 贴合异形轮廓的发光实线倒角边框 */
+.hub-layer-main{
+ position:absolute;inset:0;width:100%;height:100%;overflow:hidden;
+ clip-path:var(--slot-clip);transform:translateZ(0px);
+ background:#081120;
+}
+/* 统一夜色调色：四个窗口画风各异（扁平卡通 / 暖色插画 / 写实），盖一层同色深蓝薄纱 + 四周压暗，
+   让它们像同一片夜空下的景；--night-tint 按原画亮度分别设。z-index:5 低于水晶按钮与卡包（6），交互元素不被压暗。
+   悬停时薄纱褪去大半，窗口“亮起来”，同时提示可以点进去。普通叠加不用混合模式，核显上几乎不额外耗帧 */
+.hub-layer-main::after{
+ content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+ background:
+  radial-gradient(ellipse 92% 88% at 50% 46%,transparent 52%,rgba(4,9,22,.5) 100%),
+  rgba(10,22,52,var(--night-tint,.14));
+ transition:opacity 280ms ease;
+}
+.hub-slot:hover .hub-layer-main::after{opacity:.3}
+.hub-slot[data-slot="stars"]{--night-tint:.34}
+.hub-slot[data-slot="interests"]{--night-tint:.2}
+.hub-slot[data-slot="roots"]{--night-tint:.06}
+.hub-slot[data-slot="finale"]{--night-tint:.04}
+.hub-layer-rim{
+ position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;
+}
+.hub-rim-glow{fill:none;stroke-width:6.5;stroke-opacity:.20;transition:stroke-opacity 240ms ease}
+.hub-rim{fill:none;stroke-width:1.95;transition:stroke-width 240ms ease}
+.hub-rim.is-active{stroke-width:2.6}
+.hub-rim-glow.is-active{stroke-opacity:.44}
+
+/* 第 3 层（顶层）：悬浮于画面前方的金色虚线全息包装 UI 框（对照 #M01）+ 悬浮进入按钮 */
+.hub-layer-ui{
+ position:absolute;inset:0;pointer-events:none;
+ transform:translate(var(--ux,12px),var(--uy,-7px));
+ transition:transform 420ms cubic-bezier(.22,1,.36,1),opacity 320ms ease;
+}
+.hub-slot:hover .hub-layer-ui,
+.home-hub.is-home-hovered .hub-home-controls .hub-layer-ui{
+ transform:translate(calc(var(--ux,12px) * 1.42),calc(var(--uy,-7px) * 1.42));
+}
+.hub-ui-wire-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hub-ui-wire{
+ fill:none;stroke-width:1.35;stroke-dasharray:7 5;stroke-opacity:.64;
+ transition:stroke-opacity 260ms ease,stroke-width 260ms ease;
+}
+.hub-slot:hover .hub-ui-wire,
+.home-hub.is-home-hovered .hub-ui-wire{stroke-opacity:.96;stroke-width:1.6}
+
+/* 5 个视窗角落标题胶囊 = 入口：点标题进入对应世界（世界入口一格是展开回全屏首页）。
+   深色玻璃底衬 + 放大一档，任何画面上都能一眼读出板块名；末尾小 ↗ 提示可点
+   （不用 backdrop-filter：核显上每个窗口多一层模糊会明显掉帧） */
+.hub-card-tag{
+ position:absolute;z-index:11;display:inline-flex;align-items:baseline;gap:8px;
+ padding:5px 11px 6px 11px;border-radius:999px;
+ background:rgba(6,12,26,.72);border:1px solid rgba(168,222,255,.24);
+ box-shadow:0 4px 14px rgba(2,6,16,.45);
+ font:inherit;color:inherit;text-decoration:none;cursor:pointer;pointer-events:auto;
+ transition:border-color 240ms ease,background-color 240ms ease,transform 240ms cubic-bezier(.22,1,.36,1);
+}
+.hub-slot:hover .hub-card-tag,.home-hub.is-home-hovered .hub-card-tag{border-color:rgba(250,218,158,.6);background:rgba(8,16,32,.86)}
+.hub-card-tag:hover{border-color:rgba(250,218,158,.95);background:rgba(14,26,46,.94);transform:translateY(-1px)}
+.hub-card-tag:focus-visible{outline:2px solid #ffd29d;outline-offset:3px}
+.hub-card-tag strong{font-size:14px;font-weight:600;letter-spacing:.12em;color:#f2f8ff}
+.hub-card-tag span{font-size:11.5px;letter-spacing:.06em;color:rgba(196,232,252,.86)}
+.hub-card-tag svg{align-self:center;width:10px;height:10px;color:rgba(250,218,158,.8);transition:transform 240ms cubic-bezier(.22,1,.36,1)}
+.hub-card-tag:hover svg{transform:translate(1px,-1px);color:#ffe2ac}
+.hub-card-tag.pos-tl{left:14px;top:12px}
+.hub-card-tag.pos-tr{right:14px;top:12px}
+.hub-card-tag.pos-bl{left:14px;bottom:12px}
+.hub-card-tag.pos-br{right:14px;bottom:12px}
+
+/* 顶层全屏 SVG：5 条独立 3D 坐标光弧连线 + 太空舱下方定向光圈光束 */
+.hub-overlay-svg{
+ position:fixed;inset:0;width:100%;height:100%;z-index:22;pointer-events:none;
+ opacity:0;transition:opacity 360ms ease;
+}
+.hub-tether{
+ fill:none;stroke:url(#grad-tether);stroke-width:1.45;opacity:.78;
+ transition:stroke-width 220ms ease,opacity 220ms ease;
+}
+.hub-tether.is-warm{stroke:url(#grad-tether-warm)}
+.hub-tether.is-active{stroke-width:2.35;opacity:1}
+.hub-beacon-ring{fill:none;stroke:rgba(180,248,255,.72);stroke-width:1.1}
+.hub-beacon-dot{fill:#fff8dc}
+
+/* 太空舱下方指向选定水晶方向的发光光圈与牵引光束（拖离星空窗上方自然淡出，避免拉扯长光束生硬感） */
+.hub-pod-beam{opacity:0;transition:opacity 220ms ease}
+.hub-pod-beam.is-active{opacity:1}
+.hub-pod-cone{fill:url(#grad-pod-beam);opacity:.78}
+.hub-pod-ring{
+ fill:none;stroke:#9ef6ff;stroke-width:1.45;opacity:.86;
+ animation:hub-ring-pulse 2.2s ease-in-out infinite;
+}
+#hub-pod-ring-2{animation-delay:.38s;opacity:.68}
+#hub-pod-ring-3{animation-delay:.76s;opacity:.52}
+.hub-pod-target-ring{
+ fill:none;stroke:#e5b2ff;stroke-width:1.6;stroke-dasharray:5 3;opacity:.88;
+ animation:hub-ring-pulse 1.8s ease-in-out infinite;
+}
+@keyframes hub-ring-pulse{0%,100%{opacity:.48;stroke-width:1.25}50%{opacity:.98;stroke-width:2.0}}
+
+/* ===== [左上] 星空树：破框可拖拽紫色太空舱 + 3 颗跨幅可交互水晶 ===== */
+.hub-stars-pod{
+ position:fixed;left:var(--pod-x,220px);top:var(--pod-y,52px);z-index:26;
+ width:56px;height:56px;margin:-28px 0 0 -28px;border:0;padding:0;background:transparent;
+ cursor:grab;touch-action:none;pointer-events:auto;opacity:0;
+ filter:drop-shadow(0 8px 14px rgba(130,86,240,.58));
+ transition:left 520ms cubic-bezier(.22,1,.36,1),top 520ms cubic-bezier(.22,1,.36,1),transform 280ms cubic-bezier(.22,1,.36,1),opacity 340ms ease;
+ animation:hub-pod-bob 4.6s ease-in-out infinite;
+}
+.hub-stars-pod.is-dragging{
+ cursor:grabbing;transition:none;animation:none;transform:scale(1.1);
+}
+.hub-stars-pod::after{
+ content:"";position:absolute;left:50%;bottom:-7px;width:46px;height:12px;transform:translateX(-50%);
+ border-radius:50%;background:radial-gradient(ellipse,rgba(164,242,255,.88),rgba(148,96,255,.32) 55%,transparent 78%);
+ filter:blur(2px);pointer-events:none;
+}
+.hub-stars-pod:hover{transform:scale(1.12) rotate(-5deg)}
+.hub-stars-pod.is-pulse{animation:hub-pod-pulse 520ms cubic-bezier(.22,1,.36,1)}
+@keyframes hub-pod-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2.2deg)}}
+@keyframes hub-pod-pulse{0%{transform:scale(1)}40%{transform:scale(1.22) translateY(-10px) rotate(10deg)}100%{transform:scale(1)}}
+
+.hub-stars-tile{background:#181034}
+.hub-stars-slide{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 58%;
+ opacity:0;transform:scale(1.06);
+ transition:opacity 650ms cubic-bezier(.22,1,.36,1),transform 860ms cubic-bezier(.22,1,.36,1);
+}
+.hub-stars-slide.is-active{opacity:1;transform:scale(1.01)}
+/* 三颗水晶舒展分布在星空窗左、中、右内侧安全区，完整不被右侧凹弧裁切 */
+.hub-stars-crystals{
+ position:absolute;left:7%;bottom:13%;width:64%;height:44%;z-index:6;
+ display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none;
+}
+.hub-crystal-btn{
+ border:0;padding:4px;background:transparent;cursor:pointer;pointer-events:auto;
+ transition:transform 280ms cubic-bezier(.22,1,.36,1),filter 260ms ease;
+ filter:drop-shadow(0 8px 12px rgba(10,6,26,.55));
+}
+.hub-crystal-btn:hover{transform:translateY(-6px) scale(1.1);filter:drop-shadow(0 0 12px rgba(255,255,255,.55))}
+.hub-crystal-btn[aria-pressed="true"]{transform:translateY(-5px) scale(1.1);filter:drop-shadow(0 0 16px rgba(176,250,255,.88))}
+
+/* ===== [左中] 切角八边形红杉根系：点击散落红杉羽叶 + 3D 前层浮空羽叶框饰 ===== */
+/* 夜色底：中心一团暖色微光托住红杉根，四周沉进与整页一致的深蓝夜色，不再是一块抢眼的米白亮板 */
+.hub-roots-tile{
+ background:radial-gradient(ellipse 72% 78% at 50% 50%,#4a2f27 0%,#2a1c1e 52%,#111422 100%);
+ cursor:pointer;
+}
+.hub-roots-canvas,.hub-roots-leaves{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hub-roots-leaves{pointer-events:none}
+
+.hub-roots-wreath{
+ position:absolute;inset:0;width:100%;height:100%;
+ pointer-events:none;overflow:visible;
+}
+.hub-roots-wreath > g{
+ transform-origin:50% 50%;
+ animation:hub-wreath-sway 6.2s ease-in-out infinite;
+}
+@keyframes hub-wreath-sway{0%,100%{transform:rotate(-.6deg) translateY(0)}50%{transform:rotate(.9deg) translateY(-1.8px)}}
+/* ===== [左下] 爱好卡包：真实划开封口 → 爆发金光火花 → 逐张 3D 翻转揭示稀有度（含轻微常驻呼吸动效） ===== */
+.hub-interests-tile{background:#0b1424;cursor:pointer}
+.hub-interests-bg{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 54%;
+ filter:brightness(.92) saturate(1.06);
+}
+.hub-interests-glow{
+ position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle 50% at 45% 56%,rgba(255,204,116,.22),rgba(8,14,26,.22) 54%,rgba(4,9,18,.58) 100%);
+ animation:hub-hearth-pulse 5.2s ease-in-out infinite;
+}
+@keyframes hub-hearth-pulse{0%,100%{opacity:.82}50%{opacity:1}}
+.hub-pack-stage{
+ position:absolute;left:45%;top:53%;transform:translate(-50%,-50%);
+ perspective:920px;z-index:6;cursor:pointer;touch-action:none;
+}
+.hub-pack-burst{
+ position:absolute;left:50%;top:14%;width:176px;height:130px;transform:translate(-50%,-50%) scale(.32);
+ pointer-events:none;opacity:0;mix-blend-mode:screen;
+ background:
+  radial-gradient(ellipse 56% 52% at 50% 64%,rgba(255,248,204,.98),rgba(255,196,86,.56) 44%,transparent 76%),
+  conic-gradient(from -90deg at 50% 78%,transparent 0deg,rgba(255,232,148,.48) 18deg,transparent 34deg,rgba(255,248,196,.58) 52deg,transparent 70deg,rgba(255,216,120,.48) 90deg,transparent 110deg,rgba(255,238,166,.50) 134deg,transparent 160deg);
+ transition:opacity 360ms ease,transform 520ms cubic-bezier(.22,1,.36,1);
+}
+.hub-pack-stage[data-phase="open"] .hub-pack-burst{opacity:1;transform:translate(-50%,-58%) scale(1.12)}
+.hub-pack-stage[data-best="cosmic"][data-phase="open"] .hub-pack-burst{
+ background:
+  radial-gradient(ellipse 58% 54% at 50% 64%,rgba(232,250,255,.98),rgba(176,120,255,.64) 45%,transparent 76%),
+  conic-gradient(from -90deg at 50% 78%,transparent 0deg,rgba(148,244,255,.52) 18deg,transparent 36deg,rgba(208,144,255,.6) 54deg,transparent 72deg,rgba(255,222,146,.52) 92deg,transparent 112deg,rgba(154,244,255,.5) 136deg,transparent 160deg);
+}
+
+/* 撕包金光粒子容器 */
+.hub-pack-sparks{position:absolute;left:50%;top:10%;width:0;height:0;pointer-events:none;z-index:10}
+.hub-spark{
+ position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9a8;
+ box-shadow:0 0 8px rgba(255,226,142,.95);
+ animation:hub-spark-fly 620ms cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes hub-spark-fly{
+ 0%{transform:translate(0,0) scale(1.2);opacity:1}
+ 100%{transform:translate(var(--sx,28px),var(--sy,-36px)) scale(.1);opacity:0}
+}
+
+.hub-pack-body{
+ position:relative;width:82px;height:114px;border-radius:7px;transform-style:preserve-3d;
+ transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
+ transition:transform 320ms cubic-bezier(.22,1,.36,1),box-shadow 300ms,opacity 320ms ease;
+ background:linear-gradient(155deg,#2e3350 0%,#121628 50%,#211d38 100%);
+ border:1px solid rgba(250,218,148,.72);
+ box-shadow:0 16px 32px rgba(0,0,0,.72),0 0 24px rgba(244,198,112,.28);
+ overflow:visible;z-index:4;
+}
+.hub-pack-stage[data-phase="sealed"] .hub-pack-body{animation:hub-pack-breathe 3.6s ease-in-out infinite}
+.hub-pack-stage[data-phase="tearing"] .hub-pack-body{animation:hub-pack-shake 120ms linear infinite}
+.hub-pack-stage[data-phase="open"] .hub-pack-body{transform:translateY(34px) scale(.86);box-shadow:0 12px 24px rgba(0,0,0,.62)}
+@keyframes hub-pack-breathe{0%,100%{transform:translateY(0) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));box-shadow:0 16px 30px rgba(0,0,0,.7),0 0 18px rgba(248,208,120,.24)}50%{transform:translateY(-4px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));box-shadow:0 20px 34px rgba(0,0,0,.74),0 0 34px rgba(255,216,126,.54)}}
+@keyframes hub-pack-shake{0%,100%{transform:translate(-1.2px,0) rotate(-1.2deg)}50%{transform:translate(1.2px,-.8px) rotate(1.2deg)}}
+
+/* 顶部可横向撕开的金箔锯齿封口条 */
+.hub-pack-seal{
+ position:absolute;left:-1px;right:-1px;top:-1px;height:20px;z-index:6;
+ border-radius:7px 7px 2px 2px;
+ background:linear-gradient(180deg,#e9c97e 0%,#a88240 42%,#242038 44%,#171b2d 100%);
+ border-bottom:1.5px dashed rgba(255,226,154,.76);
+ display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;
+ transform-origin:100% 100%;
+ transform:translate(calc(var(--tear,0) * 34px),calc(var(--tear,0) * -22px)) rotate(calc(var(--tear,0) * 26deg));
+ opacity:calc(1 - var(--tear,0) * .95);
+ transition:transform 260ms cubic-bezier(.22,1,.36,1),opacity 260ms ease;
+}
+.hub-pack-stage[data-phase="tearing"] .hub-pack-seal{transition:none}
+.hub-pack-stage[data-phase="open"] .hub-pack-seal{transform:translate(46px,-30px) rotate(32deg);opacity:0;pointer-events:none}
+.hub-seal-line{font-size:8.5px;letter-spacing:.08em;color:rgba(255,236,184,.92);user-select:none}
+.hub-pack-body::after{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:9px;border-radius:0 0 6px 6px;
+ background:repeating-linear-gradient(90deg,#e4c278 0 2px,#725629 2px 4px);opacity:.9;
+}
+.hub-pack-foil{
+ position:absolute;inset:20px 0 9px;overflow:hidden;
+ background:radial-gradient(circle at var(--mx,50%) var(--my,40%),rgba(255,234,174,.46),transparent 62%);
+ mix-blend-mode:screen;pointer-events:none;
+}
+.hub-pack-stage[data-phase="sealed"] .hub-pack-foil::after{
+ content:"";position:absolute;inset:-25% -80%;
+ background:linear-gradient(115deg,transparent 38%,rgba(255,244,200,.42) 50%,transparent 62%);
+ animation:hub-foil-sweep 4.6s ease-in-out infinite;
+}
+@keyframes hub-foil-sweep{0%,55%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+.hub-pack-emblem{
+ position:absolute;left:14px;top:26px;width:calc(100% - 28px);height:calc(100% - 54px);
+ object-fit:contain;opacity:.94;filter:drop-shadow(0 0 10px rgba(248,210,136,.52));pointer-events:none;
+}
+.hub-pack-hint{
+ position:absolute;left:0;right:0;bottom:13px;text-align:center;
+ font-size:8.5px;letter-spacing:.08em;color:rgba(248,224,164,.82);pointer-events:none;
+ transition:opacity 200ms ease;
+}
+.hub-pack-stage[data-phase="open"] .hub-pack-hint{opacity:0}
+
+/* 3 张真实双面 3D 翻转树卡（先背面弹出，再依次 180° 翻转亮出稀有度光晕） */
+.hub-pack-cards{position:absolute;inset:0;pointer-events:none;z-index:3}
+.hub-pack-card{
+ position:absolute;left:50%;top:50%;width:64px;height:90px;margin:-45px 0 0 -32px;
+ perspective:700px;pointer-events:none;
+ opacity:0;transform:translate(0,18px) rotate(0deg) scale(.46);
+ transition:transform 480ms cubic-bezier(.22,1,.36,1),opacity 340ms ease;
+}
+.hub-pack-stage[data-phase="open"] .hub-pack-card{opacity:1;pointer-events:auto;cursor:pointer}
+.hub-pack-stage[data-phase="open"] .hub-pack-card:nth-child(1){transform:translate(-64px,-26px) rotate(-14deg) scale(1);transition-delay:0ms}
+.hub-pack-stage[data-phase="open"] .hub-pack-card:nth-child(2){transform:translate(0,-38px) rotate(0deg) scale(1.08);transition-delay:120ms}
+.hub-pack-stage[data-phase="open"] .hub-pack-card:nth-child(3){transform:translate(64px,-24px) rotate(14deg) scale(1);transition-delay:240ms}
+.hub-pack-card:hover .hub-card-inner{filter:brightness(1.1)}
+
+.hub-card-inner{
+ position:relative;width:100%;height:100%;transform-style:preserve-3d;
+ transform:rotateY(0deg);
+ transition:transform 580ms cubic-bezier(.22,1,.36,1),box-shadow 360ms ease;
+ border-radius:6px;
+}
+.hub-pack-card.is-flipped .hub-card-inner{
+ transform:rotateY(180deg);
+ animation:hub-card-hover 4.6s ease-in-out .65s infinite;
+}
+.hub-pack-card:nth-child(2).is-flipped .hub-card-inner{animation-duration:5.2s;animation-delay:.95s}
+.hub-pack-card:nth-child(3).is-flipped .hub-card-inner{animation-duration:4.8s;animation-delay:1.25s}
+/* 用独立 translate 属性做轻悬浮，绝不覆盖 transform:rotateY(180deg) 3D 翻牌过渡 */
+@keyframes hub-card-hover{0%,100%{translate:0 0}50%{translate:0 -3.5px}}
+.hub-pack-card[data-rarity="cosmic"].is-flipped .hub-card-gleam,
+.hub-pack-card[data-rarity="golden"].is-flipped .hub-card-gleam{
+ animation:hub-card-shine-loop 5.4s ease-in-out .3s infinite;
+}
+@keyframes hub-card-shine-loop{0%,62%{opacity:0;transform:translateX(-120%)}78%{opacity:.85}100%{opacity:0;transform:translateX(120%)}}
+.hub-card-back,.hub-card-front{
+ position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;overflow:hidden;
+}
+.hub-card-back{
+ background:linear-gradient(150deg,#252842,#101424 55%,#211a34);
+ border:1px solid rgba(248,216,144,.72);
+ display:grid;place-items:center;box-shadow:0 10px 22px rgba(0,0,0,.64);
+}
+.hub-card-back img{width:64%;height:64%;object-fit:contain;opacity:.88;filter:drop-shadow(0 0 8px rgba(248,212,132,.48))}
+.hub-card-front{
+ transform:rotateY(180deg);background:#0f1624;
+ border:1px solid rgba(252,228,166,.74);
+ box-shadow:0 12px 24px rgba(0,0,0,.64);
+}
+.hub-card-front img{width:100%;height:100%;object-fit:cover;display:block}
+.hub-card-gleam{
+ position:absolute;inset:-20% -60%;pointer-events:none;opacity:0;
+ background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);
+ transform:translateX(-120%);
+}
+.hub-pack-card.is-flipped .hub-card-gleam{animation:hub-card-shine 780ms ease-out 180ms forwards}
+@keyframes hub-card-shine{0%{opacity:.95;transform:translateX(-120%)}100%{opacity:0;transform:translateX(120%)}}
+.hub-card-stars{
+ position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:8px;letter-spacing:1px;
+ color:#ffebb0;text-shadow:0 1px 4px rgba(0,0,0,.95);pointer-events:none;
+}
+/* 稀有度边框光晕（SR 黄金树 / SSR 星空树高亮闪烁） */
+.hub-pack-card[data-rarity="cosmic"].is-flipped .hub-card-front{
+ border-color:#b8f4ff;box-shadow:0 0 18px rgba(154,238,255,.78),0 0 28px rgba(176,112,255,.55);
+}
+.hub-pack-card[data-rarity="golden"].is-flipped .hub-card-front{
+ border-color:#ffe394;box-shadow:0 0 16px rgba(255,212,110,.72);
+}
+.hub-pack-card[data-rarity="redwood"].is-flipped .hub-card-front{
+ border-color:#f2a07a;box-shadow:0 0 12px rgba(226,118,74,.48);
+}
+.hub-pack-card[data-rarity="sapling"].is-flipped .hub-card-front{
+ border-color:#96e8a8;box-shadow:0 0 10px rgba(116,220,148,.4);
+}
+
+/* 左下卡包底端轻反馈提示（显示稀有度与再抽提示） */
+.hub-pack-result{
+ position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:8;
+ margin:0;padding:2px 9px;border-radius:999px;pointer-events:none;white-space:nowrap;
+ font-size:10.5px;letter-spacing:.06em;color:rgba(255,238,186,.94);
+ background:rgba(8,14,26,.54);border:1px solid rgba(250,214,136,.32);
+ opacity:0;transition:opacity 280ms ease;
+}
+.hub-pack-result.is-visible{opacity:1}
+
+/* ===== [右上] 真实首页舞台：中心锚点 3D 透视缩放入右翼座舱，与背板/全息框严丝合缝 ===== */
+.home-stage-dock{position:relative}
+.home-stage-dock.is-morphing{position:fixed;inset:0;z-index:16;pointer-events:none}
+.home-stage-dock.is-morphing .home{
+ position:absolute;inset:0;width:100vw;height:100svh;min-height:0;border-radius:20px;
+ transform-origin:50% 50%;pointer-events:auto;will-change:transform;
+ box-shadow:0 20px 48px rgba(0,0,0,.62);
+}
+.home-stage-dock.is-docked .home{
+ border-radius:0;
+ clip-path:url(#hub-clip-home);
+ transform:translate3d(var(--hm-tx,0px),var(--hm-ty,0px),0) perspective(1100px) rotateY(var(--hm-ry,-15deg)) rotateX(var(--hm-rx,-4deg)) translateZ(var(--hm-tz,8px)) scale(var(--hm-sx,.32),var(--hm-sy,.43));
+ transition:transform 420ms cubic-bezier(.22,1,.36,1);
+}
+html[data-hub-home-hover="1"] .home-stage-dock.is-docked .home{
+ transform:translate3d(var(--hm-tx,0px),var(--hm-ty,0px),0) perspective(1100px) rotateY(calc(var(--hm-ry,-15deg) * .60)) rotateX(calc(var(--hm-rx,-4deg) * .55)) translateZ(calc(var(--hm-tz,8px) + 18px)) scale(var(--hm-sx,.32),var(--hm-sy,.43));
+}
+.home-stage-dock.is-morphing :is(.home-header,.home-intro,.home-dock,.home-badge){
+ opacity:0;pointer-events:none!important;transition:opacity 200ms ease;
+}
+.home-stage-dock.is-docked :is(.home-header,.home-intro,.home-dock,.home-badge){
+ visibility:hidden;
+}
+
+/* ===== [右下] 航程未尽：真实 WebGL2 云海 + 点击触发跨屏大流星 ===== */
+.hub-finale-tile{background:#050a18;cursor:pointer}
+.hub-finale-tile canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* ===== 小→大放大进入子页转场幕布 ===== */
+.hub-expand-veil{
+ position:fixed;z-index:90;pointer-events:none;border-radius:18px;
+ background:radial-gradient(circle at 50% 45%,rgba(46,120,164,.42),rgba(6,12,24,.96) 72%);
+ border:1px solid rgba(154,240,255,.55);
+ box-shadow:0 24px 64px rgba(0,0,0,.78);
+ transition:left 380ms cubic-bezier(.22,1,.36,1),top 380ms cubic-bezier(.22,1,.36,1),width 380ms cubic-bezier(.22,1,.36,1),height 380ms cubic-bezier(.22,1,.36,1),border-radius 380ms ease,opacity 320ms ease;
+}
+
+/* ===== 桌面端跟手渐显：home.js 每帧把落位进度写进 --hub-p（0 山谷全屏 → 1 中枢落位），
+   各层在各自的进度区间里随滚动淡入、首页文字随滚动淡出；不用 opacity 过渡，否则会落后于滚动 ===== */
+@media(min-width:901px){
+ .home-stage-dock.is-morphing :is(.home-header,.home-intro,.home-dock,.home-badge){
+  opacity:clamp(0,calc(1 - var(--hub-p,0) / .3),1);transition:none;
+ }
+ .hub-bg-canvas,.hub-fx-canvas,.hub-intro-head,.hub-sandbox-wrap,.hub-overlay-svg{
+  opacity:clamp(0,calc((var(--hub-p,0) - var(--reveal-from)) / var(--reveal-span,.35)),1);transition:none;
+ }
+ .hub-bg-canvas{--reveal-from:.02;--reveal-span:.4}
+ /* 沙盘在卷纸卡片让开中央后才出现，避免被卡片硬边切成两半；流星/飘叶特效层落位后才出现 */
+ .hub-sandbox-wrap{--reveal-from:.5;--reveal-span:.35} /* 改动时同步 home.js 的 SANDBOX_REVEAL_PROGRESS */
+ .hub-overlay-svg{--reveal-from:.55}
+ .hub-intro-head{--reveal-from:.6}
+ .hub-fx-canvas{--reveal-from:.88;--reveal-span:.12}
+ /* 窗口从各自一侧带纵深滑入：不透明度在前 40% 行程就到 1，不长时间停在半透明互相叠灰 */
+ .hub-slot{
+  --reveal:clamp(0,calc((var(--hub-p,0) - var(--reveal-from)) / .3),1);
+  opacity:clamp(0,calc(var(--reveal) * 2.5),1);
+  translate:calc((1 - var(--reveal)) * var(--enter-x,0px)) calc((1 - var(--reveal)) * var(--enter-y,0px));
+  scale:calc(.92 + var(--reveal) * .08);
+  transition:filter 260ms ease;
+ }
+ .hub-slot[data-slot="stars"]{--reveal-from:.3;--enter-x:-90px}
+ .hub-slot[data-slot="roots"]{--reveal-from:.38;--enter-x:-90px}
+ .hub-slot[data-slot="interests"]{--reveal-from:.46;--enter-x:-90px}
+ .hub-slot[data-slot="finale"]{--reveal-from:.54;--enter-y:90px}
+ /* 卷纸卡片接管山谷画面时，DOM 首页只保留淡出中的文字 */
+ html[data-hub-card="1"] .home-stage-dock.is-morphing .home{background:transparent;box-shadow:none;transition:none}
+ html[data-hub-card="1"] .home-stage-dock.is-morphing .scene-layer{visibility:hidden}
+ .home-reel-card{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 26px 42px rgba(0,0,0,.55))}
+ .hub-stars-pod{
+  opacity:clamp(0,calc((var(--hub-p,0) - .6) / .35),1);
+  transition:left 520ms cubic-bezier(.22,1,.36,1),top 520ms cubic-bezier(.22,1,.36,1),transform 280ms cubic-bezier(.22,1,.36,1);
+ }
+}
+
+/* ===== 窄屏 / 移动端自适应（≤ 900px）：自动切换为纵向滚动星空卡片流，零横向溢出 ===== */
+@media(max-width:900px){
+ .home-stage-dock.is-docked .home{display:none;clip-path:none!important;transform:none!important}
+ .home-hub.is-visible{
+  position:fixed;inset:0;z-index:25;overflow-y:auto;overflow-x:hidden;pointer-events:auto;
+  display:grid;grid-template-columns:1fr;gap:16px;padding:18px 14px 36px;background:#050b18;
+ }
+ .hub-overlay-svg,.hub-roots-wreath,.hub-stars-pod,.hub-home-back,.hub-layer-back,.hub-layer-rim,.hub-ui-wire-svg{display:none}
+ .hub-intro-head{position:relative;left:auto;top:auto;transform:none;margin-bottom:4px;opacity:1}
+ .hub-intro-desc{white-space:normal}
+ .hub-sandbox-wrap{position:relative;left:auto;top:auto;width:100%;height:340px;margin:0;z-index:2;opacity:1}
+ .hub-bottom-dock{position:relative;left:auto;bottom:auto;transform:none;justify-self:center;z-index:3;flex-wrap:wrap;justify-content:center}
+ .hub-sandbox-tools,.hub-music-player{opacity:1!important;pointer-events:auto!important}
+ .hub-slot{position:relative;left:auto;top:auto;width:100%;height:210px;perspective:none;z-index:2;opacity:1}
+ .hub-card-3d,.hub-layer-ui{transform:none!important}
+ .hub-layer-main{clip-path:none!important;border-radius:18px;border:1px solid rgba(128,224,248,.34)}
+ .hub-home-controls{position:relative;left:auto;top:auto;width:100%;height:52px;perspective:none;z-index:3;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;opacity:1}
+ .hub-home-controls .hub-card-tag{position:relative;right:auto;bottom:auto}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .hub-stars-pod,.hub-pod-ring,.hub-pod-target-ring,.hub-roots-wreath > g,.hub-interests-glow,.hub-pack-body,.hub-pack-foil::after,.hub-card-inner,.hub-card-gleam{animation:none!important}
+}

@@ -1,0 +1,123 @@
+.ledger-reader {
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23594a30' opacity='.16' filter='url(%23grain)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  inset: 5svh max(24px, calc((100vw - 1080px) / 2));
+  overflow: visible;
+  color: #fff2dd;
+}
+.ledger-reader .reader-toolbar { padding-bottom: 12px; }
+.ledger-reader .page-controls button {
+  background: #24221ee8;
+  border-color: #e2c09180;
+  border-radius: 5px;
+}
+.ledger-reader .chapter-tabs {
+  justify-content: flex-end;
+  padding: 0 14px;
+  gap: 5px;
+}
+.ledger-reader .chapter-tabs button {
+  min-height: 34px;
+  padding: 5px 13px;
+  color: #f3e6cb;
+  background: #4b382d;
+  border: 1px solid #c9a97d80;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+.ledger-reader .chapter-tabs [aria-pressed=true] {
+  color: #4b3121;
+  background: #e6cf9d;
+}
+.book-shell {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 5px 7px 10px;
+  border: 1px solid #92734f;
+  border-radius: 12px 12px 10px 10px;
+  background: linear-gradient(90deg,#42291c 48%,#291810 50%,#4e3220 52%);
+  box-shadow: 0 18px 35px #0a0c0d9e, inset 0 0 8px #1c110e;
+  perspective: 2200px;
+}
+.ledger-reader .notebook {
+  position: relative;
+  padding: 0;
+  border-radius: 7px 7px 4px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #ac9674 #e8d7ae;
+  box-shadow: 0 2px #c9b68e, 0 4px #a9936e, 0 6px #d6bf91;
+}
+.ledger-reader .book-page {
+  position: relative;
+  min-width: 0;
+  min-height: 100%;
+  padding: clamp(22px,4svh,45px) clamp(23px,4vw,57px) 50px;
+  border: 0;
+  box-shadow: none;
+  color: #30281f;
+  background-color: #f1e2bf;
+  background-image: var(--paper-grain), linear-gradient(90deg,#c2a47430,transparent 6%,transparent 86%,#68482537);
+}
+.ledger-reader .page-right {
+  background-color: #efdfbb;
+  background-image: var(--paper-grain), linear-gradient(90deg,#59402256,transparent 10%,transparent 92%,#bd9b6730);
+}
+.ledger-reader .book-page::after {
+  content: attr(data-folio);
+  position: absolute;
+  inset: auto 24px 14px auto;
+  color: #765838;
+  font: italic 13px Georgia,serif;
+}
+.ledger-reader .page-left::after { inset: auto auto 14px 24px; }
+.ledger-reader .book-page h2 {
+  font-family: "Songti SC", "Noto Serif SC", SimSun, serif;
+  font-size: clamp(23px,2.4vw,33px);
+  line-height: 1.5;
+  margin: 12px 0 15px;
+}
+.ledger-reader .chapter-intro, .ledger-reader .chapter-entries p { color: #594a38; }
+.ledger-reader .chapter-entries article { margin-top: 15px; padding-top: 11px; }
+.ledger-reader .chapter-entries h3 { margin-bottom: 5px; font-family: "Songti SC", SimSun, serif; }
+.ledger-reader .chapter-photos { margin-top: 16px; }
+.ledger-reader .photo-placeholder {
+  min-height: clamp(170px, 29svh, 260px);
+  border: 1px dashed #9d7d5288;
+  background: #d7bb8240;
+}
+.ledger-reader .page-controls { padding: 14px 2px 0; border: 0; }
+.ledger-reader .page-count { color: #fff0d0; text-shadow: 0 2px 6px #141411; }
+.turn-leaf {
+  position: absolute;
+  z-index: 2;
+  inset: 5px 7px 10px 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.turn-leaf[data-direction=previous] { inset-inline: 7px 50%; transform-origin: right center; }
+.ledger-reader .turn-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  border-radius: 6px;
+}
+.ledger-reader .turn-front {
+  box-shadow: 0 0 18px #50321956;
+}
+.turn-back { transform: rotateY(180deg); }
+@media (max-width: 700px) {
+  .ledger-reader { inset: 12px; }
+  .ledger-reader .chapter-tabs { padding-inline: 8px; }
+  .ledger-reader .book-page {
+    min-height: auto;
+    padding: 18px 19px 34px;
+    border-radius: 0;
+  }
+  .ledger-reader .page-right { border-top: 1px solid #a988564d; }
+  .turn-leaf { inset-inline: 7px; }
+  .turn-leaf[data-direction=previous] { inset-inline: 7px; }
+  .ledger-reader .turn-front { padding: 0; }
+}

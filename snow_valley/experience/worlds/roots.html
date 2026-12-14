@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>红杉根系 · 项目</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="AI 训练师的精选项目：模型评测、微调模型、聊天应用、标注工具与 AI 视频。">
+<link rel="stylesheet" href="roots-redwood.css">
+<script src="world-page.js" defer></script>
+<script type="module" src="roots-redwood.js"></script>
+<script type="module" src="../site-music.js"></script></head>
+<body>
+<!--
+  红杉根系 · 项目页（参考 lusion.co 的版式，自行设计）
+  data-ph / data-slot 是内容定位标记，改文字或图片时保留；说明见同目录 roots-redwood-PLACEHOLDERS.md。
+-->
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 加载幕：左下角计数 000→100，中间进度条；加载完成后整幕向上收起 -->
+<div class="preloader" aria-hidden="true">
+ <div class="preloader-rings"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span><span style="--i:12"></span><span style="--i:13"></span></div>
+ <p class="preloader-count">000</p>
+ <p class="preloader-word" data-ph="preloader-word">REDWOOD ROOTS</p>
+</div>
+<!-- 自定义光标：小圆点；悬停在作品、影像、3D 窗口上时放大成带字的圆 -->
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+<!-- 滚动年轮：右下角，随阅读进度一圈圈长出；点击回到顶部 -->
+<button class="scroll-rings" type="button" aria-label="回到顶部"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="ring" cx="30" cy="30" r="3"/><circle class="ring" cx="30" cy="30" r="5"/><circle class="ring" cx="30" cy="30" r="7"/><circle class="ring" cx="30" cy="30" r="9"/><circle class="ring" cx="30" cy="30" r="11"/><circle class="ring" cx="30" cy="30" r="13"/><circle class="ring" cx="30" cy="30" r="15"/><circle class="ring" cx="30" cy="30" r="17"/><circle class="ring" cx="30" cy="30" r="19"/><circle class="ring" cx="30" cy="30" r="21"/><circle class="ring" cx="30" cy="30" r="23"/><circle class="ring" cx="30" cy="30" r="25"/><circle class="arc" cx="30" cy="30" r="28"/></svg></button>
+
+<header class="site-header">
+ <a class="brand" href="#top" aria-label="回到页面顶部"><span class="brand-mark" aria-hidden="true"></span><span data-ph="brand">LY · 红杉根系</span></a>
+ <div class="header-actions">
+  <button class="sound-toggle" type="button" aria-pressed="false" aria-label="打开背景音乐"><svg viewBox="0 0 44 18" aria-hidden="true"><path d="M3 9 L41 9"/></svg></button>
+  <a class="pill pill-accent" href="#contact"><span class="dot" aria-hidden="true"></span><span data-ph="cta-short">联系我</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="打开菜单"><span></span><span></span></button>
+ </div>
+</header>
+
+<div class="site-menu" id="site-menu" hidden>
+ <nav aria-label="页面菜单">
+  <a href="#top" data-roll>首页</a>
+  <a href="#about" data-roll>关于</a>
+  <a href="#work" data-roll>项目</a>
+  <a href="#contact" data-roll>联系</a>
+  <a class="return-link" href="../index.html#world=roots" target="_top" data-roll>回到红树</a>
+ </nav>
+ <div class="menu-foot">
+  <p data-ph="menu-note">欢迎来信：matuendo0720@gmail.com</p>
+ </div>
+</div>
+
+<main id="main">
+ <!-- ① 首屏：一句话 + 圆角 3D 窗口（可用鼠标拨动的红杉根结） -->
+ <section class="hero" id="top">
+  <h1 class="hero-title" data-lines data-ph="hero-title">在红杉的根系里，<br>记录我做过的项目与思考。</h1>
+  <div class="hero-stage" data-cursor="拨动">
+   <canvas class="hero-canvas" aria-label="可以用鼠标拨动的红杉根结三维场景"></canvas>
+   <p class="hero-fallback" hidden>三维场景暂不可用，不影响浏览下方内容。</p>
+   <a class="root-secret" href="roots-at.html" hidden><span aria-hidden="true">✦</span> 你拨开了根系深处 · 树根螺旋（未完成）↘</a>
+   <span class="hero-badge" data-ph="hero-badge">多模态数据 · AI 训练师</span>
+  </div>
+  <div class="hero-foot"><span aria-hidden="true">+</span><a href="#about">向下探索</a><span aria-hidden="true">+</span></div>
+ </section>
+
+ <!-- ② 介绍 + 影像：影像块随滚动从窄变宽 -->
+ <section class="about" id="about">
+  <div class="about-grid">
+   <h2 class="section-title" data-lines data-ph="about-title">看得见的作品，<br>离不开看不见的数据</h2>
+   <div class="about-copy reveal">
+    <p data-ph="about-body">我是一名 AI 训练师，有 3 年多模态数据与模型评测经验，做过视频标注、文生视频评测和参考生视频数据构建。习惯从 Badcase 里找原因，再把经验写成规则、流程和工具。</p>
+    <a class="pill" href="#work"><span data-ph="about-cta">看看我的项目</span> <span aria-hidden="true">→</span></a>
+   </div>
+  </div>
+ </section>
+
+ <!-- ②b 影像：钉住的一屏。影像卡从左侧小卡滑到中央并放大到满屏；
+      背后一条粗红杉色根带蜿蜒穿过（WebGL 绘制）；底部 PLAY / REEL 大字向两侧分开。 -->
+ <section class="reel-pin" id="reel">
+  <div class="reel-sticky">
+   <div class="reel-copy">
+    <p data-ph="reel-body">《自己搭个 AI 中转站》：一支用代码制作的科普动画，讲清楚怎样用一个入口管理多个 AI 模型。</p>
+    <a class="pill" href="#work"><span class="dot" aria-hidden="true"></span><span data-ph="reel-cta">查看项目</span></a>
+   </div>
+   <div class="reel-frame media" data-cursor="播放" data-slot="reel" data-kind="video" data-ratio="16/9">
+    <video src="media/ai_relay_explainer.mp4" autoplay muted loop playsinline preload="metadata" aria-label="代码动画：自己搭个 AI 中转站"></video>
+    <button class="reel-play" type="button" aria-label="播放或暂停影像"><span aria-hidden="true">▶</span> 播放 / 暂停</button>
+   </div>
+   <p class="reel-words" aria-hidden="true"><span>PLAY</span><span>REEL</span></p>
+  </div>
+ </section>
+
+ <!-- ③ 精选项目：两列错位网格，标题悬停逐字滚动 -->
+ <section class="work" id="work">
+  <div class="work-head">
+   <h2 class="section-title" data-lines data-ph="work-title">精选项目</h2>
+   <p class="eyebrow reveal" data-ph="work-caption">从数据、评测到应用，把想法做成能用的东西</p>
+  </div>
+  <div class="work-grid">
+   <article class="work-card reveal" id="work-01"><a href="#work-01" data-project aria-haspopup="dialog">
+    <div class="media" data-cursor="查看" data-slot="work-01" data-ratio="4/3"><img src="media/eval_studio.webp" width="1200" height="900" alt="序衡 EvalStudio界面截图"></div>
+    <p class="tags" data-ph="work-01-tags">模型评测 • Dify Workflow • Next.js</p>
+    <h3 data-roll data-ph="work-01-title">序衡 EvalStudio</h3></a>
+    <template class="work-detail">
+     <p class="pd-summary" data-ph="work-01-summary">把数据生成、模型作答、裁判打分和评测报告串成一条自动化流程的评测工作台。</p>
+     <dl class="pd-meta"><div><dt>角色</dt><dd data-ph="work-01-role">需求、流程与验收</dd></div><div><dt>状态</dt><dd data-ph="work-01-time">演示版已上线</dd></div><div><dt>工具</dt><dd data-ph="work-01-tools">Dify / Next.js</dd></div></dl>
+     <div class="pd-body" data-ph="work-01-body"><p>做模型评测时，出题、作答、打分和写报告分散在不同工具里，汇总很耗时间。这个工作台把它们放到同一条流程里。</p><p>文本评测由 Dify 生成训练集和评测集，被测模型作答，裁判模型打分，再自动写出报告；评分表可以导出 Excel，人工评分后再导回。另有参考生视频（R2V）评测流程，视频由人工打分后导回汇总。</p><p>线上为演示版，只展示示例数据，真实模型接入需在本机运行。开发过程由 AI 工具辅助编码，我负责需求定义、流程设计与功能验收。</p></div>
+     <p class="pd-link"><a class="pill pill-accent" href="https://model-eval-console.vercel.app/reports" target="_blank" rel="noopener noreferrer">在线体验 <span aria-hidden="true">↗</span></a></p>
+    </template></article>
+   <article class="work-card reveal" id="work-02"><a href="#work-02" data-project aria-haspopup="dialog">
+    <div class="media" data-cursor="查看" data-slot="work-02" data-ratio="4/3"><img src="media/cyber_fortune.webp" width="1200" height="900" alt="赛博天机阁界面截图"></div>
+    <p class="tags" data-ph="work-02-tags">微调模型 • SFT-LoRA • Rubric 评测</p>
+    <h3 data-roll data-ph="work-02-title">赛博天机阁</h3></a>
+    <template class="work-detail">
+     <p class="pd-summary" data-ph="work-02-summary">基于 Doubao-Seed-2.0-mini 微调的玄学人设对话模型，并附完整的评测报告。</p>
+     <dl class="pd-meta"><div><dt>角色</dt><dd data-ph="work-02-role">微调、人设与评测</dd></div><div><dt>状态</dt><dd data-ph="work-02-time">已上线</dd></div><div><dt>工具</dt><dd data-ph="work-02-tools">火山方舟 / Next.js</dd></div></dl>
+     <div class="pd-body" data-ph="work-02-body"><p>想验证一条完整链路：从准备训练数据、微调小模型，到上线成可以直接聊天的网页，再用评测说明效果。</p><p>模型在火山方舟上以 SFT-LoRA 方式微调。网页右侧附有评测面板，从安全、指令、内容、语言四个维度打分，并用 P0–P3 标注问题严重程度。</p><p>2026 年 12 月 1 日对线上接口实测 20 题，Rubric 综合得分 84.9（满分 100）。题量较小，仅代表这一次测试。页面基于开源项目 blrchen/chatgpt-minimal 改造。</p></div>
+     <p class="pd-link"><a class="pill pill-accent" href="https://cyber-fortune-web-gamma.vercel.app" target="_blank" rel="noopener noreferrer">在线体验 <span aria-hidden="true">↗</span></a></p>
+    </template></article>
+   <article class="work-card reveal" id="work-03"><a href="#work-03" data-project aria-haspopup="dialog">
+    <div class="media" data-cursor="查看" data-slot="work-03" data-ratio="4/3"><img src="media/guantou_lounge.webp" width="1200" height="900" alt="罐头小馆界面截图"></div>
+    <p class="tags" data-ph="work-03-tags">多角色聊天 • Dify • 交互设计</p>
+    <h3 data-roll data-ph="work-03-title">罐头小馆</h3></a>
+    <template class="work-detail">
+     <p class="pd-summary" data-ph="work-03-summary">小猫咖啡馆主题的聊天助手，三个角色有各自的性格、配色和话题。</p>
+     <dl class="pd-meta"><div><dt>角色</dt><dd data-ph="work-03-role">人设、体验与验收</dd></div><div><dt>状态</dt><dd data-ph="work-03-time">已上线 · 源码公开</dd></div><div><dt>工具</dt><dd data-ph="work-03-tools">Dify / Next.js</dd></div></dl>
+     <div class="pd-body" data-ph="work-03-body"><p>从多角色提示词出发，想做一个有氛围、愿意停下来聊两句的聊天页面，而不只是一个输入框。</p><p>罐头是嘴硬心软的猫掌柜，存档点帮你把事情拆成小步骤，歪侦探负责生活脑洞。页面支持流式回复和聊天记录，配有雨夜循环视频和钢琴音乐，动效可以关闭。</p><p>网站与源码均已公开。我通过提示词、截图标注和功能验收推动 AI 工具迭代完成。</p></div>
+     <p class="pd-link"><a class="pill pill-accent" href="https://guantou-lounge.vercel.app" target="_blank" rel="noopener noreferrer">在线体验 <span aria-hidden="true">↗</span></a></p>
+    </template></article>
+   <article class="work-card reveal" id="work-04"><a href="#work-04" data-project aria-haspopup="dialog">
+    <div class="media" data-cursor="查看" data-slot="work-04" data-ratio="4/3"><img src="media/visual_atlas.webp" width="1200" height="900" alt="AI 动画动效看板界面截图"></div>
+    <p class="tags" data-ph="work-04-tags">Remotion • 动效图鉴 • AI 视频</p>
+    <h3 data-roll data-ph="work-04-title">AI 动画动效看板</h3></a>
+    <template class="work-detail">
+     <p class="pd-summary" data-ph="work-04-summary">收录 32 张可实时预览的视频动效参考卡，让选动效像点菜一样直接。</p>
+     <dl class="pd-meta"><div><dt>角色</dt><dd data-ph="work-04-role">审美把关与验收</dd></div><div><dt>状态</dt><dd data-ph="work-04-time">可在线体验</dd></div><div><dt>工具</dt><dd data-ph="work-04-tools">Remotion / HTML</dd></div></dl>
+     <div class="pd-body" data-ph="work-04-body"><p>做 AI 视频时，用文字描述动效很容易产生偏差。把常用效果做成能直接看的卡片，沟通会快很多。</p><p>看板按风格、转场、文字、三维、数据等类别整理，每张卡附适用场景和制作说明，可以搜索、勾选并一键复制制作指令。</p><p>配套用 Remotion 完成了一支 15 场、约 148 秒的短片。看板中的自研动效与开源参考分别标注了来源。</p></div>
+     <p class="pd-link"><a class="pill pill-accent" href="https://kopispace.com/demos/visual_atlas.html" target="_blank" rel="noopener noreferrer">打开看板 <span aria-hidden="true">↗</span></a></p>
+    </template></article>
+   <article class="work-card reveal" id="work-05"><a href="#work-05" data-project aria-haspopup="dialog">
+    <div class="media" data-cursor="查看" data-slot="work-05" data-ratio="4/3"><img src="media/annotation_workbench.webp" width="1200" height="900" alt="标语 · 数据标注工作台界面截图"></div>
+    <p class="tags" data-ph="work-05-tags">数据标注 • 质检 • 离线可用</p>
+    <h3 data-roll data-ph="work-05-title">标语 · 数据标注工作台</h3></a>
+    <template class="work-detail">
+     <p class="pd-summary" data-ph="work-05-summary">支持视频、文生图和文本三类任务的标注工具，从导入到质检一站完成。</p>
+     <dl class="pd-meta"><div><dt>角色</dt><dd data-ph="work-05-role">规则、流程与验收</dd></div><div><dt>状态</dt><dd data-ph="work-05-time">本机原型</dd></div><div><dt>工具</dt><dd data-ph="work-05-tools">HTML / JavaScript</dd></div></dl>
+     <div class="pd-body" data-ph="work-05-body"><p>标注工作常在 Excel、播放器和规则文档之间来回切换。这个工作台把素材、规则、标签和编辑区放在同一屏。</p><p>导入 Excel 后核对字段，即可逐条标注：视频支持时间轴片段，图片支持评分和缺陷框选。质检支持按比例抽检、三档判定和问题归类，结果导出回 Excel，标签下拉一并保留。</p><p>目前是可离线使用的本机原型，团队账号与验收后台尚未开发。</p></div>
+    </template></article>
+   <article class="work-card reveal" id="work-06"><a href="#work-06" data-project aria-haspopup="dialog">
+    <div class="media" data-cursor="查看" data-slot="work-06" data-ratio="4/3"><img src="media/clip_workbench.webp" width="1200" height="900" alt="百搭剪辑 · Windows 适配界面截图"></div>
+    <p class="tags" data-ph="work-06-tags">自动化剪辑 • 工程移植 • 开源</p>
+    <h3 data-roll data-ph="work-06-title">百搭剪辑 · Windows 适配</h3></a>
+    <template class="work-detail">
+     <p class="pd-summary" data-ph="work-06-summary">把只支持 Mac 的开源 AI 剪辑工作台，适配到 Windows 本机运行。</p>
+     <dl class="pd-meta"><div><dt>角色</dt><dd data-ph="work-06-role">适配需求与验收</dd></div><div><dt>状态</dt><dd data-ph="work-06-time">本机可用</dd></div><div><dt>工具</dt><dd data-ph="work-06-tools">Python / FFmpeg</dd></div></dl>
+     <div class="pd-body" data-ph="work-06-body"><p>上游项目 video-clip-sop（作者 CrazyGoudanli，MIT 协议）提供了从长录像、切片、文案、封面到发布的完整流程，但只支持 Apple 芯片的 Mac。</p><p>适配工作包括：语音转写改用 faster-whisper，接入便携版 FFmpeg，处理中文路径与编码，并重写启动器避免重复运行和乱码。</p><p>环境检查和流程模拟自检均无失败项，工作台可以在本机打开；尚未用真实长录像跑完整个发布流程。</p></div>
+     <p class="pd-link"><a class="pill pill-accent" href="https://github.com/CrazyGoudanli/video-clip-sop" target="_blank" rel="noopener noreferrer">查看上游开源项目 <span aria-hidden="true">↗</span></a></p>
+    </template></article>
+  </div>
+  <div class="work-more reveal"><a class="pill pill-dark" href="../../projects.html" target="_top"><span data-ph="work-more">查看全部项目</span> <span aria-hidden="true">→</span></a></div>
+ </section>
+
+ <!-- ④ 深色收尾：跟随鼠标的红杉年轮 -->
+ <section class="rings" id="contact">
+  <canvas class="rings-canvas" aria-hidden="true"></canvas>
+  <div class="rings-copy">
+   <p class="eyebrow light reveal" data-ph="rings-eyebrow">CONTACT</p>
+   <h2 class="rings-title" data-lines data-ph="rings-title">让想法像根系一样，<br>向下扎根，向外蔓延</h2>
+   <p class="rings-body reveal" data-ph="rings-body">如果你也在做多模态数据、模型评测或世界模型相关的工作，欢迎来信聊聊。</p>
+   <a class="pill pill-accent reveal" href="mailto:matuendo0720@gmail.com"><span class="dot" aria-hidden="true"></span><span data-ph="rings-cta">写邮件给我</span></a>
+  </div>
+ </section>
+</main>
+
+<!-- 项目详情弹窗：点项目卡片打开，内容取自该卡片的图片、标签、标题与 <template class="work-detail"> -->
+<dialog class="project-dialog" aria-labelledby="pd-title">
+ <article class="pd-sheet">
+  <button class="pd-close" type="button" aria-label="关闭项目详情">×</button>
+  <div class="pd-media"></div>
+  <div class="pd-content">
+   <p class="tags pd-tags"></p>
+   <h2 class="pd-title" id="pd-title"></h2>
+   <div class="pd-detail"></div>
+   <nav class="pd-nav" aria-label="切换项目"><button class="pill" type="button" data-step="-1">← 上一个</button><span class="pd-count"></span><button class="pill" type="button" data-step="1">下一个 →</button></nav>
+  </div>
+ </article>
+</dialog>
+<footer class="site-footer">
+ <p class="footer-word" aria-hidden="true" data-letters>REDWOOD</p>
+ <div class="footer-cols">
+  <div><h3>导航</h3><a href="#top">首页</a><a href="#about">关于</a><a href="#work">项目</a><a href="../index.html#world=roots" target="_top">回到红树</a></div>
+  <div><h3>联系</h3><a data-ph="footer-email" href="mailto:matuendo0720@gmail.com">matuendo0720@gmail.com</a></div>
+  <div><h3>更多</h3><a data-ph="footer-social-1" href="https://github.com/1S3sF" target="_blank" rel="noopener noreferrer">GitHub</a><a data-ph="footer-social-2" href="https://kopispace.com" target="_top">KopiSpace 主页</a></div>
+ </div>
+ <p class="footer-base"><span data-ph="footer-copy">© 2026 LY</span><a href="#top">回到顶部 ↑</a></p>
+</footer>
+<a class="open-full" href="roots.html">进入完整页面 ↗</a>
+</body>
+</html>

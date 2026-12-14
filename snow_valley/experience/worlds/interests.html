@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN" data-music="grove" data-sfx>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>红衫 · 爱好卡包</title>
+  <meta name="description" content="打开红衫主题卡包，逐张揭示树卡，集齐十二枚年轮。">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="interests.css">
+  <script type="module" src="interests.js"></script>
+  <script src="world-page.js" defer></script>
+<script type="module" src="../site-music.js"></script></head>
+<body>
+  <div class="reveal-backdrop" aria-hidden="true"></div>
+  <a class="skip" href="#main">跳到爱好卡包</a>
+  <header>
+    <a class="return-link" href="profile.html?view=desk&amp;focus=interests" target="_top">← 返回雪夜木屋</a>
+  </header>
+  <main id="main">
+    <section class="archive-stage" data-mode="sealed" aria-label="红衫爱好卡包">
+      <div class="light-curtain" aria-hidden="true"></div>
+      <div class="stage-intro">
+        <p class="stage-eyebrow">REDWOOD / COLLECTOR PACK</p>
+        <h1>红衫 · 爱好卡包</h1>
+      </div>
+      <div class="rarity-banner" hidden>
+        <p>✦ 发现传说卡 · 星空树 ✦</p>
+      </div>
+      <div class="complete-banner" id="complete-banner" hidden>
+        <span>✦ 极光年轮 · 12 / 12 全图鉴达成</span>
+        <button type="button" class="open-keepsake-inline">查看木屋寄语 ↗</button>
+      </div>
+      <button class="archive-pack" type="button" aria-label="打开红衫爱好卡包" aria-expanded="false" aria-controls="profile-cards">
+        <span class="tear-intact" aria-hidden="true">
+          <span class="tear-crimp"></span>
+          <span class="tear-perforation"><i>✂ TEAR SEAL</i></span>
+        </span>
+        <span class="tear-flap" aria-hidden="true">
+          <span class="tear-crimp"></span>
+          <span class="tear-flap-body"></span>
+        </span>
+        <span class="tear-rift" aria-hidden="true"></span>
+        <span class="tear-lip" aria-hidden="true"></span>
+        <span class="tear-vertex" aria-hidden="true"></span>
+        <span class="foil-grain" aria-hidden="true"></span>
+        <span class="pack-sheen" aria-hidden="true"></span>
+        <span class="pack-badge" aria-hidden="true">SERIES 01 · 5 CARDS</span>
+        <span class="pack-tree" aria-hidden="true"><img src="tree_cards/tree-seal.svg" alt=""></span>
+        <span class="pack-title">兴趣收藏</span>
+        <span class="pack-sub" aria-hidden="true">AURORA ARCHIVE EDITION</span>
+        <span class="pack-notch" aria-hidden="true"></span>
+        <span class="pack-caption">按住封口横向划开 →</span>
+      </button>
+      <div class="deal-sparks" aria-hidden="true"></div><div class="card-deck" id="profile-cards" hidden></div>
+      <div class="stage-controls">
+        <button class="collection-button" type="button"><span class="collection-count">收藏 0 / 12</span> ↗</button>
+        <p id="archive-status" role="status">每包 5 张 · 划开封口</p>
+        <button class="quick-action" type="button" hidden></button>
+        <button class="reset-pack" type="button" hidden>收起卡包</button>
+        <a class="open-full" href="interests.html">进入完整爱好卡包 ↗</a>
+      </div>
+    </section>
+  </main>
+  <canvas class="fx-canvas" aria-hidden="true"></canvas>
+
+  <dialog class="interest-detail" aria-labelledby="card-title">
+    <div class="detail-layout">
+      <div class="detail-card-stage">
+        <div class="detail-card-tilt">
+          <span class="detail-card-art"><img class="dialog-art" alt=""></span>
+          <span class="detail-card-scrim" aria-hidden="true"></span>
+          <span class="detail-card-top">
+            <span class="tree-tag" id="detail-tree-tag"></span>
+            <span class="detail-serial" id="detail-serial"></span>
+          </span>
+          <span class="detail-card-foot">
+            <span class="detail-stars" id="detail-stars" aria-hidden="true"></span>
+            <span class="detail-tree-name" id="detail-tree-name"></span>
+            <span class="detail-grade" id="detail-grade"></span>
+          </span>
+          <span class="foil-sheen" aria-hidden="true"></span>
+        </div>
+        <p class="detail-tilt-hint">移动鼠标赏玩全息卡面</p>
+      </div>
+      <div class="detail-info">
+        <div class="dialog-top">
+          <span class="eyebrow" id="card-category"></span>
+          <button class="close-card" type="button" aria-label="关闭卡片">关闭 ×</button>
+        </div>
+        <h2 id="card-title"></h2>
+        <p class="detail-meta" id="card-meta"></p>
+        <div id="card-content"></div>
+        <div class="detail-nav" aria-label="连续切换卡片" hidden>
+          <button type="button" class="detail-prev" aria-label="上一张卡">← 上一张</button>
+          <span class="detail-nav-index" aria-live="polite">1 / 1</span>
+          <button type="button" class="detail-next" aria-label="下一张卡">下一张 →</button>
+        </div>
+        <p class="dialog-note">REDWOOD / PERSONAL INTERESTS</p>
+      </div>
+    </div>
+  </dialog>
+
+  <p id="save-status" class="save-notice" role="status" hidden></p>
+
+  <dialog class="collection-dialog" aria-labelledby="album-title">
+    <div class="dialog-top">
+      <h2 id="album-title" class="album-heading">兴趣收藏</h2>
+      <button type="button" class="close-collection">关闭 ×</button>
+    </div>
+    <p class="album-description">未发现的卡保留树纹轮廓；点击下方稀有度标签可快速筛选，已发现的卡片支持连续翻阅。</p>
+    <div class="album-complete-banner" hidden>
+      <div class="complete-seal">
+        <span class="complete-seal-mark" aria-hidden="true">✦</span>
+        <div>
+          <strong>极光年轮 · 全图鉴达成</strong>
+          <small>已点亮全部 12 枚红衫兴趣印记</small>
+        </div>
+      </div>
+      <button type="button" class="open-keepsake">开启木屋寄语 ✦</button>
+    </div>
+    <div class="album-summary" aria-label="稀有度收集进度与筛选"></div>
+    <div class="collection-grid"></div>
+    <div class="album-actions">
+      <span>收藏进度保存在当前浏览器</span>
+      <button type="button" class="request-reset">重置收藏</button>
+    </div>
+    <div class="reset-confirm" hidden>
+      <p>清空这个浏览器中已发现的兴趣卡？</p>
+      <button type="button" class="confirm-reset">确认清空</button>
+      <button type="button" class="cancel-reset">取消</button>
+    </div>
+  </dialog>
+
+  <dialog class="keepsake-dialog" aria-labelledby="keepsake-title">
+    <div class="dialog-top">
+      <span class="eyebrow">AURORA KEEPSAKE · 12 / 12 COMPLETE</span>
+      <button type="button" class="close-keepsake" aria-label="关闭寄语">收起 ×</button>
+    </div>
+    <div class="keepsake-crest" aria-hidden="true">
+      <img src="tree_cards/tree-seal.svg" alt="">
+      <span>全图鉴印记</span>
+    </div>
+    <h2 id="keepsake-title">致翻完十二枚年轮的你</h2>
+    <p>谢谢你耐心地撕开卡包，把这座极光雪夜木屋里的十二枚树卡全部点亮。</p>
+    <p>这枚全图鉴印记送给你——认真对待细节、把喜欢的事慢慢打磨成型，也是我搭建这座个人空间的方式。</p>
+    <p>如果对我的工作经历或世界模型相关作品有兴趣，欢迎回到雪夜木屋翻看简历，或者通过首页联系方式聊聊。</p>
+    <div class="keepsake-actions">
+      <a class="keepsake-link" href="profile.html?view=desk&amp;focus=interests" target="_top">← 回到雪夜木屋</a>
+      <button type="button" class="keepsake-done">继续赏玩卡册</button>
+    </div>
+  </dialog>
+
+  <dialog class="photo-viewer" aria-label="放大查看兴趣资料">
+    <button type="button">关闭 ×</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+  </dialog>
+
+  <noscript>
+    <style>.stage-controls,.archive-pack{display:none}</style>
+    <p class="no-script">请启用 JavaScript 打开爱好卡包。</p>
+  </noscript>
+</body>
+</html>

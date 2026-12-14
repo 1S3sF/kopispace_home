@@ -1,0 +1,75 @@
+/* 木屋子页的电影感（配合 archive-cinema.js） */
+
+/* 镜头：房间整体缓慢推拉 + 视差；只平移缩放，放大镜按包围盒换算坐标，不受影响 */
+.archive-room { transform-origin: 50% 46%; }
+
+/* 第三层极光光幕：更宽、更慢 */
+.aurora-wave-c {
+  transform-origin: 860px 240px;
+  animation: cabin-aurora-c 19s ease-in-out -6s infinite alternate;
+}
+@keyframes cabin-aurora-c {
+  0%   { opacity: .30; transform: translate(-30px, 4px) scale(1, 1); }
+  50%  { opacity: .62; transform: translate(24px, -10px) scale(1.05, 1.08); }
+  100% { opacity: .38; transform: translate(40px, 8px) scale(.98, 1.02); }
+}
+/* 修正：原来调暗吊灯时把极光层 opacity 设成 1.45（超过 1 不生效），改为提亮 */
+.archive-room[data-pendant="dim"] .window-aurora-layer { opacity: 1; filter: brightness(1.75) saturate(1.15); }
+
+/* 极光洒进屋里：平时没有，调暗吊灯后慢慢浮现并轻微起伏 */
+.aurora-spill { mix-blend-mode: screen; opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+.archive-room[data-pendant="dim"] .aurora-spill { opacity: .55; animation: aurora-spill-breathe 9s ease-in-out infinite alternate; }
+@keyframes aurora-spill-breathe { from { opacity: .42; } to { opacity: .68; } }
+
+/* 吊灯光束：跟着吊灯一起轻微起伏，调暗吊灯时收起 */
+.pendant-beam { mix-blend-mode: screen; opacity: .8; pointer-events: none; transition: opacity 1.2s ease; animation: pendant-beam-breathe 6.6s ease-in-out -1.5s infinite alternate; }
+@keyframes pendant-beam-breathe { from { opacity: .68; } to { opacity: .9; } }
+.archive-room[data-pendant="dim"] .pendant-beam { opacity: 0; animation: none; }
+
+/* 浮尘 */
+.cabin-dust { position: absolute; inset: 0; pointer-events: none; z-index: 1; }   /* 不用混合模式：省下整层合成的开销 */
+.cabin-dust i {
+  position: absolute; width: 3px; height: 3px; border-radius: 50%;
+  background: radial-gradient(circle, #fff4dccc 0, #ffd9a066 45%, transparent 72%);
+  scale: var(--s); opacity: 0;
+  animation: dust-drift var(--d) ease-in-out var(--delay) infinite;
+}
+@keyframes dust-drift {
+  0%   { opacity: 0; translate: 0 0; }
+  20%  { opacity: .85; }
+  55%  { opacity: .35; }
+  80%  { opacity: .75; }
+  100% { opacity: 0; translate: var(--dx) var(--dy); }
+}
+.archive-room[data-pendant="dim"] .cabin-dust { opacity: .45; }
+
+/* 胶片：暗角 + 颗粒（在房间之上、操作按钮之下） */
+.cabin-film {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: radial-gradient(ellipse 78% 72% at 50% 48%, transparent 55%, #050a10 125%);
+}
+.cabin-grain {
+  position: absolute; inset: 0; opacity: .05; mix-blend-mode: overlay;
+  background-size: 180px 180px; image-rendering: pixelated;
+}
+
+/* 进场亮灯：暗幕上从吊灯处开一个越来越大的柔边光圈 */
+@property --dawn-r { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.cabin-dawn {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: #05080d;
+  --dawn-r: 0%;
+  -webkit-mask-image: radial-gradient(circle at 34% 20%, transparent var(--dawn-r), #000 calc(var(--dawn-r) + 28%));
+          mask-image: radial-gradient(circle at 34% 20%, transparent var(--dawn-r), #000 calc(var(--dawn-r) + 28%));
+}
+.cabin-dawn.is-lit { animation: cabin-dawn 3.2s cubic-bezier(.45, 0, .2, 1) forwards; }
+@keyframes cabin-dawn {
+  0%   { --dawn-r: 0%; opacity: 1; }
+  75%  { --dawn-r: 120%; opacity: 1; }
+  100% { --dawn-r: 150%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-wave-c, .pendant-beam, .cabin-dust i, .archive-room[data-pendant="dim"] .aurora-spill { animation: none; }
+  .cabin-dust { display: none; }
+}
