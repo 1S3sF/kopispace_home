@@ -63,7 +63,7 @@ function createArchiveScene(){
  }
  function renderResume(){
   const profile=archiveContent.profile;
-  document.querySelector('.profile-name').textContent=profile.name;
+  
   document.querySelector('.profile-role').textContent=`${profile.role} / ${profile.direction}`;
   document.querySelector('.profile-intro').textContent=profile.intro;
   document.querySelector('.resume-sections').innerHTML=archiveContent.resumeSections.map(item=>`<section><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></section>`).join('');
