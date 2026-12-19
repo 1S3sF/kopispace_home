@@ -1,6 +1,6 @@
 /* ============================================================
    KopiSpace Site Chrome, Dual-Email Privacy, Role Switcher,
-   Floating Guide & Gold-Dust Ambient Motion Controller
+   Floating Guide & Motion Toggles (particles live in ambient-particles.js)
    SRP-compliant: every function <= 40 lines, <= 3 params.
    ============================================================ */
 
@@ -12,13 +12,10 @@
 
   const THEME_STORAGE_KEY = 'kopispace-theme-v2';
   const TOAST_DURATION_MS = 4500;
-  const GOLD_PARTICLE_COUNT = 24;
-  const PARTICLE_INTERVAL_MS = 48;
   const FULL_PERCENT = 100;
   const SCROLL_SPY_OFFSET = 150;
 
   let toastTimerId = null;
-  let particleTimerId = null;
 
   const motionState = {
     particles: true,
@@ -135,53 +132,6 @@
     });
   }
 
-  function createGoldParticles(width, height) {
-    return Array.from({ length: GOLD_PARTICLE_COUNT }, function buildOne() {
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 1 + Math.random() * 2.1,
-        vx: -0.18 + Math.random() * 0.36,
-        vy: 0.22 + Math.random() * 0.45,
-        alpha: 0.16 + Math.random() * 0.36
-      };
-    });
-  }
-
-  function stepAndPaintParticle(ctx, canvas, pt) {
-    pt.x += pt.vx;
-    pt.y += pt.vy;
-    if (pt.y > canvas.height + 8) { pt.y = -8; pt.x = Math.random() * canvas.width; }
-    if (pt.x < -8) { pt.x = canvas.width + 8; }
-    if (pt.x > canvas.width + 8) { pt.x = -8; }
-    ctx.beginPath();
-    ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(216, 174, 96, ' + pt.alpha.toFixed(2) + ')';
-    ctx.fill();
-  }
-
-  function startGoldDustCanvas() {
-    const canvas = document.getElementById('goldDustCanvas');
-    if (!(canvas instanceof HTMLCanvasElement)) { return; }
-    const ctx = canvas.getContext('2d');
-    if (!ctx) { return; }
-    const syncSize = function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
-    syncSize();
-    window.addEventListener('resize', syncSize);
-    const particles = createGoldParticles(canvas.width, canvas.height);
-
-    function drawTick() {
-      if (document.hidden) { return; }
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (motionState.particles && !motionState.allPaused) {
-        particles.forEach(function drawOne(pt) { stepAndPaintParticle(ctx, canvas, pt); });
-      }
-    }
-    if (particleTimerId) { window.clearInterval(particleTimerId); }
-    drawTick();
-    particleTimerId = window.setInterval(drawTick, PARTICLE_INTERVAL_MS);
-  }
-
   function initRevealObserver() {
     if (!('IntersectionObserver' in window)) { return; }
     const blocks = document.querySelectorAll('.reveal-block');
@@ -259,7 +209,6 @@
   applyThemeMode(document.documentElement.getAttribute('data-theme') || 'dark', false);
   switchHeroRole(0);
   syncMotionAttributes();
-  startGoldDustCanvas();
   initRevealObserver();
   syncScrollIndicators();
   document.addEventListener('click', handleChromeClick);
