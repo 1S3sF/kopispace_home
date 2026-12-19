@@ -223,13 +223,13 @@ window.PORTFOLIO_CONFIG = Object.freeze({
     },
     {
       id: 'eval_plugin',
-      tabLabel: '03 评测汇总提效管线',
+      tabLabel: '03 双盲打分与一致率汇总管线',
       title: '轻量化双盲打分插件 & 一致率自动汇总',
-      image: 'assets/visual_atlas.webp',
+      image: 'assets/blind_eval_pipeline.webp',
       desc: '针对每轮人工评测收表繁琐、手工算一致率耗时半天的痛点，将同屏盲评录入、多人一致率计算、DiffCase 自动标出与分维度报表合成为一小时闭环。',
       bullets: ['收表合并耗时由 1.5h 降至 0（同屏直录）', '自动标出分歧 DiffCase 并计算评分一致率', '单次评测汇总由半天（~4.5h）缩短至 1 小时'],
-      link: 'demos/visual_atlas.html',
-      linkLabel: '兼览 AI 动效图鉴看板 ↗',
+      link: '',
+      linkLabel: '查看 T2V 评测案例详情',
       caseId: 't2v-eval'
     }
   ]),
