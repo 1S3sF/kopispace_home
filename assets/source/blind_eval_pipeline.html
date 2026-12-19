@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- 双盲打分与一致率汇总管线 · 效果图源文件。按 1600×1000 截图后生成 assets/blind_eval_pipeline.webp；数据为脱敏示例，口径与主页 T2V 评测一致。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><title>双盲打分与一致率汇总管线</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#090807;--panel:#16130f;--panel2:#1d1914;--ink:#f5efe6;--ink2:#cdc0ae;--muted:#938676;--gold:#d8ae60;--gold2:#f2d291;--jade:#38c994;--red:#e27069;--line:rgba(216,174,96,.2);--line2:rgba(255,245,228,.08)}
+body{width:1600px;height:1000px;background:radial-gradient(circle at 12% 0%,rgba(216,174,96,.14),transparent 40%),radial-gradient(circle at 95% 100%,rgba(56,201,148,.07),transparent 40%),var(--bg);color:var(--ink);font:22px/1.45 "Microsoft YaHei","PingFang SC",sans-serif;padding:34px 40px;overflow:hidden;
+ background-image:radial-gradient(circle at 12% 0%,rgba(216,174,96,.14),transparent 40%),radial-gradient(circle at 95% 100%,rgba(56,201,148,.07),transparent 40%),linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
+.mono{font-family:Consolas,"JetBrains Mono",monospace;letter-spacing:.06em}
+.serif{font-family:Georgia,"Noto Serif SC","Songti SC",serif}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:18px}
+.kicker{color:var(--gold);font-size:17px}
+h1{font-size:40px;font-weight:700;margin-top:6px}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:5px 14px;font-size:16px;margin-left:8px}
+.tag.jade{color:var(--jade);border-color:rgba(56,201,148,.35)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:24px 0 22px;position:relative}
+.flow:before{content:"";position:absolute;left:6%;right:6%;top:34px;border-top:2px dashed rgba(216,174,96,.4)}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#120e09;border:1.5px solid var(--gold);color:var(--gold2);font-size:17px;margin-bottom:10px}
+.step.hot{border-color:rgba(242,210,145,.6);box-shadow:0 0 0 1px rgba(242,210,145,.2),0 16px 40px -18px rgba(216,174,96,.5)}
+.step.hot .num{background:var(--gold);color:#120e09}
+.step b{display:block;font-size:24px}
+.step span{display:block;color:var(--muted);font-size:17px;margin-top:4px;line-height:1.4}
+.grid{display:grid;grid-template-columns:1.32fr 1fr;gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.card h2{font-size:22px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card h2 small{color:var(--muted);font-size:15px;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:19px}
+th{color:var(--muted);font-weight:400;text-align:left;font-size:16px;padding:0 8px 8px;border-bottom:1px solid var(--line2)}
+td{padding:11px 8px;border-bottom:1px solid var(--line2)}
+.v{display:inline-block;min-width:44px;text-align:center;border-radius:8px;padding:2px 8px;font-size:17px;background:rgba(255,248,235,.06);color:var(--ink2)}
+.v.g{background:rgba(56,201,148,.14);color:var(--jade)}.v.w{background:rgba(226,112,105,.15);color:var(--red)}.v.a{background:rgba(216,174,96,.16);color:var(--gold2)}
+.ok{color:var(--jade)}.warn{color:var(--red)}
+.diff{margin-top:14px;border:1px dashed rgba(226,112,105,.45);border-radius:12px;padding:12px 14px;font-size:18px;color:var(--ink2);background:rgba(226,112,105,.05)}
+.diff b{color:var(--gold2)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m{background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:12px 14px}
+.m .l{color:var(--muted);font-size:15px}
+.m .n{font-size:30px;color:var(--gold2);margin-top:2px}
+.m .n i{font-style:normal;color:var(--muted);font-size:20px;margin:0 6px}
+.bar{height:10px;border-radius:9px;background:rgba(255,248,235,.07);margin-top:8px;overflow:hidden}
+.bar s{display:block;height:100%;background:linear-gradient(90deg,#9e7329,#f2d291);text-decoration:none}
+.report{margin-top:14px;background:var(--panel2);border-left:3px solid var(--gold);border-radius:10px;padding:12px 16px;font-size:18px;color:var(--ink2)}
+.report b{color:var(--ink)}
+.loop{margin-top:22px;display:grid;grid-template-columns:auto repeat(4,1fr);gap:14px;align-items:stretch}
+.loop .lead{display:flex;align-items:center;color:var(--gold);font-size:17px;padding-right:6px;writing-mode:horizontal-tb}
+.loop .s{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;position:relative}
+.loop .s:not(:last-child):after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:18px}
+.loop .s small{display:block;color:var(--muted);font-size:15px}
+.loop .s b{display:block;font-size:20px;margin-top:3px}
+.loop .s.end{border-color:rgba(56,201,148,.4)}.loop .s.end b{color:var(--jade)}
+.foot{position:absolute;right:40px;bottom:22px;color:var(--muted);font-size:14px}
+</style></head><body>
+<header>
+ <div><div class="kicker mono">BLIND EVAL PIPELINE · T2V</div><h1 class="serif">双盲打分与一致率汇总管线</h1></div>
+ <div><span class="tag mono">GSB / Rubric / 二值</span><span class="tag jade mono">汇总 半天 → 1h</span></div>
+</header>
+<section class="flow">
+ <div class="step"><div class="num mono">01</div><b>样本入池</b><span>800 条分层集<br>黄金 500 · 边缘 200 · 风险 100</span></div>
+ <div class="step"><div class="num mono">02</div><b>匿名打乱</b><span>去水印 · 统一规格<br>随机编号与左右位置</span></div>
+ <div class="step"><div class="num mono">03</div><b>三人独立盲评</b><span>同屏直录打分<br>揭盲前互不可见</span></div>
+ <div class="step hot"><div class="num mono">04</div><b>一致率计算</b><span>自动比对三人结果<br>标出分歧 DiffCase</span></div>
+ <div class="step"><div class="num mono">05</div><b>拟合与出表</b><span>依标尺裁定分歧<br>结论前置自动出报告</span></div>
+</section>
+<section class="grid">
+ <div class="card">
+  <h2>盲评录入与一致性比对<small class="mono">揭盲前 · 示例数据</small></h2>
+  <table>
+   <tr><th>样本</th><th>维度</th><th>甲</th><th>乙</th><th>丙</th><th>状态</th></tr>
+   <tr><td class="mono">黄金集 #0231</td><td>GSB 双盲对比</td><td><span class="v g">A</span></td><td><span class="v g">A</span></td><td><span class="v">Same</span></td><td class="ok">多数票 · A 胜</td></tr>
+   <tr><td class="mono">黄金集 #0187</td><td>时序统一</td><td><span class="v a">4</span></td><td><span class="v a">4</span></td><td><span class="v a">4</span></td><td class="ok">一致</td></tr>
+   <tr><td class="mono">风险集 #0045</td><td>内容安全</td><td><span class="v g">通过</span></td><td><span class="v g">通过</span></td><td><span class="v g">通过</span></td><td class="ok">一致</td></tr>
+   <tr><td class="mono">边缘集 #0112</td><td>文频一致</td><td><span class="v a">4</span></td><td><span class="v w">2</span></td><td><span class="v a">3</span></td><td class="warn">分歧 → 拟合池</td></tr>
+  </table>
+  <div class="diff"><b>DiffCase #0112 拟合：</b>追、踢动作已完成，但球未飞向球门，依标尺记 3 分；乙的跑动姿态扣分归入“空间运动”，同一问题不跨维重复扣分，并写入评分细则。</div>
+ </div>
+ <div class="card">
+  <h2>汇总看板<small class="mono">自动生成</small></h2>
+  <div class="metrics">
+   <div class="m"><div class="l">报告结论置信度</div><div class="n mono">75%<i>→</i>95%</div><div class="bar"><s style="width:95%"></s></div></div>
+   <div class="m"><div class="l">单次评测汇总</div><div class="n mono">半天<i>→</i>1h</div><div class="bar"><s style="width:22%"></s></div></div>
+   <div class="m"><div class="l">收表合并耗时</div><div class="n mono">1.5h<i>→</i>0</div><div class="l" style="margin-top:6px">同屏直录，免收表</div></div>
+   <div class="m"><div class="l">防偏校验 · 左选率</div><div class="n mono">49.6%</div><div class="l" style="margin-top:6px">无位置惯性，对调复评一致</div></div>
+  </div>
+  <div class="report"><b>报告预览 · 结论前置：</b>候选版本 GSB +25%，时序统一提升明显；空间运动新增 3 条手部 P0，建议补近景数据后发布。</div>
+ </div>
+</section>
+<section class="loop">
+ <div class="lead mono">DIFF<br>LOOP</div>
+ <div class="s"><small>01 分歧检出</small><b>三人打分 4 / 2 / 3</b></div>
+ <div class="s"><small>02 根因拆解</small><b>口径未隔离 · 跨维重扣</b></div>
+ <div class="s"><small>03 规则沉淀</small><b>新增隔离条款 · 单问题单扣</b></div>
+ <div class="s end"><small>04 团队校准</small><b>3 名成员 76% → 91%</b></div>
+</section>
+<div class="foot mono">累计交付评测报告 80 份 · 样本与票型为脱敏示例</div>
+</body></html>
