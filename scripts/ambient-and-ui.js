@@ -115,7 +115,7 @@
     document.querySelectorAll('section[id]').forEach(function checkSec(sec) {
       if (sec.offsetTop <= triggerLine) { currentId = sec.id; }
     });
-    document.querySelectorAll('.primary-nav .nav-item').forEach(function updateNav(link) {
+    document.querySelectorAll('.primary-nav .nav-item, .editorial-rail--left .rail-dot').forEach(function updateNav(link) {
       link.classList.toggle('is-active', link.getAttribute('href') === '#' + currentId);
     });
   }

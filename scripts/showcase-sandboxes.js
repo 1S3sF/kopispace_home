@@ -10,9 +10,9 @@
   }
 
   const MAX_RADAR_SCORE = 5;
-  const RADAR_CENTER_X = 130;
-  const RADAR_CENTER_Y = 116;
-  const RADAR_MAX_RADIUS = 54;
+  const RADAR_CENTER_X = 128;
+  const RADAR_CENTER_Y = 98;
+  const RADAR_MAX_RADIUS = 50;
   const FULL_CIRCLE_RAD = Math.PI * 2;
   const TOP_ANGLE_OFFSET = -Math.PI / 2;
   const R2V_STAGE_TOTAL = 3;

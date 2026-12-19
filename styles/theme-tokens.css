@@ -1,29 +1,31 @@
 /* ============================================================
    KopiSpace Black-Gold Editorial Design System — Theme Tokens
-   Default: Obsidian Black & Brushed Champagne Gold (dark)
-   Alternate: Warm Ivory & Antique Gold (light)
+   Open Canvas + Full-Bleed Architecture (v2.1 Wide Editorial)
    ============================================================ */
 
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
   --bg: #090807;
-  --bg-elevated: #100e0c;
+  --bg-alt: #0f0d0b;
+  --bg-elevated: #14120f;
+  --bg-grid-line: rgba(216, 174, 96, 0.045);
   --bg-glow:
-    radial-gradient(circle at 14% 4%, rgba(216, 174, 96, 0.12), transparent 42%),
-    radial-gradient(circle at 86% 16%, rgba(216, 174, 96, 0.07), transparent 38%),
-    radial-gradient(circle at 50% 92%, rgba(56, 201, 148, 0.04), transparent 44%);
-  --header: rgba(11, 10, 8, 0.84);
-  --section: rgba(18, 16, 13, 0.86);
-  --panel: rgba(23, 20, 17, 0.95);
-  --panel-strong: #1d1915;
+    radial-gradient(circle at 8% 12%, rgba(216, 174, 96, 0.11), transparent 38%),
+    radial-gradient(circle at 92% 24%, rgba(216, 174, 96, 0.08), transparent 36%),
+    radial-gradient(circle at 12% 68%, rgba(216, 174, 96, 0.06), transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(56, 201, 148, 0.045), transparent 38%);
+  --header: rgba(11, 10, 8, 0.86);
+  --section: rgba(17, 15, 12, 0.78);
+  --panel: rgba(22, 19, 16, 0.94);
+  --panel-strong: #1b1713;
   --panel-muted: rgba(255, 248, 235, 0.035);
-  --soft: rgba(216, 174, 96, 0.085);
+  --soft: rgba(216, 174, 96, 0.09);
   --soft-strong: rgba(216, 174, 96, 0.17);
 
   --ink: #f5efe6;
-  --ink-secondary: #cbbba6;
-  --muted: #8e8273;
+  --ink-secondary: #cdc0ae;
+  --muted: #938676;
 
   --accent: #d8ae60;
   --accent-bright: #f2d291;
@@ -39,38 +41,42 @@
   --danger-soft: rgba(226, 112, 105, 0.12);
   --danger-line: rgba(226, 112, 105, 0.28);
 
-  --line: rgba(216, 174, 96, 0.16);
+  --line: rgba(216, 174, 96, 0.17);
   --line-subtle: rgba(255, 245, 228, 0.08);
   --line-strong: rgba(242, 210, 145, 0.44);
 
-  --shadow-sm: 0 8px 24px -14px rgba(0, 0, 0, 0.8);
-  --shadow-md: 0 20px 48px -22px rgba(0, 0, 0, 0.9);
+  --shadow-sm: 0 10px 26px -16px rgba(0, 0, 0, 0.78);
+  --shadow-md: 0 22px 50px -24px rgba(0, 0, 0, 0.88);
   --shadow-glow: 0 10px 32px -12px rgba(216, 174, 96, 0.3);
-  --backdrop-veil: rgba(5, 4, 3, 0.72);
+  --backdrop-veil: rgba(5, 4, 3, 0.74);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #faf7f1;
-  --bg-elevated: #f3ede2;
+  --bg: #f8f4ec;
+  --bg-alt: #f1ebe0;
+  --bg-elevated: #ebe3d5;
+  --bg-grid-line: rgba(156, 109, 30, 0.06);
   --bg-glow:
-    radial-gradient(circle at 14% 4%, rgba(176, 126, 40, 0.11), transparent 44%),
-    radial-gradient(circle at 86% 16%, rgba(176, 126, 40, 0.07), transparent 40%);
-  --header: rgba(250, 247, 241, 0.88);
-  --section: rgba(255, 253, 248, 0.92);
-  --panel: rgba(255, 255, 255, 0.97);
+    radial-gradient(circle at 8% 10%, rgba(184, 132, 44, 0.13), transparent 38%),
+    radial-gradient(circle at 92% 22%, rgba(184, 132, 44, 0.1), transparent 38%),
+    radial-gradient(circle at 10% 72%, rgba(184, 132, 44, 0.08), transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(19, 130, 91, 0.06), transparent 38%);
+  --header: rgba(248, 244, 236, 0.88);
+  --section: rgba(255, 252, 246, 0.86);
+  --panel: rgba(255, 254, 250, 0.96);
   --panel-strong: #ffffff;
-  --panel-muted: rgba(36, 28, 18, 0.035);
-  --soft: rgba(162, 113, 30, 0.08);
-  --soft-strong: rgba(162, 113, 30, 0.15);
+  --panel-muted: rgba(36, 28, 18, 0.04);
+  --soft: rgba(162, 113, 30, 0.09);
+  --soft-strong: rgba(162, 113, 30, 0.16);
 
   --ink: #1e1914;
-  --ink-secondary: #4e4439;
-  --muted: #7d7163;
+  --ink-secondary: #4a4035;
+  --muted: #786c5e;
 
   --accent: #9c6d1e;
   --accent-bright: #b68229;
-  --accent-deep: #755012;
+  --accent-deep: #724d10;
   --accent-contrast: #fffdf8;
   --accent-gradient: linear-gradient(135deg, #c59138 0%, #9c6d1e 55%, #7d5513 100%);
 
@@ -82,18 +88,18 @@
   --danger-soft: rgba(192, 70, 63, 0.09);
   --danger-line: rgba(192, 70, 63, 0.24);
 
-  --line: rgba(145, 104, 38, 0.17);
-  --line-subtle: rgba(36, 28, 18, 0.08);
-  --line-strong: rgba(156, 109, 30, 0.45);
+  --line: rgba(145, 104, 38, 0.19);
+  --line-subtle: rgba(36, 28, 18, 0.085);
+  --line-strong: rgba(156, 109, 30, 0.46);
 
-  --shadow-sm: 0 8px 20px -14px rgba(42, 30, 14, 0.14);
+  --shadow-sm: 0 8px 22px -14px rgba(42, 30, 14, 0.14);
   --shadow-md: 0 20px 44px -22px rgba(42, 30, 14, 0.2);
-  --shadow-glow: 0 10px 28px -12px rgba(156, 109, 30, 0.22);
+  --shadow-glow: 0 10px 28px -12px rgba(156, 109, 30, 0.24);
   --backdrop-veil: rgba(24, 19, 13, 0.48);
 }
 
 /* ============================================================
-   Base Reset & Editorial Typography
+   Base Reset, Subtle Studio Grid Texture & Typography
    ============================================================ */
 *,
 *::before,
@@ -106,19 +112,24 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 76px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
+  position: relative;
   min-height: 100vh;
   font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   color: var(--ink);
   background-color: var(--bg);
-  background-image: var(--bg-glow);
-  background-attachment: fixed;
+  background-image:
+    var(--bg-glow),
+    linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 96px 96px, 96px 96px;
+  background-attachment: fixed, fixed, fixed, fixed, scroll, scroll;
   line-height: 1.7;
   overflow-x: hidden;
   transition: background-color 0.28s ease, color 0.28s ease;
@@ -169,21 +180,150 @@ ol {
 }
 
 /* ============================================================
-   Shared Primitives (Badges, Buttons, Eyebrows, Reveal)
+   Open Editorial Canvas Containers & Decorative Ornaments
    ============================================================ */
-.page-track {
+.page-canvas {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1180px;
+}
+
+.section-band {
+  position: relative;
+  width: 100%;
+  padding: 76px 0;
+  border-bottom: 1px solid var(--line-subtle);
+  overflow: hidden;
+}
+
+.section-band--alt {
+  background: linear-gradient(180deg, var(--bg-alt) 0%, transparent 100%);
+}
+
+/* Subtle Brushed-Gold Corner Viewfinder & Orbital Watermarks in Outer Margins */
+.section-band::before,
+.section-band::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1px dashed var(--line);
+  opacity: 0.55;
+}
+
+.section-band::before {
+  width: 340px;
+  height: 340px;
+  top: -120px;
+  right: -110px;
+}
+
+.section-band::after {
+  width: 260px;
+  height: 260px;
+  bottom: -110px;
+  left: -90px;
+}
+
+.track-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 0 24px 72px;
+  padding: 0 44px;
 }
 
-.section-block {
-  padding: 76px 0 12px;
+/* Wide-Screen Cinema Viewfinder Telemetry Side Rails (fills left/right gutters on >= 1500px) */
+.editorial-rail {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
 }
 
+.editorial-rail--left {
+  left: 20px;
+}
+
+.editorial-rail--right {
+  right: 20px;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+@media (min-width: 1520px) {
+  .editorial-rail {
+    display: flex;
+  }
+}
+
+.rail-line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(180deg, transparent, var(--line-strong), transparent);
+}
+
+.rail-dot {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--muted);
+  border: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.rail-dot:hover,
+.rail-dot.is-active {
+  color: var(--accent-bright);
+  border-color: var(--line-strong);
+  background: var(--soft);
+}
+
+[data-theme="light"] .rail-dot:hover,
+[data-theme="light"] .rail-dot.is-active {
+  color: var(--accent-deep);
+}
+
+.rail-vertical-tag {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rail-ticks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+}
+
+.rail-ticks span {
+  display: block;
+  height: 1px;
+  width: 10px;
+  background: var(--line-strong);
+}
+
+.rail-ticks span:nth-child(odd) {
+  width: 18px;
+}
+
+/* ============================================================
+   Shared Primitives (Badges, Buttons, Eyebrows, Reveal)
+   ============================================================ */
 .section-eyebrow {
   display: flex;
   align-items: center;
@@ -200,12 +340,12 @@ ol {
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--line-strong) 0%, var(--line) 65%, transparent 100%);
+  background: linear-gradient(90deg, var(--line-strong) 0%, var(--line) 72%, transparent 100%);
 }
 
 .section-eyebrow-spark {
   color: var(--accent-bright);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
 }
 
 .section-heading-row {
@@ -214,11 +354,11 @@ ol {
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  margin-bottom: 28px;
+  margin-bottom: 34px;
 }
 
 .section-title {
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-size: clamp(1.85rem, 2.8vw, 2.5rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -229,7 +369,7 @@ ol {
   margin-top: 8px;
   font-size: 0.96rem;
   color: var(--muted);
-  max-width: 680px;
+  max-width: 740px;
 }
 
 .badge-row {
@@ -267,12 +407,6 @@ ol {
   color: var(--ink-secondary);
 }
 
-.pill-badge--danger {
-  background: var(--danger-soft);
-  border-color: var(--danger-line);
-  color: var(--danger);
-}
-
 .btn-gold {
   display: inline-flex;
   align-items: center;
@@ -285,7 +419,7 @@ ol {
   color: var(--accent-contrast);
   background: var(--accent-gradient);
   box-shadow: var(--shadow-glow);
-  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .btn-gold:hover {
@@ -336,7 +470,6 @@ ol {
   transform: translateX(2px);
 }
 
-/* Ambient Canvas & Motion Pause State */
 #goldDustCanvas {
   position: fixed;
   inset: 0;
@@ -344,7 +477,7 @@ ol {
   height: 100%;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.72;
+  opacity: 0.78;
   transition: opacity 0.35s ease;
 }
 
@@ -372,12 +505,12 @@ html[data-motion-all="off"] *::after {
   transition-duration: 0.01ms !important;
 }
 
-@media (max-width: 640px) {
-  .page-track {
-    padding: 0 16px 56px;
+@media (max-width: 760px) {
+  .track-inner {
+    padding: 0 18px;
   }
 
-  .section-block {
-    padding: 52px 0 8px;
+  .section-band {
+    padding: 52px 0;
   }
 }
