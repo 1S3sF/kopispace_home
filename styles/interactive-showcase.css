@@ -761,16 +761,42 @@ body.is-locked .kopi-assistant {
 .kopi-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 14px;
+  gap: 10px;
+  padding: 6px 15px 6px 6px;
   border-radius: 999px;
   background: var(--panel-strong);
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-md);
   font-size: 0.8rem;
-  font-weight: 650;
+  font-weight: 660;
   color: var(--ink);
   transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.kopi-avatar-wrap {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.kopi-avatar-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--accent);
+}
+
+.kopi-avatar-dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--secondary);
+  border: 1.5px solid var(--panel-strong);
 }
 
 .kopi-trigger:hover {
