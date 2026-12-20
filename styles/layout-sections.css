@@ -755,7 +755,7 @@
 .connect-stage {
   position: relative;
   width: 100%;
-  min-height: 490px;
+  min-height: 400px;
   display: flex;
   align-items: center;
 }
@@ -770,23 +770,23 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 80% 32%;
-  opacity: 0.94;
+  object-position: 75% center;
+  opacity: 0.86;
 }
 
 [data-theme="light"] .connect-bg img {
-  opacity: 0.9;
-  filter: contrast(0.98) saturate(0.95);
+  opacity: 0.78;
+  filter: sepia(0.18) brightness(1.08) contrast(0.95);
 }
 
 .connect-veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #090807 0%, rgba(9, 8, 7, 0.95) 42%, rgba(9, 8, 7, 0.52) 58%, rgba(9, 8, 7, 0.08) 84%, rgba(9, 8, 7, 0.04) 100%);
+  background: linear-gradient(90deg, #090807 0%, rgba(9, 8, 7, 0.92) 44%, rgba(9, 8, 7, 0.35) 100%);
 }
 
 [data-theme="light"] .connect-veil {
-  background: linear-gradient(90deg, #f8f4ec 0%, rgba(248, 244, 236, 0.96) 44%, rgba(248, 244, 236, 0.64) 60%, rgba(248, 244, 236, 0.12) 86%, rgba(248, 244, 236, 0.04) 100%);
+  background: linear-gradient(90deg, #f8f4ec 0%, rgba(248, 244, 236, 0.94) 48%, rgba(248, 244, 236, 0.32) 100%);
 }
 
 .connect-inner {
