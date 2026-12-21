@@ -25,8 +25,8 @@
   </script>
 
   <link rel="stylesheet" href="styles/theme-tokens.css?v=2.8" />
-  <link rel="stylesheet" href="styles/layout-sections.css?v=2.8" />
-  <link rel="stylesheet" href="styles/interactive-showcase.css?v=2.8" />
+  <link rel="stylesheet" href="styles/layout-sections.css?v=2.10" />
+  <link rel="stylesheet" href="styles/interactive-showcase.css?v=2.10" />
 </head>
 <body>
   <!-- 黑金微粒环境氛围层：金色微尘、暖光余烬与鼠标光晕（支持随时暂停） -->
@@ -37,12 +37,10 @@
     <span class="rail-line" aria-hidden="true"></span>
     <a class="rail-dot is-active" href="#identity" title="关于 KopiSpace">00</a>
     <a class="rail-dot" href="#world" title="01 初雪红树谷 3D个站">01</a>
-    <a class="rail-dot" href="#projects" title="02 核心项目成果">02</a>
-    <a class="rail-dot" href="#work" title="03 经历与成长">03</a>
-    <a class="rail-dot" href="#writing" title="04 方法论三部曲">04</a>
-    <a class="rail-dot" href="#focus" title="05 核心能力矩阵">05</a>
-    <a class="rail-dot" href="#contact" title="06 联系与邮箱">06</a>
-    <a class="rail-dot" href="#labs" title="07 在线作品实验室">07</a>
+    <a class="rail-dot" href="#projects" title="02 成果与经历">02</a>
+    <a class="rail-dot" href="#writing" title="03 方法与能力">03</a>
+    <a class="rail-dot" href="#contact" title="04 联系与邮箱">04</a>
+    <a class="rail-dot" href="#labs" title="05 在线作品实验室">05</a>
     <span class="rail-line" aria-hidden="true"></span>
   </aside>
 
@@ -74,10 +72,8 @@
       <nav class="primary-nav" aria-label="主导航">
         <a class="nav-item is-active" href="#identity">关于</a>
         <a class="nav-item" href="#world">3D个站</a>
-        <a class="nav-item" href="#projects">项目成果</a>
-        <a class="nav-item" href="#work">经历</a>
-        <a class="nav-item" href="#writing">方法论</a>
-        <a class="nav-item" href="#focus">能力</a>
+        <a class="nav-item" href="#projects">成果与经历</a>
+        <a class="nav-item" href="#writing">方法与能力</a>
         <a class="nav-item" href="#contact">联系</a>
         <a class="nav-item" href="#labs">在线作品</a>
       </nav>
@@ -140,33 +136,6 @@
           </div>
         </div>
       </div>
-
-      <!-- 全宽三角色视角切换带 -->
-      <div class="role-ribbon-outer">
-        <div class="role-switcher-bar">
-          <div class="role-tabs" role="tablist" aria-label="核心角色视角">
-            <button type="button" class="role-tab is-active" role="tab" aria-selected="true" data-hero-role="0">
-              <span>◈ R2V 数据项目负责人</span>
-            </button>
-            <button type="button" class="role-tab" role="tab" aria-selected="false" data-hero-role="1">
-              <span>⚖ T2V 模型评测负责人</span>
-            </button>
-            <button type="button" class="role-tab" role="tab" aria-selected="false" data-hero-role="2">
-              <span>⌘ 工具自研与影像创作者</span>
-            </button>
-          </div>
-          <button id="heroMotionToggleBtn" class="icon-square-btn mono" type="button" title="暂停或恢复页面微动效" aria-label="切换页面动效">
-            ⏸
-          </button>
-        </div>
-      </div>
-
-      <div class="role-detail-outer">
-        <div class="role-detail-strip">
-          <p id="roleDetailSummary" class="role-detail-summary"></p>
-          <div id="roleDetailMetrics" class="role-detail-metrics"></div>
-        </div>
-      </div>
     </section>
 
     <!-- ==================== 01 / 3D 个人空间双栏影院展映 (#world) ==================== -->
@@ -184,7 +153,6 @@
           </div>
           <div class="badge-row">
             <span class="pill-badge mono">Three.js 实时渲染</span>
-            <span class="pill-badge pill-badge--jade mono">Online · kopispace.com/snow_valley</span>
           </div>
         </div>
 
@@ -227,18 +195,17 @@
       </div>
     </section>
 
-    <!-- ==================== 02 / 开放画布核心项目聚光灯 (#projects) ==================== -->
+    <!-- ==================== 02 / 成果与经历（核心项目成果 + 成长时间轴） (#projects) ==================== -->
     <section id="projects" class="section-band section-band--alt reveal-block">
       <div class="track-inner">
         <div class="section-eyebrow mono">
-          <span>02 / CORE PROJECT SPOTLIGHTS</span>
+          <span>02 / PROJECTS &amp; EXPERIENCE</span>
           <span class="section-eyebrow-spark" aria-hidden="true">✦</span>
         </div>
 
         <div class="section-heading-row">
           <div>
             <h2 class="section-title serif-display">多模态数据构建、模型评测与工具提效成果</h2>
-            <p class="section-subtitle">开放式章节排版结合交互式实战沙盒，可直接点选体验数据解耦、VLM 预标精修、五维雷达盲测与零脑补 Caption 标尺。</p>
           </div>
         </div>
 
@@ -248,7 +215,10 @@
             <div class="spotlight-top-bar">
               <div class="spotlight-header" style="max-width:860px;">
                 <div class="subcard-kicker mono">SPOTLIGHT 01 · R2V 数据项目负责人（2026.01 - 2026.11）</div>
-                <h3 class="spotlight-title serif-display">R2V Multimodal Data Engine</h3>
+                <div class="spotlight-title-wrap">
+                  <h3 class="spotlight-title serif-display">R2V 多模态数据构建引擎</h3>
+                  <span class="spotlight-title-en mono">R2V MULTIMODAL DATA ENGINE</span>
+                </div>
                 <p class="spotlight-sub">破除参考图取自首帧的“照抄画面”退化，统筹清洗、解耦、预标到四级质检全链路量产。</p>
                 <div class="badge-row">
                   <span class="pill-badge pill-badge--jade mono">5个月交付 ~50,000 条</span>
@@ -261,22 +231,45 @@
               <button type="button" class="text-action-link" data-open-case="r2v-engine">查看完整项目案例与职责拆解 ↗</button>
             </div>
 
-            <div class="sandbox-shell">
-              <div class="sandbox-tabs" role="tablist" aria-label="R2V 数据生产三核心环节">
-                <button type="button" class="sandbox-tab is-active" data-r2v-stage="0">01 四种数据解耦工艺</button>
-                <button type="button" class="sandbox-tab" data-r2v-stage="1">02 VLM 预标 vs 人工精修</button>
-                <button type="button" class="sandbox-tab" data-r2v-stage="2">03 四级质检与通过率爬坡</button>
+            <div class="sandbox-shell sandbox-shell--split">
+              <div class="sandbox-side-nav" role="tablist" aria-orientation="vertical" aria-label="R2V 数据生产三核心环节">
+                <button type="button" class="sandbox-side-tab is-active" role="tab" aria-selected="true" data-r2v-stage="0">
+                  <div class="sandbox-side-top">
+                    <span class="sandbox-side-num mono">01</span>
+                    <span class="sandbox-side-arrow mono" aria-hidden="true">→</span>
+                  </div>
+                  <div class="sandbox-side-name">四种数据解耦工艺</div>
+                  <div class="sandbox-side-hint">跨镜抽帧 · 抠图换底 · 视角重绘 · 运镜配对</div>
+                </button>
+                <button type="button" class="sandbox-side-tab" role="tab" aria-selected="false" data-r2v-stage="1">
+                  <div class="sandbox-side-top">
+                    <span class="sandbox-side-num mono">02</span>
+                    <span class="sandbox-side-arrow mono" aria-hidden="true">→</span>
+                  </div>
+                  <div class="sandbox-side-name">VLM 预标 vs 人工精修</div>
+                  <div class="sandbox-side-hint">图号显式绑定 · 2 分钟精修闭环</div>
+                </button>
+                <button type="button" class="sandbox-side-tab" role="tab" aria-selected="false" data-r2v-stage="2">
+                  <div class="sandbox-side-top">
+                    <span class="sandbox-side-num mono">03</span>
+                    <span class="sandbox-side-arrow mono" aria-hidden="true">→</span>
+                  </div>
+                  <div class="sandbox-side-name">四级质检与通过率爬坡</div>
+                  <div class="sandbox-side-hint">43% → 89% · Golden Set 与 4 套 SOP</div>
+                </button>
               </div>
-              <div class="sandbox-statusbar mono">
-                <span>&gt;_ 交互式数据生产沙盒（脱敏公开教学样例）</span>
-                <span>主体 · 运镜 · 场景风格 · 画面时序 · 空间运动</span>
-              </div>
-              <div id="r2vSandboxBody" class="sandbox-body"></div>
-              <div class="sandbox-controls">
-                <div id="r2vSampleChips" class="sample-chip-group"></div>
-                <div class="badge-row">
-                  <button id="r2vResetBtn" type="button" class="btn-outline" style="padding:7px 14px;font-size:0.82rem;">↺ 重置</button>
-                  <button id="r2vNextBtn" type="button" class="btn-gold" style="padding:7px 16px;font-size:0.82rem;">▷ 推进一步</button>
+              <div class="sandbox-main-pane">
+                <div class="sandbox-statusbar mono">
+                  <span>&gt;_ 交互式数据生产沙盒（脱敏公开教学样例）</span>
+                  <span>主体 · 运镜 · 场景风格 · 画面时序 · 空间运动</span>
+                </div>
+                <div id="r2vSandboxBody" class="sandbox-body"></div>
+                <div class="sandbox-controls">
+                  <div id="r2vSampleChips" class="sample-chip-group"></div>
+                  <div class="badge-row">
+                    <button id="r2vResetBtn" type="button" class="btn-outline" style="padding:7px 14px;font-size:0.82rem;">↺ 重置</button>
+                    <button id="r2vNextBtn" type="button" class="btn-gold" style="padding:7px 16px;font-size:0.82rem;">▷ 推进一步</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -288,7 +281,10 @@
               <div class="spotlight-narrative">
                 <div class="spotlight-header">
                   <div class="subcard-kicker mono">SPOTLIGHT 02 · T2V 评测组长 → 项目负责人（2025.07 - 2025.12）</div>
-                  <h3 class="spotlight-title serif-display">T2V Evaluation &amp; 800-Item Benchmark</h3>
+                  <div class="spotlight-title-wrap">
+                    <h3 class="spotlight-title serif-display">T2V 模型评测与<br />800 条分层基准</h3>
+                    <span class="spotlight-title-en mono">T2V EVALUATION &amp; 800-ITEM BENCHMARK</span>
+                  </div>
                   <p class="spotlight-sub">把主观观感转化为可观测现象标尺，让评测结论真正支撑版本迭代与上线决策。</p>
                   <p class="spotlight-desc">
                     覆盖 4 大核心场景与 15 个细分维度（黄金集 500 条校准对比、边缘集 200 条探底能力边界、风险集 100 条严卡安全合规）。按目标灵活采用 GSB、Rubric 与二值判断，执行双盲交叉与 DiffCase 分歧拟合；两周内帮助 3 名组员准确率由 76% 提至 91%。
@@ -377,7 +373,10 @@
               <div class="spotlight-narrative">
                 <div class="spotlight-header">
                   <div class="subcard-kicker mono">SPOTLIGHT 03 · T2V 多模态视频清洗与精标（2024.06 - 2025.06）</div>
-                  <h3 class="spotlight-title serif-display">Visual Grammar &amp; Caption Craft</h3>
+                  <div class="spotlight-title-wrap">
+                    <h3 class="spotlight-title serif-display">影像镜头语言与零脑补精标</h3>
+                    <span class="spotlight-title-en mono">VISUAL GRAMMAR &amp; CAPTION CRAFT</span>
+                  </div>
                   <p class="spotlight-sub">以摄影专业功底定义运镜与景别边界，交付零脑补、高对齐的 SFT 视频语料。</p>
                   <p class="spotlight-desc">
                     从源头拦截低清、抖动、水印、硬切与侵权违规素材；围绕题材、构图、光线、景别及推拉摇移跟环绕建立多维标签体系，用“先看错例、再读规则、当日复盘”带教法助力 3 名新人首周通过率达 90%。
@@ -453,73 +452,67 @@
             </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- ==================== 03 / 开放式经历与成长时间轴 (#work) ==================== -->
-    <section id="work" class="section-band reveal-block">
-      <div class="track-inner">
-        <div class="section-eyebrow mono">
-          <span>03 / EXPERIENCE &amp; GROWTH</span>
-          <span class="section-eyebrow-spark" aria-hidden="true">✦</span>
-        </div>
-
-        <div class="section-heading-row">
-          <div>
-            <h2 class="section-title serif-display">经历与成长</h2>
-            <p class="section-subtitle">从一线多模态精标知晓“好数据长什么样”，到带队评测定位“模型短板在哪”，再到统筹 R2V 数据工程从源头闭环模型效果。</p>
-          </div>
-        </div>
-
-        <div class="timeline-open-list">
-          <div class="timeline-row">
-            <div class="timeline-date mono">2026.01 - 2026.11</div>
-            <div class="timeline-org serif-display">R2V 数据工程</div>
-            <div class="timeline-role-wrap">
-              <div class="timeline-role">AI 训练师（R2V 数据项目负责人）</div>
-              <div class="timeline-note">统筹清洗 Pipeline、四种解耦、VLM 预标与四级质检；5 个月交付约 5 万条成对数据，通过率 43%→89%。</div>
+        <!-- 合并入 02 的经历与成长时间轴 -->
+        <div id="work" class="merged-subblock">
+          <div class="section-heading-row">
+            <div>
+              <div class="subcard-kicker mono" style="margin-bottom:8px;">EXPERIENCE &amp; GROWTH</div>
+              <h2 class="section-title serif-display">经历与成长</h2>
+              <p class="section-subtitle">从一线多模态精标知晓“好数据长什么样”，到带队评测定位“模型短板在哪”，再到统筹 R2V 数据工程从源头闭环模型效果。</p>
             </div>
-            <div class="timeline-emblem mono" aria-hidden="true">R2V</div>
           </div>
 
-          <div class="timeline-row">
-            <div class="timeline-date mono">2025.07 - 2025.12</div>
-            <div class="timeline-org serif-display">T2V 模型评测</div>
-            <div class="timeline-role-wrap">
-              <div class="timeline-role">T2V 评测组长 → 晋升 T2V 项目负责人</div>
-              <div class="timeline-note">带领 12 人小组构建 800 条分层 Benchmark，交付 80 份报告，置信度 75%→95%，评测汇总提效至 1 小时。</div>
+          <div class="timeline-open-list">
+            <div class="timeline-row">
+              <div class="timeline-date mono">2026.01 - 2026.11</div>
+              <div class="timeline-org serif-display">R2V 数据工程</div>
+              <div class="timeline-role-wrap">
+                <div class="timeline-role">AI 训练师（R2V 数据项目负责人）</div>
+                <div class="timeline-note">统筹清洗 Pipeline、四种解耦、VLM 预标与四级质检；5 个月交付约 5 万条成对数据，通过率 43%→89%。</div>
+              </div>
+              <div class="timeline-emblem mono" aria-hidden="true">R2V</div>
             </div>
-            <div class="timeline-emblem mono" aria-hidden="true">EVAL</div>
-          </div>
 
-          <div class="timeline-row">
-            <div class="timeline-date mono">2024.06 - 2025.06</div>
-            <div class="timeline-org serif-display">T2V 视频语料精标</div>
-            <div class="timeline-role-wrap">
-              <div class="timeline-role">多模态数据标注员（清洗打标 · Caption 精修 · 带教）</div>
-              <div class="timeline-note">筛选原片 8,000+ 条、交付 5,000+ Caption，连续 3 月抽检 93%+；沉淀 92 条错例，新人达标由 5 天缩至 2–3 天。</div>
+            <div class="timeline-row">
+              <div class="timeline-date mono">2025.07 - 2025.12</div>
+              <div class="timeline-org serif-display">T2V 模型评测</div>
+              <div class="timeline-role-wrap">
+                <div class="timeline-role">T2V 评测组长 → 晋升 T2V 项目负责人</div>
+                <div class="timeline-note">带领 12 人小组构建 800 条分层 Benchmark，交付 80 份报告，置信度 75%→95%，评测汇总提效至 1 小时。</div>
+              </div>
+              <div class="timeline-emblem mono" aria-hidden="true">EVAL</div>
             </div>
-            <div class="timeline-emblem mono" aria-hidden="true">SFT</div>
-          </div>
 
-          <div class="timeline-row">
-            <div class="timeline-date mono">影像审美基底</div>
-            <div class="timeline-org serif-display">摄影社社长 &amp; 视觉工具实践</div>
-            <div class="timeline-role-wrap">
-              <div class="timeline-role">构图 · 光影 · 景别 · 镜头运动标准化转化</div>
-              <div class="timeline-note">熟悉 PR、AE、Blender 等影像与三维工具，擅长将主观审美拆解为标注员与评测员低分歧的执行准则。</div>
+            <div class="timeline-row">
+              <div class="timeline-date mono">2024.06 - 2025.06</div>
+              <div class="timeline-org serif-display">T2V 视频语料精标</div>
+              <div class="timeline-role-wrap">
+                <div class="timeline-role">多模态数据标注员（清洗打标 · Caption 精修 · 带教）</div>
+                <div class="timeline-note">筛选原片 8,000+ 条、交付 5,000+ Caption，连续 3 月抽检 93%+；沉淀 92 条错例，新人达标由 5 天缩至 2–3 天。</div>
+              </div>
+              <div class="timeline-emblem mono" aria-hidden="true">SFT</div>
             </div>
-            <div class="timeline-emblem mono" aria-hidden="true">LENS</div>
+
+            <div class="timeline-row">
+              <div class="timeline-date mono">影像审美基底</div>
+              <div class="timeline-org serif-display">摄影社社长 &amp; 视觉工具实践</div>
+              <div class="timeline-role-wrap">
+                <div class="timeline-role">构图 · 光影 · 景别 · 镜头运动标准化转化</div>
+                <div class="timeline-note">熟悉 PR、AE、Blender 等影像与三维工具，擅长将主观审美拆解为标注员与评测员低分歧的执行准则。</div>
+              </div>
+              <div class="timeline-emblem mono" aria-hidden="true">LENS</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 04 / 方法论沉淀三部曲 (#writing) ==================== -->
-    <section id="writing" class="section-band section-band--alt reveal-block">
+    <!-- ==================== 03 / 方法与能力（方法论三部曲 + 核心能力矩阵） (#writing) ==================== -->
+    <section id="writing" class="section-band reveal-block">
       <div class="track-inner">
         <div class="section-eyebrow mono">
-          <span>04 / METHODOLOGY TRILOGY</span>
+          <span>03 / METHODOLOGY &amp; CAPABILITIES</span>
           <span class="section-eyebrow-spark" aria-hidden="true">✦</span>
         </div>
 
@@ -540,25 +533,18 @@
           <span class="loop-arrow" aria-hidden="true">→</span>
           <div class="loop-step"><span class="pill-badge">03 数据工程</span><span>反推配对与预标规则从源头修复</span></div>
         </div>
-      </div>
-    </section>
 
-    <!-- ==================== 05 / 核心能力四维分栏矩阵 (#focus) ==================== -->
-    <section id="focus" class="section-band reveal-block">
-      <div class="track-inner">
-        <div class="section-eyebrow mono">
-          <span>05 / CAPABILITIES</span>
-          <span class="section-eyebrow-spark" aria-hidden="true">✦</span>
-        </div>
-
-        <div class="section-heading-row">
-          <div>
-            <h2 class="section-title serif-display">从画面直觉到标准化数据工程</h2>
-            <p class="section-subtitle">数据与评测双视角 · 全周期项目 SOP 管控 · 影像语言拆解 · 自动化工具自研</p>
+        <!-- 合并入 03 的核心能力四维矩阵 -->
+        <div id="focus" class="merged-subblock">
+          <div class="section-heading-row">
+            <div>
+              <div class="subcard-kicker mono" style="margin-bottom:8px;">CAPABILITIES</div>
+              <h2 class="section-title serif-display">从画面直觉到标准化数据工程</h2>
+              <p class="section-subtitle">数据与评测双视角 · 全周期项目 SOP 管控 · 影像语言拆解 · 自动化工具自研</p>
+            </div>
           </div>
-        </div>
 
-        <div class="capabilities-grid">
+          <div class="capabilities-grid">
           <article class="capability-card">
             <div class="capability-head">
               <span class="capability-icon" aria-hidden="true">◈</span>
@@ -629,10 +615,11 @@
           <span>PR / AE / Blender</span><span>·</span>
           <span>Three.js / Next.js</span>
         </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 06 / 全宽通栏联系横幅与双邮箱隐私保护区 (#contact) ==================== -->
+    <!-- ==================== 04 / 全宽通栏联系横幅与双邮箱隐私保护区 (#contact) ==================== -->
     <section id="contact" class="reveal-block">
       <div class="connect-bleed">
         <div class="connect-stage">
@@ -643,7 +630,7 @@
 
           <div class="connect-inner">
             <div class="connect-content">
-              <div class="subcard-kicker mono">06 / CONNECT · BREWED SLOWLY</div>
+              <div class="subcard-kicker mono">04 / CONNECT · BREWED SLOWLY</div>
               <h2 class="section-title serif-display">期待与您共同打磨下一代多模态模型</h2>
               <p class="spotlight-desc">
                 多模态训练数据工程 &nbsp;/&nbsp; 视频与视觉大模型评测 &nbsp;/&nbsp; AI 评测与标注工具流搭建
@@ -707,11 +694,11 @@
       </div>
     </section>
 
-    <!-- ==================== 07 / 在线作品与创意实验室 3+2 均衡阵列 (#labs) ==================== -->
+    <!-- ==================== 05 / 在线作品与创意实验室 3+2 均衡阵列 (#labs) ==================== -->
     <section id="labs" class="section-band section-band--alt reveal-block">
       <div class="track-inner">
         <div class="section-eyebrow mono">
-          <span>07 / LIVE LABS &amp; OPEN WORKS</span>
+          <span>05 / LIVE LABS &amp; OPEN WORKS</span>
           <span class="section-eyebrow-spark" aria-hidden="true">✦</span>
         </div>
 
@@ -884,9 +871,9 @@
   <div id="toastBanner" class="toast-banner mono" role="status" aria-live="polite"></div>
 
   <script defer src="scripts/portfolio-data.js?v=2.9"></script>
-  <script defer src="scripts/showcase-sandboxes.js?v=2.5"></script>
+  <script defer src="scripts/showcase-sandboxes.js?v=2.10"></script>
   <script defer src="scripts/drawer-and-modal.js?v=2.5"></script>
-  <script defer src="scripts/ambient-and-ui.js?v=2.5"></script>
+  <script defer src="scripts/ambient-and-ui.js?v=2.10"></script>
   <script defer src="scripts/ambient-particles.js?v=2.5"></script>
 </body>
 </html>

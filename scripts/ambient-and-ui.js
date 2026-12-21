@@ -51,23 +51,6 @@
     }
   }
 
-  function switchHeroRole(roleIndex) {
-    const activeRole = CONFIG.HERO_ROLES[roleIndex] || CONFIG.HERO_ROLES[0];
-    const summaryEl = document.getElementById('roleDetailSummary');
-    const metricsEl = document.getElementById('roleDetailMetrics');
-    if (summaryEl) { summaryEl.textContent = activeRole.summary; }
-    if (metricsEl) {
-      metricsEl.innerHTML = activeRole.metrics.map(function mapMetric(item) {
-        return '<span class="pill-badge mono">' + item + '</span>';
-      }).join('');
-    }
-    document.querySelectorAll('[data-hero-role]').forEach(function syncRole(btn, idx) {
-      const selected = idx === roleIndex;
-      btn.classList.toggle('is-active', selected);
-      btn.setAttribute('aria-selected', String(selected));
-    });
-  }
-
   function fallbackClipboardCopy(textValue) {
     const area = document.createElement('textarea');
     area.value = textValue;
@@ -185,8 +168,6 @@
       applyThemeMode(curr === 'dark' ? 'light' : 'dark', true);
       return;
     }
-    const roleBtn = target.closest('[data-hero-role]');
-    if (roleBtn) { switchHeroRole(Number(roleBtn.getAttribute('data-hero-role')) || 0); return; }
     if (target.closest('#copyPublicEmailBtn')) { copyPublicEmail(); return; }
     if (target.closest('#privateEmailInfoBtn')) {
       showToastMessage('简历专用私网邮箱已脱敏隐藏，完整地址请查阅投递简历或直接联系公网邮箱。');
@@ -207,7 +188,6 @@
   }
 
   applyThemeMode(document.documentElement.getAttribute('data-theme') || 'dark', false);
-  switchHeroRole(0);
   syncMotionAttributes();
   initRevealObserver();
   syncScrollIndicators();
