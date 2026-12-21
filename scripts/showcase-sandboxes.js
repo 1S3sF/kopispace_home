@@ -1,5 +1,6 @@
 /* ============================================================
-   KopiSpace Interactive Showcase Sandboxes Controller
+   KopiSpace v3.0 — Airy Interactive Showcase Sandboxes
+   Handles: 3D World Zones, R2V 3-Stage Engine, T2V 5D Radar.
    SRP-compliant: every function <= 40 lines, <= 3 params.
    ============================================================ */
 
@@ -18,12 +19,9 @@
   const R2V_STAGE_TOTAL = 3;
 
   const sandboxState = {
-    worldZoneIndex: 0,
     r2vStageIndex: 0,
     r2vSampleIndex: 0,
-    t2vModeIndex: 0,
-    captionChapterIndex: 0,
-    workflowToolIndex: 0
+    t2vModeIndex: 0
   };
 
   function escapeHtml(rawText) {
@@ -33,14 +31,7 @@
     });
   }
 
-  function renderWorldZone(zoneIndex) {
-    const zones = CONFIG.WORLD_ZONES;
-    const activeZone = zones[zoneIndex] || zones[0];
-    sandboxState.worldZoneIndex = zoneIndex;
-    const descEl = document.getElementById('worldZoneDesc');
-    if (descEl) {
-      descEl.textContent = activeZone.desc;
-    }
+  function selectWorldZone(zoneIndex) {
     document.querySelectorAll('[data-world-zone]').forEach(function updateTab(tabEl, idx) {
       const isSelected = idx === zoneIndex;
       tabEl.classList.toggle('is-active', isSelected);
@@ -49,28 +40,25 @@
   }
 
   function buildR2vDecoupleHtml() {
-    const cards = CONFIG.R2V_DECOUPLE_METHODS.map(function mapMethod(method) {
+    const cols = CONFIG.R2V_DECOUPLE_METHODS.map(function mapMethod(method) {
       return (
-        '<div class="sandbox-subcard sandbox-subcard--highlight">' +
+        '<div class="sandbox-clean-col">' +
         '<span class="subcard-kicker mono">' + escapeHtml(method.tag) + '</span>' +
         '<h4 class="subcard-title">' + escapeHtml(method.title) + '</h4>' +
         '<p class="subcard-text">' + escapeHtml(method.text) + '</p></div>'
       );
     }).join('');
-    return '<div class="r2v-columns">' + cards + '</div>';
+    return '<div class="r2v-columns">' + cols + '</div>';
   }
 
   function buildR2vPrelabelHtml(sampleIndex) {
     const sample = CONFIG.R2V_SAMPLES[sampleIndex] || CONFIG.R2V_SAMPLES[0];
-    const tags = sample.tags.map(function mapTag(tagText) {
-      return '<span class="pill-badge pill-badge--jade mono">' + escapeHtml(tagText) + '</span>';
-    }).join('');
     return (
-      '<div class="sandbox-subcard" style="gap:12px;">' +
-      '<div class="subcard-kicker mono">参考素材输入 · ' + escapeHtml(sample.refInput) + '</div>' +
-      '<div class="diff-box diff-box--bad"><strong>VLM 预标初稿：</strong>' + escapeHtml(sample.vlmDraft) + '</div>' +
-      '<div class="diff-box diff-box--good"><strong>人工精修定稿（2分钟闭环）：</strong>' + escapeHtml(sample.humanRefined) + '</div>' +
-      '<div class="badge-row">' + tags + '</div></div>'
+      '<div class="subcard-kicker mono">输入参考 · ' + escapeHtml(sample.refInput) + '</div>' +
+      '<div class="diff-pair">' +
+      '<div class="diff-box diff-box--bad"><strong>VLM 预标初稿</strong><br />' + escapeHtml(sample.vlmDraft) + '</div>' +
+      '<div class="diff-box diff-box--good"><strong>人工精修定稿（2分钟闭环）</strong><br />' + escapeHtml(sample.humanRefined) + '</div>' +
+      '</div>'
     );
   }
 
@@ -93,7 +81,7 @@
       return;
     }
     if (sandboxState.r2vStageIndex !== 1) {
-      holder.innerHTML = '<span class="mono" style="font-size:0.78rem;color:var(--muted);">点击上方阶段标签或右侧“推进一步”切换工序</span>';
+      holder.innerHTML = '<span class="mono" style="font-size:0.76rem;color:var(--muted);">点击上方标签或“推进一步”浏览工序</span>';
       return;
     }
     holder.innerHTML = CONFIG.R2V_SAMPLES.map(function mapChip(sample, idx) {
@@ -173,8 +161,8 @@
     if (svgEl) {
       svgEl.innerHTML =
         buildRadarGridSvg() +
-        '<polygon points="' + buildRadarPolygonPoints(activeMode.baselineScores) + '" fill="rgba(142,130,115,0.14)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2" />' +
-        '<polygon points="' + buildRadarPolygonPoints(activeMode.currentScores) + '" fill="rgba(216,174,96,0.24)" stroke="var(--accent-bright)" stroke-width="2" />';
+        '<polygon points="' + buildRadarPolygonPoints(activeMode.baselineScores) + '" fill="rgba(142,130,115,0.14)" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="3 2" />' +
+        '<polygon points="' + buildRadarPolygonPoints(activeMode.currentScores) + '" fill="rgba(216,174,96,0.22)" stroke="var(--accent-bright)" stroke-width="1.9" />';
     }
     const badgeEl = document.getElementById('t2vModeBadge');
     const verdictEl = document.getElementById('t2vModeVerdict');
@@ -183,51 +171,6 @@
     renderT2vTableRows(activeMode.rows);
     document.querySelectorAll('[data-t2v-mode]').forEach(function syncBtn(btn, idx) {
       btn.classList.toggle('is-active', idx === modeIndex);
-    });
-  }
-
-  function renderCaptionWorkbench(chapterIndex) {
-    const list = CONFIG.CAPTION_CHAPTERS;
-    const safeIdx = (chapterIndex + list.length) % list.length;
-    const chapter = list[safeIdx];
-    sandboxState.captionChapterIndex = safeIdx;
-    const bodyEl = document.getElementById('captionChapterBody');
-    const countEl = document.getElementById('captionChapterCount');
-    if (bodyEl) {
-      bodyEl.innerHTML =
-        '<div class="sandbox-subcard" style="gap:12px;">' +
-        '<div class="badge-row"><span class="pill-badge mono">CHAPTER ' + escapeHtml(chapter.num) + '</span>' +
-        '<span class="pill-badge pill-badge--muted mono">' + escapeHtml(chapter.tag) + '</span></div>' +
-        '<h4 class="subcard-title">' + escapeHtml(chapter.title) + '</h4>' +
-        '<div class="diff-box diff-box--bad"><strong>改写前 / 问题样本：</strong>' + escapeHtml(chapter.before) + '</div>' +
-        '<div class="diff-box diff-box--good"><strong>标准化精标 / 清洗后：</strong>' + escapeHtml(chapter.after) + '</div>' +
-        '<p class="subcard-text"><strong>方法论标尺：</strong>' + escapeHtml(chapter.rule) + '</p></div>';
-    }
-    if (countEl) { countEl.textContent = '0' + (safeIdx + 1) + ' / 0' + list.length; }
-    document.querySelectorAll('[data-caption-tab]').forEach(function syncCap(btn, idx) {
-      btn.classList.toggle('is-active', idx === safeIdx);
-    });
-  }
-
-  function renderWorkflowTool(toolIndex) {
-    const tool = CONFIG.WORKFLOW_TOOLS[toolIndex] || CONFIG.WORKFLOW_TOOLS[0];
-    sandboxState.workflowToolIndex = toolIndex;
-    const panel = document.getElementById('workflowToolBody');
-    if (panel) {
-      const bullets = tool.bullets.map(function mapLine(line) { return '<li>' + escapeHtml(line) + '</li>'; }).join('');
-      const cta = tool.link
-        ? '<a class="btn-gold" href="' + escapeHtml(tool.link) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(tool.linkLabel) + '</a>'
-        : '<button type="button" class="btn-outline" data-open-case="' + escapeHtml(tool.caseId) + '">' + escapeHtml(tool.linkLabel) + '</button>';
-      panel.innerHTML =
-        '<div class="tool-preview-grid">' +
-        '<img class="tool-shot" src="' + escapeHtml(tool.image) + '" alt="' + escapeHtml(tool.title) + '" loading="lazy" />' +
-        '<div style="display:flex;flex-direction:column;gap:12px;">' +
-        '<h4 class="subcard-title" style="font-size:1.1rem;">' + escapeHtml(tool.title) + '</h4>' +
-        '<p class="subcard-text">' + escapeHtml(tool.desc) + '</p>' +
-        '<ul class="drawer-list">' + bullets + '</ul><div style="margin-top:6px;">' + cta + '</div></div></div>';
-    }
-    document.querySelectorAll('[data-workflow-tab]').forEach(function syncWf(btn, idx) {
-      btn.classList.toggle('is-active', idx === toolIndex);
     });
   }
 
@@ -264,21 +207,13 @@
       return;
     }
     const zoneBtn = target.closest('[data-world-zone]');
-    if (zoneBtn) { renderWorldZone(Number(zoneBtn.getAttribute('data-world-zone')) || 0); return; }
+    if (zoneBtn) { selectWorldZone(Number(zoneBtn.getAttribute('data-world-zone')) || 0); return; }
     const t2vBtn = target.closest('[data-t2v-mode]');
-    if (t2vBtn) { renderT2vEvalSandbox(Number(t2vBtn.getAttribute('data-t2v-mode')) || 0); return; }
-    const capBtn = target.closest('[data-caption-tab]');
-    if (capBtn) { renderCaptionWorkbench(Number(capBtn.getAttribute('data-caption-tab')) || 0); return; }
-    if (target.closest('#captionPrevBtn')) { renderCaptionWorkbench(sandboxState.captionChapterIndex - 1); return; }
-    if (target.closest('#captionNextBtn')) { renderCaptionWorkbench(sandboxState.captionChapterIndex + 1); return; }
-    const wfBtn = target.closest('[data-workflow-tab]');
-    if (wfBtn) { renderWorkflowTool(Number(wfBtn.getAttribute('data-workflow-tab')) || 0); }
+    if (t2vBtn) { renderT2vEvalSandbox(Number(t2vBtn.getAttribute('data-t2v-mode')) || 0); }
   }
 
-  renderWorldZone(0);
+  selectWorldZone(0);
   renderR2vSandbox();
   renderT2vEvalSandbox(0);
-  renderCaptionWorkbench(0);
-  renderWorkflowTool(0);
   document.addEventListener('click', handleSandboxClick);
 })();
