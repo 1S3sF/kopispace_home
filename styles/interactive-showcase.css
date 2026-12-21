@@ -644,12 +644,11 @@
   line-height: 1.48;
 }
 
-/* Tool Preview Frame */
-.tool-preview-grid {
-  display: grid;
-  grid-template-columns: 1.18fr 0.92fr;
-  gap: 24px;
-  align-items: center;
+/* Tool Preview Vertical Showcase (Top: Screenshot, Bottom: Details & CTA) */
+.tool-preview-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .tool-shot {
@@ -660,6 +659,49 @@
   object-position: top;
   border-radius: 12px;
   border: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+
+.tool-detail-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.tool-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.tool-bullet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tool-bullet-item {
+  position: relative;
+  padding: 10px 12px 10px 24px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-subtle);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.tool-bullet-item::before {
+  content: "◆";
+  position: absolute;
+  left: 10px;
+  top: 11px;
+  font-size: 0.56rem;
+  color: var(--accent);
 }
 
 /* 3. Live Labs 3 + 2 Balanced Grid (#labs) */
@@ -974,7 +1016,6 @@ body.is-locked .kopi-assistant {
 @media (max-width: 1080px) {
   .world-editorial-grid,
   .spotlight-split,
-  .tool-preview-grid,
   .sandbox-shell--split {
     grid-template-columns: 1fr;
   }
@@ -992,7 +1033,8 @@ body.is-locked .kopi-assistant {
 
 @media (max-width: 820px) {
   .r2v-columns,
-  .radar-top-deck {
+  .radar-top-deck,
+  .tool-bullet-grid {
     grid-template-columns: 1fr;
   }
 

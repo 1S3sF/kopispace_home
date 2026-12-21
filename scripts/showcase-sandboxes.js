@@ -216,20 +216,24 @@
     sandboxState.workflowToolIndex = toolIndex;
     const panel = document.getElementById('workflowToolBody');
     if (panel) {
-      const bullets = tool.bullets.map(function mapLine(line) { return '<li>' + escapeHtml(line) + '</li>'; }).join('');
+      const bullets = tool.bullets.map(function mapLine(line) {
+        return '<div class="tool-bullet-item">' + escapeHtml(line) + '</div>';
+      }).join('');
       const cta = tool.link
-        ? '<a class="btn-gold" href="' + escapeHtml(tool.link) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(tool.linkLabel) + '</a>'
-        : '<button type="button" class="btn-outline" data-open-case="' + escapeHtml(tool.caseId) + '">' + escapeHtml(tool.linkLabel) + '</button>';
+        ? '<a class="btn-gold" style="padding:8px 16px;font-size:0.84rem;" href="' + escapeHtml(tool.link) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(tool.linkLabel) + '</a>'
+        : '<button type="button" class="btn-outline" style="padding:8px 15px;font-size:0.84rem;" data-open-case="' + escapeHtml(tool.caseId) + '">' + escapeHtml(tool.linkLabel) + '</button>';
       panel.innerHTML =
-        '<div class="tool-preview-grid">' +
+        '<div class="tool-preview-stack">' +
         '<img class="tool-shot" src="' + escapeHtml(tool.image) + '" alt="' + escapeHtml(tool.title) + '" loading="lazy" />' +
-        '<div style="display:flex;flex-direction:column;gap:12px;">' +
-        '<h4 class="subcard-title" style="font-size:1.1rem;">' + escapeHtml(tool.title) + '</h4>' +
+        '<div class="tool-detail-panel">' +
+        '<div class="tool-detail-head"><h4 class="subcard-title" style="font-size:1.08rem;">' + escapeHtml(tool.title) + '</h4>' + cta + '</div>' +
         '<p class="subcard-text">' + escapeHtml(tool.desc) + '</p>' +
-        '<ul class="drawer-list">' + bullets + '</ul><div style="margin-top:6px;">' + cta + '</div></div></div>';
+        '<div class="tool-bullet-grid">' + bullets + '</div></div></div>';
     }
     document.querySelectorAll('[data-workflow-tab]').forEach(function syncWf(btn, idx) {
-      btn.classList.toggle('is-active', idx === toolIndex);
+      const isSelected = idx === toolIndex;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
     });
   }
 

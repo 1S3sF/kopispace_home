@@ -26,7 +26,7 @@
 
   <link rel="stylesheet" href="styles/theme-tokens.css?v=2.8" />
   <link rel="stylesheet" href="styles/layout-sections.css?v=2.10" />
-  <link rel="stylesheet" href="styles/interactive-showcase.css?v=2.10" />
+  <link rel="stylesheet" href="styles/interactive-showcase.css?v=2.11" />
 </head>
 <body>
   <!-- 黑金微粒环境氛围层：金色微尘、暖光余烬与鼠标光晕（支持随时暂停） -->
@@ -431,8 +431,11 @@
           <article class="spotlight-open-row">
             <div class="spotlight-top-bar">
               <div class="spotlight-header" style="max-width:860px;">
-                <div class="subcard-kicker mono">SPOTLIGHT 04 · SELF-BUILT AI WORKFLOWS &amp; TOOLS</div>
-                <h3 class="spotlight-title serif-display">EvalStudio &amp; Annotation Workbench</h3>
+                <div class="subcard-kicker mono">SPOTLIGHT 04 · 自研 AI 工作流与提效工具</div>
+                <div class="spotlight-title-wrap">
+                  <h3 class="spotlight-title serif-display">自研评测平台与标注工作台</h3>
+                  <span class="spotlight-title-en mono">EVALSTUDIO &amp; ANNOTATION WORKBENCH</span>
+                </div>
                 <p class="spotlight-sub">把重复易错的人工搬运写成顺手的界面与自动化管线，让团队把精力留给高价值判断。</p>
               </div>
               <div class="badge-row">
@@ -442,13 +445,36 @@
               </div>
             </div>
 
-            <div class="sandbox-shell">
-              <div class="sandbox-tabs" role="tablist" aria-label="三款自研提效工具">
-                <button type="button" class="sandbox-tab is-active" data-workflow-tab="0">01 序衡 EvalStudio · 评测平台</button>
-                <button type="button" class="sandbox-tab" data-workflow-tab="1">02 标语 · 数据标注工作台</button>
-                <button type="button" class="sandbox-tab" data-workflow-tab="2">03 双盲打分与一致率汇总管线</button>
+            <div class="sandbox-shell sandbox-shell--split">
+              <div class="sandbox-side-nav" role="tablist" aria-orientation="vertical" aria-label="三款自研提效工具">
+                <button type="button" class="sandbox-side-tab is-active" role="tab" aria-selected="true" data-workflow-tab="0">
+                  <div class="sandbox-side-top">
+                    <span class="sandbox-side-num mono">01</span>
+                    <span class="sandbox-side-arrow mono" aria-hidden="true">→</span>
+                  </div>
+                  <div class="sandbox-side-name">序衡 EvalStudio · 评测平台</div>
+                  <div class="sandbox-side-hint">Dify Workflow · Next.js 自动化评测</div>
+                </button>
+                <button type="button" class="sandbox-side-tab" role="tab" aria-selected="false" data-workflow-tab="1">
+                  <div class="sandbox-side-top">
+                    <span class="sandbox-side-num mono">02</span>
+                    <span class="sandbox-side-arrow mono" aria-hidden="true">→</span>
+                  </div>
+                  <div class="sandbox-side-name">标语 · 数据标注工作台</div>
+                  <div class="sandbox-side-hint">离线本地多模态标注 · P0–P2 抽检流转</div>
+                </button>
+                <button type="button" class="sandbox-side-tab" role="tab" aria-selected="false" data-workflow-tab="2">
+                  <div class="sandbox-side-top">
+                    <span class="sandbox-side-num mono">03</span>
+                    <span class="sandbox-side-arrow mono" aria-hidden="true">→</span>
+                  </div>
+                  <div class="sandbox-side-name">双盲打分与一致率汇总管线</div>
+                  <div class="sandbox-side-hint">同屏盲评直录 · 汇总半天缩至 1 小时</div>
+                </button>
               </div>
-              <div id="workflowToolBody" class="sandbox-body"></div>
+              <div class="sandbox-main-pane">
+                <div id="workflowToolBody" class="sandbox-body"></div>
+              </div>
             </div>
           </article>
         </div>
@@ -871,7 +897,7 @@
   <div id="toastBanner" class="toast-banner mono" role="status" aria-live="polite"></div>
 
   <script defer src="scripts/portfolio-data.js?v=2.9"></script>
-  <script defer src="scripts/showcase-sandboxes.js?v=2.10"></script>
+  <script defer src="scripts/showcase-sandboxes.js?v=2.11"></script>
   <script defer src="scripts/drawer-and-modal.js?v=2.5"></script>
   <script defer src="scripts/ambient-and-ui.js?v=2.10"></script>
   <script defer src="scripts/ambient-particles.js?v=2.5"></script>
