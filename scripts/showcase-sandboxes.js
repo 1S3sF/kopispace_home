@@ -93,7 +93,7 @@
       return;
     }
     if (sandboxState.r2vStageIndex !== 1) {
-      holder.innerHTML = '<span class="mono" style="font-size:0.78rem;color:var(--muted);">点击上方阶段标签或右侧“推进一步”切换工序</span>';
+      holder.innerHTML = '<span class="mono" style="font-size:0.78rem;color:var(--muted);">点击左侧 01–03 阶段或右侧“推进一步”切换工序</span>';
       return;
     }
     holder.innerHTML = CONFIG.R2V_SAMPLES.map(function mapChip(sample, idx) {
@@ -116,7 +116,9 @@
       bodyEl.innerHTML = buildR2vQaProgressionHtml();
     }
     document.querySelectorAll('[data-r2v-stage]').forEach(function syncTab(btn, tabIdx) {
-      btn.classList.toggle('is-active', tabIdx === idx);
+      const isSelected = tabIdx === idx;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
     });
     renderR2vSampleChips();
   }

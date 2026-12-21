@@ -431,7 +431,13 @@
   gap: 10px;
 }
 
-/* 3. Open Editorial Experience Timeline (#work — No Outer Box!) */
+/* 3. Open Editorial Experience Timeline (#work) & Merged Sub-Blocks */
+.merged-subblock {
+  margin-top: 68px;
+  padding-top: 56px;
+  border-top: 1px solid var(--line);
+}
+
 .timeline-open-list {
   position: relative;
   border-top: 1px solid var(--line);
