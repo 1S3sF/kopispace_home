@@ -57,7 +57,9 @@
     const metricsEl = document.getElementById('roleDetailMetrics');
     if (summaryEl) { summaryEl.textContent = activeRole.summary; }
     if (metricsEl) {
-      metricsEl.textContent = activeRole.metrics.join('  ·  ');
+      metricsEl.innerHTML = activeRole.metrics.map(function mapMetric(item) {
+        return '<span class="pill-badge mono">' + item + '</span>';
+      }).join('');
     }
     document.querySelectorAll('[data-hero-role]').forEach(function syncRole(btn, idx) {
       const selected = idx === roleIndex;
@@ -167,6 +169,10 @@
       const pop = document.getElementById('motionPopover');
       if (pop) { pop.classList.remove('is-open'); }
     }
+    if (!target.closest('#kopiPopover') && !target.closest('#kopiGuideTrigger')) {
+      const guide = document.getElementById('kopiPopover');
+      if (guide) { guide.classList.remove('is-open'); }
+    }
   }
 
   function handleChromeClick(event) {
@@ -184,6 +190,17 @@
     if (target.closest('#copyPublicEmailBtn')) { copyPublicEmail(); return; }
     if (target.closest('#privateEmailInfoBtn')) {
       showToastMessage('简历专用私网邮箱已脱敏隐藏，完整地址请查阅投递简历或直接联系公网邮箱。');
+      return;
+    }
+    if (target.closest('#kopiGuideTrigger')) {
+      const guide = document.getElementById('kopiPopover');
+      if (guide) { guide.classList.toggle('is-open'); }
+      return;
+    }
+    const jumpBtn = target.closest('[data-guide-jump]');
+    if (jumpBtn) {
+      const dest = document.querySelector(jumpBtn.getAttribute('data-guide-jump'));
+      if (dest) { dest.scrollIntoView({ behavior: 'smooth' }); }
       return;
     }
     if (target.closest('#backToTopBtn')) { window.scrollTo({ top: 0, behavior: 'smooth' }); }
