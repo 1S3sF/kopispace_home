@@ -26,7 +26,7 @@
 
   <link rel="stylesheet" href="styles/theme-tokens.css?v=2.8" />
   <link rel="stylesheet" href="styles/layout-sections.css?v=2.10" />
-  <link rel="stylesheet" href="styles/interactive-showcase.css?v=2.12" />
+  <link rel="stylesheet" href="styles/interactive-showcase.css?v=2.14" />
 </head>
 <body>
   <!-- 黑金微粒环境氛围层：金色微尘、暖光余烬与鼠标光晕（支持随时暂停） -->
@@ -79,6 +79,10 @@
       </nav>
 
       <div class="banner-controls">
+        <button id="presentToggleBtn" class="control-chip mono" type="button" aria-pressed="false" title="开启 2.5 分钟自动分镜演讲模式（空格暂停 · 方向键切幕）" aria-label="开启或退出演讲模式">
+          <span>▷</span>
+          <span>演讲</span>
+        </button>
         <button id="themeToggleBtn" class="control-chip mono" type="button" aria-label="切换黑金与暖白主题">
           <span>◐</span>
           <span id="themeModeLabel">暖白</span>
@@ -211,7 +215,7 @@
 
         <div class="spotlight-open-stack">
           <!-- Spotlight 01: R2V 多模态数据构建 -->
-          <article class="spotlight-open-row">
+          <article id="spotlightR2v" class="spotlight-open-row">
             <div class="spotlight-top-bar">
               <div class="spotlight-header" style="max-width:860px;">
                 <div class="subcard-kicker mono">SPOTLIGHT 01 · R2V 数据项目负责人（2026.01 - 2026.11）</div>
@@ -276,7 +280,7 @@
           </article>
 
           <!-- Spotlight 02: T2V 视频模型评测体系（上雷达+判词摘要，下全宽四列表格，零挤压零空洞！） -->
-          <article class="spotlight-open-row">
+          <article id="spotlightT2v" class="spotlight-open-row">
             <div class="spotlight-split">
               <div class="spotlight-narrative">
                 <div class="spotlight-header">
@@ -368,7 +372,7 @@
           </article>
 
           <!-- Spotlight 03: T2V 视频数据标注与摄影标尺 -->
-          <article class="spotlight-open-row">
+          <article id="spotlightCaption" class="spotlight-open-row">
             <div class="spotlight-split">
               <div class="spotlight-narrative">
                 <div class="spotlight-header">
@@ -428,7 +432,7 @@
           </article>
 
           <!-- Spotlight 04: 自研工具与自动化工作流 -->
-          <article class="spotlight-open-row">
+          <article id="spotlightTools" class="spotlight-open-row">
             <div class="spotlight-top-bar">
               <div class="spotlight-header" style="max-width:860px;">
                 <div class="subcard-kicker mono">SPOTLIGHT 04 · 自研 AI 工作流与提效工具</div>
@@ -866,6 +870,9 @@
 
   <div id="kopiPopover" class="kopi-popover" role="menu" aria-label="快速导览菜单">
     <div class="subcard-kicker mono">想先了解哪一部分？</div>
+    <button type="button" class="popover-action" data-start-present>
+      <span>开启 2.5 分钟自我介绍演讲</span><span class="mono">▷</span>
+    </button>
     <button type="button" class="popover-action" data-guide-jump="#projects">
       <span>体验 R2V / T2V 交互沙盒</span><span class="mono">→</span>
     </button>
@@ -893,6 +900,28 @@
     </button>
   </div>
 
+  <!-- 自我介绍自动分镜演讲控场浮条（平时隐藏，点击「▷ 演讲」或访问 ?present=1 时开启） -->
+  <div id="presentationDock" class="presentation-dock" role="region" aria-hidden="true" aria-label="自我介绍演讲控场栏">
+    <div class="present-progress-track" aria-hidden="true">
+      <div id="presentProgressFill" class="present-progress-fill"></div>
+    </div>
+    <div class="present-dock-row">
+      <div class="present-meta">
+        <span class="present-live-dot" aria-hidden="true"></span>
+        <span id="presentCueIndex" class="present-index mono">01/11</span>
+        <span id="presentCueTitle" class="present-title">开场身份 · 多模态 AI 训练师</span>
+      </div>
+      <div class="present-controls">
+        <span id="presentClock" class="present-clock mono">00:00 / 02:34</span>
+        <button id="presentPrevBtn" type="button" class="present-btn" title="上一幕 (←)" aria-label="上一幕">‹</button>
+        <button id="presentPlayPauseBtn" type="button" class="present-btn present-btn--primary" title="暂停 / 继续 (空格)" aria-label="暂停演讲播放">⏸</button>
+        <button id="presentNextBtn" type="button" class="present-btn" title="下一幕 (→)" aria-label="下一幕">›</button>
+        <button id="presentLoopBtn" type="button" class="present-loop-btn mono is-active" aria-pressed="true" title="开关循环播放">↻ 循环</button>
+        <button id="presentExitBtn" type="button" class="present-btn" title="退出演讲 (Esc)" aria-label="退出演讲模式">✕</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 轻提示 Toast -->
   <div id="toastBanner" class="toast-banner mono" role="status" aria-live="polite"></div>
 
@@ -901,5 +930,6 @@
   <script defer src="scripts/drawer-and-modal.js?v=2.5"></script>
   <script defer src="scripts/ambient-and-ui.js?v=2.10"></script>
   <script defer src="scripts/ambient-particles.js?v=2.5"></script>
+  <script defer src="scripts/presentation-mode.js?v=2.14"></script>
 </body>
 </html>
