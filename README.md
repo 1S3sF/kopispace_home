@@ -23,7 +23,7 @@
 
 - `index.html`：主页面语义结构
 - `styles/`：`theme-tokens.css`（黑金/暖白主题变量）、`layout-sections.css`（章节与响应式布局）、`interactive-showcase.css`（交互沙盒、案例抽屉与阅读弹窗）
-- `scripts/`：`portfolio-data.js`（全部展示文案与脱敏示例配置）、`showcase-sandboxes.js`（交互沙盒控制器）、`drawer-and-modal.js`（右侧滑出案例抽屉与方法论弹窗）、`ambient-and-ui.js`（主题、导航、双邮箱与动效开关）、`ambient-particles.js`（背景金色微尘、暖光余烬与鼠标光晕）、`presentation-mode.js`（2.5 分钟面试自我介绍自动分镜演讲与循环控场模式，支持顶栏 `▷ 演讲` 或 `?present=1` 直达）
+- `scripts/`：`portfolio-data.js`（全部展示文案与脱敏示例配置）、`showcase-sandboxes.js`（交互沙盒控制器）、`drawer-and-modal.js`（右侧滑出案例抽屉与方法论弹窗）、`ambient-and-ui.js`（主题、导航、双邮箱与动效开关）、`ambient-particles.js`（背景金色微尘、暖光余烬与鼠标光晕）、`presentation-mode.js`（72 秒面试自我介绍自动分镜演讲与循环控场模式，支持顶栏 `▷ 演讲` 或 `?present=1` 直达）
 - `assets/studio_art/`：定制黑金工作室 WebP 插画资源
 - `snow_valley/` & `demos/`：独立运行的 3D 个站与动效图鉴子站点（未做任何改动）
 - `backups/index_v1_bento_backup.html`：改版前旧版 Bento 主页完整备份

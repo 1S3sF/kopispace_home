@@ -13,17 +13,17 @@
   const SECONDS_PER_MINUTE = 60;
 
   const STORYBOARD_CUES = Object.freeze([
-    { id: 'hero', label: '开场身份 · 多模态 AI 训练师', target: '#identity', durationSec: 14, scrollTop: true },
-    { id: 'r2v-1', label: 'R2V 构建 · 01 四种数据解耦', target: '#spotlightR2v', click: '[data-r2v-stage="0"]', durationSec: 18 },
-    { id: 'r2v-2', label: 'R2V 构建 · 02 VLM 预标精修', target: '#spotlightR2v', click: '[data-r2v-stage="1"]', durationSec: 16 },
-    { id: 'r2v-3', label: 'R2V 构建 · 03 质检 43%→89%', target: '#spotlightR2v', click: '[data-r2v-stage="2"]', durationSec: 18 },
-    { id: 't2v-1', label: 'T2V 评测 · 01 五维分层基准', target: '#spotlightT2v', click: '[data-t2v-mode="0"]', durationSec: 16 },
-    { id: 't2v-2', label: 'T2V 评测 · 02 双盲 GSB 对标', target: '#spotlightT2v', click: '[data-t2v-mode="1"]', durationSec: 14 },
-    { id: 'cap-1', label: 'T2V 标注 · 镜头语言与精标', target: '#spotlightCaption', click: '[data-caption-tab="0"]', durationSec: 14 },
-    { id: 'tool-1', label: '工具自研 · 01 序衡 EvalStudio', target: '#spotlightTools', click: '[data-workflow-tab="0"]', durationSec: 11 },
-    { id: 'tool-2', label: '工具自研 · 03 双盲汇总管线', target: '#spotlightTools', click: '[data-workflow-tab="2"]', durationSec: 11 },
-    { id: 'craft', label: '核心优势 · 画面审美与双视角', target: '#focus', durationSec: 12 },
-    { id: 'end', label: '收尾 · 欢迎交流与追问', target: '#contact', durationSec: 10 }
+    { id: 'hero', label: '开场身份 · 多模态 AI 训练师', target: '#identity', durationSec: 6, scrollTop: true },
+    { id: 'r2v-1', label: 'R2V 构建 · 01 四种数据解耦', target: '#spotlightR2v', click: '[data-r2v-stage="0"]', durationSec: 8 },
+    { id: 'r2v-2', label: 'R2V 构建 · 02 VLM 预标精修', target: '#spotlightR2v', click: '[data-r2v-stage="1"]', durationSec: 8 },
+    { id: 'r2v-3', label: 'R2V 构建 · 03 质检 43%→89%', target: '#spotlightR2v', click: '[data-r2v-stage="2"]', durationSec: 8 },
+    { id: 't2v-1', label: 'T2V 评测 · 01 五维分层基准', target: '#spotlightT2v', click: '[data-t2v-mode="0"]', durationSec: 8 },
+    { id: 't2v-2', label: 'T2V 评测 · 02 双盲 GSB 对标', target: '#spotlightT2v', click: '[data-t2v-mode="1"]', durationSec: 7 },
+    { id: 'cap-1', label: 'T2V 标注 · 镜头语言与精标', target: '#spotlightCaption', click: '[data-caption-tab="0"]', durationSec: 7 },
+    { id: 'tool-1', label: '工具自研 · 01 序衡 EvalStudio', target: '#spotlightTools', click: '[data-workflow-tab="0"]', durationSec: 5 },
+    { id: 'tool-2', label: '工具自研 · 03 双盲汇总管线', target: '#spotlightTools', click: '[data-workflow-tab="2"]', durationSec: 5 },
+    { id: 'craft', label: '核心优势 · 画面审美与双视角', target: '#focus', durationSec: 5 },
+    { id: 'end', label: '收尾 · 欢迎交流与追问', target: '#contact', durationSec: 5 }
   ]);
 
   const TOTAL_DURATION_SEC = STORYBOARD_CUES.reduce(function sumDur(acc, cue) {
