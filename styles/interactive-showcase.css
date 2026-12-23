@@ -282,6 +282,34 @@
   grid-template-columns: 276px minmax(0, 1fr);
 }
 
+.sandbox-shell--tools {
+  grid-template-columns: 224px minmax(0, 1fr);
+}
+
+.sandbox-shell--tools .sandbox-side-tab {
+  flex: 0 0 auto;
+  padding: 15px 14px 15px 16px;
+  gap: 4px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.sandbox-shell--tools .sandbox-side-tab:hover {
+  padding-left: 19px;
+}
+
+.sandbox-shell--tools .sandbox-side-num {
+  font-size: 0.72rem;
+}
+
+.sandbox-shell--tools .sandbox-side-name {
+  font-size: 0.86rem;
+}
+
+.sandbox-shell--tools .sandbox-side-hint {
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
 .sandbox-side-nav {
   display: flex;
   flex-direction: column;
@@ -1016,7 +1044,8 @@ body.is-locked .kopi-assistant {
 @media (max-width: 1080px) {
   .world-editorial-grid,
   .spotlight-split,
-  .sandbox-shell--split {
+  .sandbox-shell--split,
+  .sandbox-shell--tools {
     grid-template-columns: 1fr;
   }
 
