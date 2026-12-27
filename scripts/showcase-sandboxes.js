@@ -19,6 +19,7 @@
 
   const sandboxState = {
     worldZoneIndex: 0,
+    r2vTrackId: 'full',
     r2vStageIndex: 0,
     r2vSampleIndex: 0,
     t2vModeIndex: 0,
@@ -31,6 +32,111 @@
     return String(rawText).replace(/[&<>"']/g, function replaceChar(ch) {
       return map[ch];
     });
+  }
+
+  function getActiveR2vTrack() {
+    const tracks = CONFIG.R2V_TRACKS || [];
+    return tracks.find(function match(item) {
+      return item.id === sandboxState.r2vTrackId;
+    }) || tracks[0];
+  }
+
+  function resolveInitialR2vTrack() {
+    try {
+      const focusParam = (new URLSearchParams(window.location.search).get('focus') || '').toLowerCase();
+      const matched = (CONFIG.R2V_TRACKS || []).find(function match(item) {
+        return item.id === focusParam;
+      });
+      return matched ? matched.id : 'full';
+    } catch (err) {
+      return 'full';
+    }
+  }
+
+  function syncUrlFocusParam(trackId) {
+    if (!window.history || typeof window.history.replaceState !== 'function') {
+      return false;
+    }
+    try {
+      const url = new URL(window.location.href);
+      if (trackId === 'full') {
+        url.searchParams.delete('focus');
+      } else {
+        url.searchParams.set('focus', trackId);
+      }
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function setTextById(elementId, value) {
+    const el = document.getElementById(elementId);
+    if (el) { el.textContent = value; }
+  }
+
+  function buildTrackBadgesHtml(badges) {
+    return badges.map(function mapBadge(item) {
+      const mod = item.tone ? ' pill-badge--' + escapeHtml(item.tone) : '';
+      return '<span class="pill-badge' + mod + ' mono">' + escapeHtml(item.text) + '</span>';
+    }).join('');
+  }
+
+  function syncHeroAndTimelineForTrack(track) {
+    setTextById('heroEyebrow', track.heroEyebrow);
+    setTextById('heroDomains', track.heroDomains.replace(/\s*\|\s*/g, '\u00A0\u00A0|\u00A0\u00A0'));
+    setTextById('heroTagline', track.heroTagline);
+    setTextById('timelineR2vOrg', track.timelineOrg);
+    setTextById('timelineR2vRole', track.timelineRole);
+    setTextById('timelineR2vNote', track.timelineNote);
+  }
+
+  function syncR2vHeaderForTrack(track) {
+    setTextById('r2vKicker', track.kicker);
+    setTextById('r2vTitle', track.title);
+    setTextById('r2vTitleEn', track.titleEn);
+    setTextById('r2vSub', track.sub);
+    setTextById('r2vStatusLeft', track.statusLeft);
+    setTextById('r2vStatusRight', track.statusRight);
+    const badgesEl = document.getElementById('r2vBadges');
+    if (badgesEl) { badgesEl.innerHTML = buildTrackBadgesHtml(track.badges); }
+    const caseBtn = document.getElementById('r2vCaseBtn');
+    if (caseBtn) {
+      caseBtn.setAttribute('data-open-case', track.caseId);
+      caseBtn.textContent = track.caseLabel;
+    }
+    document.querySelectorAll('[data-r2v-track]').forEach(function syncPill(btn) {
+      const isSelected = btn.getAttribute('data-r2v-track') === track.id;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
+    });
+  }
+
+  function syncR2vSideTabsForTrack(track) {
+    document.querySelectorAll('[data-r2v-stage]').forEach(function syncStage(btn, idx) {
+      const stage = track.stages[idx];
+      if (!stage) { return; }
+      const nameEl = btn.querySelector('.sandbox-side-name');
+      const hintEl = btn.querySelector('.sandbox-side-hint');
+      if (nameEl) { nameEl.textContent = stage.name; }
+      if (hintEl) { hintEl.textContent = stage.hint; }
+    });
+  }
+
+  function switchR2vTrack(trackId, shouldSyncUrl) {
+    const tracks = CONFIG.R2V_TRACKS || [];
+    const nextTrack = tracks.find(function match(item) { return item.id === trackId; }) || tracks[0];
+    if (!nextTrack) { return; }
+    sandboxState.r2vTrackId = nextTrack.id;
+    sandboxState.r2vStageIndex = 0;
+    sandboxState.r2vSampleIndex = 0;
+    document.documentElement.setAttribute('data-active-r2v-track', nextTrack.id);
+    syncHeroAndTimelineForTrack(nextTrack);
+    syncR2vHeaderForTrack(nextTrack);
+    syncR2vSideTabsForTrack(nextTrack);
+    renderR2vSandbox();
+    if (shouldSyncUrl) { syncUrlFocusParam(nextTrack.id); }
   }
 
   function renderWorldZone(zoneIndex) {
@@ -48,8 +154,8 @@
     });
   }
 
-  function buildR2vDecoupleHtml() {
-    const cards = CONFIG.R2V_DECOUPLE_METHODS.map(function mapMethod(method) {
+  function buildR2vDecoupleHtml(track) {
+    const cards = track.methods.map(function mapMethod(method) {
       return (
         '<div class="sandbox-subcard sandbox-subcard--highlight">' +
         '<span class="subcard-kicker mono">' + escapeHtml(method.tag) + '</span>' +
@@ -60,22 +166,22 @@
     return '<div class="r2v-columns">' + cards + '</div>';
   }
 
-  function buildR2vPrelabelHtml(sampleIndex) {
-    const sample = CONFIG.R2V_SAMPLES[sampleIndex] || CONFIG.R2V_SAMPLES[0];
+  function buildR2vPrelabelHtml(track, sampleIndex) {
+    const sample = track.samples[sampleIndex] || track.samples[0];
     const tags = sample.tags.map(function mapTag(tagText) {
       return '<span class="pill-badge pill-badge--jade mono">' + escapeHtml(tagText) + '</span>';
     }).join('');
     return (
       '<div class="sandbox-subcard" style="gap:12px;">' +
-      '<div class="subcard-kicker mono">参考素材输入 · ' + escapeHtml(sample.refInput) + '</div>' +
-      '<div class="diff-box diff-box--bad"><strong>VLM 预标初稿：</strong>' + escapeHtml(sample.vlmDraft) + '</div>' +
-      '<div class="diff-box diff-box--good"><strong>人工精修定稿（2分钟闭环）：</strong>' + escapeHtml(sample.humanRefined) + '</div>' +
+      '<div class="subcard-kicker mono">' + escapeHtml(sample.refPrefix) + ' · ' + escapeHtml(sample.refInput) + '</div>' +
+      '<div class="diff-box diff-box--bad"><strong>' + escapeHtml(sample.badLabel) + '</strong>' + escapeHtml(sample.vlmDraft) + '</div>' +
+      '<div class="diff-box diff-box--good"><strong>' + escapeHtml(sample.goodLabel) + '</strong>' + escapeHtml(sample.humanRefined) + '</div>' +
       '<div class="badge-row">' + tags + '</div></div>'
     );
   }
 
-  function buildR2vQaProgressionHtml() {
-    const cols = CONFIG.R2V_QA_STEPS.map(function mapStep(item) {
+  function buildR2vQaProgressionHtml(track) {
+    const cols = track.qaSteps.map(function mapStep(item) {
       return (
         '<div class="qa-bar-col">' +
         '<span class="subcard-kicker mono">' + escapeHtml(item.step) + '</span>' +
@@ -84,10 +190,13 @@
         '<p class="qa-bar-note">' + escapeHtml(item.action) + '</p></div>'
       );
     }).join('');
-    return '<div class="qa-bars">' + cols + '</div>';
+    const footer = track.qaFooterNote
+      ? '<div class="qa-footnote mono">' + escapeHtml(track.qaFooterNote) + '</div>'
+      : '';
+    return '<div class="qa-bars">' + cols + '</div>' + footer;
   }
 
-  function renderR2vSampleChips() {
+  function renderR2vSampleChips(track) {
     const holder = document.getElementById('r2vSampleChips');
     if (!holder) {
       return;
@@ -96,7 +205,7 @@
       holder.innerHTML = '<span class="mono" style="font-size:0.78rem;color:var(--muted);">点击左侧 01–03 阶段或右侧“推进一步”切换工序</span>';
       return;
     }
-    holder.innerHTML = CONFIG.R2V_SAMPLES.map(function mapChip(sample, idx) {
+    holder.innerHTML = track.samples.map(function mapChip(sample, idx) {
       const cls = idx === sandboxState.r2vSampleIndex ? ' is-active' : '';
       return '<button type="button" class="sample-chip' + cls + '" data-r2v-sample="' + idx + '">' + escapeHtml(sample.label) + '</button>';
     }).join('');
@@ -104,23 +213,24 @@
 
   function renderR2vSandbox() {
     const bodyEl = document.getElementById('r2vSandboxBody');
-    if (!bodyEl) {
+    const track = getActiveR2vTrack();
+    if (!bodyEl || !track) {
       return;
     }
     const idx = sandboxState.r2vStageIndex;
     if (idx === 0) {
-      bodyEl.innerHTML = buildR2vDecoupleHtml();
+      bodyEl.innerHTML = buildR2vDecoupleHtml(track);
     } else if (idx === 1) {
-      bodyEl.innerHTML = buildR2vPrelabelHtml(sandboxState.r2vSampleIndex);
+      bodyEl.innerHTML = buildR2vPrelabelHtml(track, sandboxState.r2vSampleIndex);
     } else {
-      bodyEl.innerHTML = buildR2vQaProgressionHtml();
+      bodyEl.innerHTML = buildR2vQaProgressionHtml(track);
     }
     document.querySelectorAll('[data-r2v-stage]').forEach(function syncTab(btn, tabIdx) {
       const isSelected = tabIdx === idx;
       btn.classList.toggle('is-active', isSelected);
       btn.setAttribute('aria-selected', String(isSelected));
     });
-    renderR2vSampleChips();
+    renderR2vSampleChips(track);
   }
 
   function computeRadarVertex(axisIndex, totalAxes, scoreValue) {
@@ -238,6 +348,11 @@
   }
 
   function dispatchR2vClick(target) {
+    const trackBtn = target.closest('button[data-r2v-track]');
+    if (trackBtn) {
+      switchR2vTrack(trackBtn.getAttribute('data-r2v-track') || 'full', true);
+      return true;
+    }
     const stageBtn = target.closest('[data-r2v-stage]');
     if (stageBtn) {
       sandboxState.r2vStageIndex = Number(stageBtn.getAttribute('data-r2v-stage')) || 0;
@@ -282,7 +397,7 @@
   }
 
   renderWorldZone(0);
-  renderR2vSandbox();
+  switchR2vTrack(resolveInitialR2vTrack(), false);
   renderT2vEvalSandbox(0);
   renderCaptionWorkbench(0);
   renderWorkflowTool(0);

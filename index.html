@@ -26,7 +26,7 @@
 
   <link rel="stylesheet" href="styles/theme-tokens.css?v=2.8" />
   <link rel="stylesheet" href="styles/layout-sections.css?v=2.10" />
-  <link rel="stylesheet" href="styles/interactive-showcase.css?v=2.14" />
+  <link rel="stylesheet" href="styles/interactive-showcase.css?v=2.16" />
 </head>
 <body>
   <!-- 黑金微粒环境氛围层：金色微尘、暖光余烬与鼠标光晕（支持随时暂停） -->
@@ -107,16 +107,16 @@
           <div class="hero-copy">
             <div class="hero-eyebrow mono">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>多模态数据工程 · 模型评测 · 工具自研</span>
+              <span id="heroEyebrow">多模态数据工程 · 模型评测 · 工具自研</span>
             </div>
 
             <h1 class="hero-title serif-display">KopiSpace</h1>
 
-            <p class="hero-domains">
+            <p id="heroDomains" class="hero-domains">
               R2V 数据构建 &nbsp;|&nbsp; T2V 模型评测 &nbsp;|&nbsp; 影像审美量化 &nbsp;|&nbsp; AI 工作流
             </p>
 
-            <p class="hero-tagline">
+            <p id="heroTagline" class="hero-tagline">
               3 年多模态 AI 训练师经验。把构图、光影、景别与运镜判断写成低歧义规则，串联数据清洗解耦、VLM 预标精修与双盲评测归因，动手把流程做成好用的工具。
             </p>
 
@@ -214,29 +214,38 @@
         </div>
 
         <div class="spotlight-open-stack">
-          <!-- Spotlight 01: R2V 多模态数据构建 -->
+          <!-- Spotlight 01: R2V 多模态数据构建 / Caption / 模型评测（支持三视角切换与 ?focus=caption / ?focus=eval 深链） -->
           <article id="spotlightR2v" class="spotlight-open-row">
+            <div class="r2v-track-bar">
+              <div id="r2vTrackSwitcher" class="track-switcher" role="tablist" aria-label="R2V 项目成果专项视角切换">
+                <button type="button" class="track-pill is-active" role="tab" aria-selected="true" data-r2v-track="full">全链路视角</button>
+                <button type="button" class="track-pill" role="tab" aria-selected="false" data-r2v-track="caption">Caption 专项</button>
+                <button type="button" class="track-pill" role="tab" aria-selected="false" data-r2v-track="eval">评测专项</button>
+              </div>
+              <span id="r2vTrackHint" class="track-switcher-hint mono">同一 R2V 项目按投递方向切换 · 同步联动首屏、履历与 72s 演讲</span>
+            </div>
+
             <div class="spotlight-top-bar">
               <div class="spotlight-header" style="max-width:860px;">
-                <div class="subcard-kicker mono">SPOTLIGHT 01 · R2V 数据项目负责人（2026.01 - 2026.11）</div>
+                <div id="r2vKicker" class="subcard-kicker mono">SPOTLIGHT 01 · R2V 数据项目负责人（2026.01 - 2026.11）</div>
                 <div class="spotlight-title-wrap">
-                  <h3 class="spotlight-title serif-display">R2V 多模态数据构建引擎</h3>
-                  <span class="spotlight-title-en mono">R2V MULTIMODAL DATA ENGINE</span>
+                  <h3 id="r2vTitle" class="spotlight-title serif-display">R2V 多模态数据构建引擎</h3>
+                  <span id="r2vTitleEn" class="spotlight-title-en mono">R2V MULTIMODAL DATA ENGINE</span>
                 </div>
-                <p class="spotlight-sub">破除参考图取自首帧的“照抄画面”退化，统筹清洗、解耦、预标、四级质检与数据看板考核激励全链路量产。</p>
-                <div class="badge-row">
+                <p id="r2vSub" class="spotlight-sub">破除参考图取自首帧的“照抄画面”退化，统筹清洗、解耦、预标精修、四级质检与双盲评测归因全链路量产。</p>
+                <div id="r2vBadges" class="badge-row">
                   <span class="pill-badge pill-badge--jade mono">5个月交付 ~50,000 条</span>
-                  <span class="pill-badge mono">数据准确率 89% · 通过率 43% → 89%</span>
-                  <span class="pill-badge mono">验收合格率 95%</span>
+                  <span class="pill-badge mono">通过率 43% → 89% · 终验 95%</span>
+                  <span class="pill-badge mono">6 轮评测 · Kappa 0.45 → 0.73</span>
                   <span class="pill-badge mono">照抄首帧 -10% / 综合效果 +15%</span>
-                  <span class="pill-badge pill-badge--muted mono">4套 SOP · 52种 Badcase</span>
+                  <span class="pill-badge pill-badge--muted mono">4套 SOP · 52 / 88 类 Badcase 库</span>
                 </div>
               </div>
-              <button type="button" class="text-action-link" data-open-case="r2v-engine">查看完整项目案例与职责拆解 ↗</button>
+              <button id="r2vCaseBtn" type="button" class="text-action-link" data-open-case="r2v-engine">查看完整项目案例与职责拆解 ↗</button>
             </div>
 
             <div class="sandbox-shell sandbox-shell--split">
-              <div class="sandbox-side-nav" role="tablist" aria-orientation="vertical" aria-label="R2V 数据生产三核心环节">
+              <div id="r2vSideNav" class="sandbox-side-nav" role="tablist" aria-orientation="vertical" aria-label="R2V 项目三核心环节">
                 <button type="button" class="sandbox-side-tab is-active" role="tab" aria-selected="true" data-r2v-stage="0">
                   <div class="sandbox-side-top">
                     <span class="sandbox-side-num mono">01</span>
@@ -264,8 +273,8 @@
               </div>
               <div class="sandbox-main-pane">
                 <div class="sandbox-statusbar mono">
-                  <span>&gt;_ 交互式数据生产沙盒（脱敏公开教学样例）</span>
-                  <span>主体 · 运镜 · 场景风格 · 画面时序 · 空间运动</span>
+                  <span id="r2vStatusLeft">&gt;_ 交互式数据生产沙盒（脱敏公开教学样例）</span>
+                  <span id="r2vStatusRight">主体 · 运镜 · 场景风格 · 画面时序 · 空间运动</span>
                 </div>
                 <div id="r2vSandboxBody" class="sandbox-body"></div>
                 <div class="sandbox-controls">
@@ -496,10 +505,10 @@
           <div class="timeline-open-list">
             <div class="timeline-row">
               <div class="timeline-date mono">2026.01 - 2026.11</div>
-              <div class="timeline-org serif-display">R2V 数据工程</div>
+              <div id="timelineR2vOrg" class="timeline-org serif-display">R2V 数据工程与评测</div>
               <div class="timeline-role-wrap">
-                <div class="timeline-role">AI 训练师（R2V 数据项目负责人）</div>
-                <div class="timeline-note">统筹清洗 Pipeline、四种解耦、VLM 预标、四级质检与数据看板考核激励；5 个月交付约 5 万条，数据准确率 89%、验收合格率 95%，培养多位质检及头部标注。</div>
+                <div id="timelineR2vRole" class="timeline-role">AI 训练师（R2V 数据构建 · 视频 Caption · 模型评测）</div>
+                <div id="timelineR2vNote" class="timeline-note">统筹清洗解耦、3+5 分层 Caption 与 6 轮 R2V 模型评测闭环；5 个月交付约 5 万条（通过率 43%→89%、终验 95%），1.6 万条盲评（Kappa 0.45→0.73），照抄首帧 -10%、综合 +15%。</div>
               </div>
               <div class="timeline-emblem mono" aria-hidden="true">R2V</div>
             </div>
@@ -583,7 +592,7 @@
             <div class="capability-art-box">
               <img src="assets/studio_art/cap_data_decouple.webp" width="720" height="540" loading="lazy" alt="数据清洗与四种解耦插画" />
             </div>
-            <p class="capability-keywords">视频清洗 Pipeline、Video Clip 底库分布平衡、跨镜抽帧/抠图/重绘解耦、多参考图显式指代绑定。</p>
+            <p class="capability-keywords">视频清洗 Pipeline、跨镜抽帧/抠图/重绘解耦、3+5 分层视频 Caption、多图显式指代绑定与六维 QA。</p>
             <button type="button" class="capability-link" data-open-case="r2v-engine">R2V 5万条量产实战 ↗</button>
           </article>
 
@@ -595,7 +604,7 @@
             <div class="capability-art-box">
               <img src="assets/studio_art/cap_model_eval.webp" width="720" height="540" loading="lazy" alt="五维评测与双盲对比插画" />
             </div>
-            <p class="capability-keywords">黄金/边缘/风险分层 Benchmark、GSB 与 Rubric 选型、双盲防偏与 DiffCase 拟合、Badcase 根因拆解。</p>
+            <p class="capability-keywords">五种题集分层 Benchmark（含封存集防泄露）、GSB / Rubric+P0-P2 / 二值选型、双盲仲裁与 Kappa 一致率治理。</p>
             <button type="button" class="capability-link" data-open-case="t2v-eval">80份高置信度报告 ↗</button>
           </article>
 
@@ -635,11 +644,11 @@
         </div>
 
         <div class="skill-strip mono">
-          <span>R2V / T2V 数据构建</span><span>·</span>
-          <span>分层 Benchmark 设计</span><span>·</span>
+          <span>R2V / T2V 数据与 3+5 Caption</span><span>·</span>
+          <span>五种题集 Benchmark</span><span>·</span>
           <span>GSB / Rubric / Kappa</span><span>·</span>
           <span>VLM Prompt 调优</span><span>·</span>
-          <span>Golden Set 四级质检</span><span>·</span>
+          <span>六维 QA &amp; 四级质检</span><span>·</span>
           <span>SFT-LoRA 微调评测</span><span>·</span>
           <span>Dify Workflow</span><span>·</span>
           <span>PR / AE / Blender</span><span>·</span>
@@ -841,7 +850,7 @@
 
   <aside id="caseDrawer" class="case-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="项目案例详情抽屉">
     <div class="drawer-topbar">
-      <span id="drawerCounter" class="mono" style="font-size:0.82rem;color:var(--muted);">01 / 09</span>
+      <span id="drawerCounter" class="mono" style="font-size:0.82rem;color:var(--muted);">01 / 11</span>
       <div class="drawer-nav-btns">
         <button id="drawerPrevBtn" type="button" class="icon-square-btn" aria-label="上一个案例">‹</button>
         <button id="drawerNextBtn" type="button" class="icon-square-btn" aria-label="下一个案例">›</button>
@@ -925,11 +934,11 @@
   <!-- 轻提示 Toast -->
   <div id="toastBanner" class="toast-banner mono" role="status" aria-live="polite"></div>
 
-  <script defer src="scripts/portfolio-data.js?v=2.13"></script>
-  <script defer src="scripts/showcase-sandboxes.js?v=2.11"></script>
+  <script defer src="scripts/portfolio-data.js?v=2.16"></script>
+  <script defer src="scripts/showcase-sandboxes.js?v=2.16"></script>
   <script defer src="scripts/drawer-and-modal.js?v=2.5"></script>
   <script defer src="scripts/ambient-and-ui.js?v=2.10"></script>
   <script defer src="scripts/ambient-particles.js?v=2.5"></script>
-  <script defer src="scripts/presentation-mode.js?v=2.15"></script>
+  <script defer src="scripts/presentation-mode.js?v=2.16"></script>
 </body>
 </html>

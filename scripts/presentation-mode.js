@@ -14,9 +14,9 @@
 
   const STORYBOARD_CUES = Object.freeze([
     { id: 'hero', label: '开场身份 · 多模态 AI 训练师', target: '#identity', durationSec: 6, scrollTop: true },
-    { id: 'r2v-1', label: 'R2V 构建 · 01 四种数据解耦', target: '#spotlightR2v', click: '[data-r2v-stage="0"]', durationSec: 8 },
-    { id: 'r2v-2', label: 'R2V 构建 · 02 VLM 预标精修', target: '#spotlightR2v', click: '[data-r2v-stage="1"]', durationSec: 8 },
-    { id: 'r2v-3', label: 'R2V 构建 · 03 质检 43%→89%', target: '#spotlightR2v', click: '[data-r2v-stage="2"]', durationSec: 8 },
+    { id: 'r2v-1', label: 'R2V 构建 · 01 四种数据解耦', target: '#spotlightR2v', click: '[data-r2v-stage="0"]', r2vStageIndex: 0, durationSec: 8 },
+    { id: 'r2v-2', label: 'R2V 构建 · 02 VLM 预标精修', target: '#spotlightR2v', click: '[data-r2v-stage="1"]', r2vStageIndex: 1, durationSec: 8 },
+    { id: 'r2v-3', label: 'R2V 构建 · 03 质检 43%→89%', target: '#spotlightR2v', click: '[data-r2v-stage="2"]', r2vStageIndex: 2, durationSec: 8 },
     { id: 't2v-1', label: 'T2V 评测 · 01 五维分层基准', target: '#spotlightT2v', click: '[data-t2v-mode="0"]', durationSec: 8 },
     { id: 't2v-2', label: 'T2V 评测 · 02 双盲 GSB 对标', target: '#spotlightT2v', click: '[data-t2v-mode="1"]', durationSec: 7 },
     { id: 'cap-1', label: 'T2V 标注 · 镜头语言与精标', target: '#spotlightCaption', click: '[data-caption-tab="0"]', durationSec: 7 },
@@ -90,8 +90,27 @@
     }
   }
 
+  function resolveCueLabel(cue) {
+    const config = window.PORTFOLIO_CONFIG;
+    if (!config || !Array.isArray(config.R2V_TRACKS)) {
+      return cue.label;
+    }
+    const activeId = document.documentElement.getAttribute('data-active-r2v-track') || 'full';
+    const track = config.R2V_TRACKS.find(function match(item) {
+      return item.id === activeId;
+    }) || config.R2V_TRACKS[0];
+    if (cue.id === 'hero' && track.heroCueLabel) {
+      return track.heroCueLabel;
+    }
+    if (typeof cue.r2vStageIndex === 'number' && track.stages[cue.r2vStageIndex]) {
+      return track.stages[cue.r2vStageIndex].cueLabel;
+    }
+    return cue.label;
+  }
+
   function renderDockStatus() {
     const cue = STORYBOARD_CUES[presentState.cueIndex] || STORYBOARD_CUES[0];
+    const activeLabel = resolveCueLabel(cue);
     const indexEl = document.getElementById('presentCueIndex');
     const titleEl = document.getElementById('presentCueTitle');
     const clockEl = document.getElementById('presentClock');
@@ -102,7 +121,7 @@
       indexEl.textContent = String(presentState.cueIndex + 1).padStart(2, '0') + '/' + String(STORYBOARD_CUES.length).padStart(2, '0');
     }
     if (titleEl) {
-      titleEl.textContent = presentState.paused ? cue.label + '（已暂停）' : cue.label;
+      titleEl.textContent = presentState.paused ? activeLabel + '（已暂停）' : activeLabel;
     }
     if (clockEl) {
       clockEl.textContent = formatClock(computeTotalElapsedSec()) + ' / ' + formatClock(TOTAL_DURATION_SEC);
@@ -206,6 +225,7 @@
       return;
     }
     if (!presentState.active) { return; }
+    if (target.closest('button[data-r2v-track]')) { setTimeout(renderDockStatus, 0); return; }
     if (target.closest('#presentPlayPauseBtn')) { togglePause(); return; }
     if (target.closest('#presentPrevBtn')) { jumpToCue(presentState.cueIndex - 1); return; }
     if (target.closest('#presentNextBtn')) { jumpToCue(presentState.cueIndex + 1); return; }
